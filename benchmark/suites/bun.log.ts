@@ -266,10 +266,10 @@ export class Logger {
 // Example
 // ---------------------------------------------------------
 
-const ulog = new Writer({ destination: "./log.txt" });
+const ulog = new Writer({ destination: process.stdout.fd });
 
 for (let i = 0; i < 1000; ++i) {
-       ulog.write(i + " Error log, cant help it 🚀 é\n");
+       ulog.write(i + " Error log, please investigate and fix! 🚀\n");
 }
 
 process.on("beforeExit", () => {

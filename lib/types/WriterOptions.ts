@@ -15,14 +15,49 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
-
-/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
-
+/**
+ * @see Writer constructor options
+ *
+ * @public
+ */
 export type WriterOptions = {
-       destination: string;
+       /**
+        * Destination path or descriptor
+        *
+        * @public
+        * @type {String | Number}
+        */
+       destination: string | number;
+
+       /**
+        * Minumum length before auto flush call
+        *
+        * @public
+        * @type {Number}
+        */
        minLength?: number;
+
+       /**
+        * Max buffered write before buffering next packet
+        *
+        * @public
+        * @type {Number}
+        */
        maxWrite?: number;
+
+       /**
+        * Writer backpressure watermark
+        *
+        * @public
+        * @type {Number}
+        */
        highWaterMark?: number;
+
+       /**
+        * Autoflush interval delay - 0=disabled
+        *
+        * @public
+        * @type {Number}
+        */
        periodicFlush?: number;
 };

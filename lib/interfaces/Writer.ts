@@ -38,7 +38,7 @@ export class Writer {
         * @param {WriterOptions} options
         */
        public constructor(options: WriterOptions) {
-              this._fd = Bun.file(options.destination);
+              this._fd = Bun.file(options.destination as string);
 
               this._writer = this._fd.writer({
                      highWaterMark: options.highWaterMark,
