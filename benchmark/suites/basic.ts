@@ -8,7 +8,6 @@ const winston = require("winston");
 const fs = require("node:fs");
 const pino = require("pino");
 const geeko = require("@geeko/log");
-const { BunWriter, Logger } = require("./bun.log");
 const { Writer } = require("../../lib/interfaces/Writer");
 const dest = fs.createWriteStream("/dev/null");
 const plog = pino(dest);
@@ -21,7 +20,6 @@ dlog.log = function (s: any) {
 
 const slog = new SonicBoom({ fd: "/dev/null" });
 const glog = new geeko.LogService();
-const ulog = new BunWriter();
 const bulog = new Writer({ destination: "/dev/null" });
 
 const max = 100;
@@ -57,15 +55,9 @@ const run = bench(
                      }
                      setImmediate(cb);
               },
-              function benchNun(cb: any) {
+              function benchBark(cb: any) {
                      for (var i = 0; i < max; i++) {
                             bulog.write("hello world");
-                     }
-                     setImmediate(cb);
-              },
-              function benchBun(cb: any) {
-                     for (var i = 0; i < max; i++) {
-                            ulog.write("hello world");
                      }
                      setImmediate(cb);
               },
