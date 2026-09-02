@@ -18,7 +18,6 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import { LogOptions } from "./LogOptions";
-import { Logger } from "winston";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -29,18 +28,10 @@ import { Logger } from "winston";
  */
 export type LogConstructorOptions = {
        /**
-        * Optional logger badge title, dependant on the provided @see Template
+        * Optional logger badge title
         *
         * @public
         * @type {String}
         */
        title?: string;
-
-       /**
-        * Optional Winston @see Logger definition
-        *
-        * @public
-        * @type {Logger}
-        */
-       logger?: Logger;
 } & LogOptions;

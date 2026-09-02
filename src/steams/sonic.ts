@@ -15,18 +15,19 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/**
- * Log options provider token
- *
- * @public
- * @type {String}
- */
-export const LOG_OPTIONS_PROVIDER: string = "LOG_OPTIONS_PROVIDER";
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import { SonicBoom } from "sonic-boom";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- * Log template provider token
+ * Fast, utf-8 only buffered stream logger pointing to the process.stdout
  *
  * @public
- * @type {String}
+ * @type {SonicBoom}
  */
-export const LOG_TEMPLATE_PROVIDER: string = "LOG_TEMPLATE_PROVIDER";
+export const sonic_std_out: SonicBoom = new SonicBoom({
+       fd: process.stdout.fd,
+       sync: false,
+});

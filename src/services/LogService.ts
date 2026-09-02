@@ -17,18 +17,42 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import {
-       createDefaultLogger,
-       appBadgeTemplate,
-       GET_ARG_LEVEL,
-} from "../tools/logger";
-
-import { SonicConsoleTransport } from "../transports/ConsoleTransport";
 import { LogConstructorOptions } from "../types/LogConstructorOptions";
-import { LogLevel, Template } from "../types/LogOptions";
-import { Logger, createLogger } from "winston";
+import { LogLevel } from "../../lib/types/LogLevel";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+console.log("\u001b[48;2;30;144;120m\u001b[38;2;255;255;255m App \u001b[0m");
+const pill =
+       "\u001b[38;2;0;180;90m\u001b[0m\u001b[38;2;0;0;0m\u001b[48;2;0;180;90m INFO \u001b[0m\u001b[38;2;0;180;90m\u001b[0m";
+
+const RESET = "\u001b[0m";
+
+export enum LogLevel {
+       quiet = 1,
+       error = 2,
+       warn = 4,
+       info = 8,
+       verbose = 16,
+       debug = 32,
+}
+
+const level = LogLevel.warn;
+const mask = level | (level - 1);
+
+function fg(r: number, g: number, b: number) {
+       return `\u001b[38;2;${r};${g};${b}m`;
+}
+
+function bg(r: number, g: number, b: number) {
+       return `\u001b[48;2;${r};${g};${b}m`;
+}
+
+const LEVELS: any = {
+       info: { fg: [0, 0, 0], bg: [0, 180, 90], label: " INFO " },
+       warn: { fg: [0, 0, 0], bg: [255, 180, 0], label: " WARN " },
+       error: { fg: [255, 255, 255], bg: [220, 50, 50], label: " ERROR " },
+       debug: { fg: [255, 255, 255], bg: [80, 120, 255], label: " DEBUG " },
+};
 
 /**
  * Global Logger service
@@ -43,23 +67,13 @@ export class LogService {
         * @param {LogConstructorOptions} options
         */
        public constructor(options?: LogConstructorOptions) {
-              /** Assign default @see SonicConsoleTransport if not defined */
-              this._logger =
-                     options?.logger ??
-                     createLogger({
-                            level: options?.level ?? GET_ARG_LEVEL(),
-                            silent: options?.level === "quiet",
-                            transports: [new SonicConsoleTransport()],
-                     });
-
-              this._template = options?.template ?? appBadgeTemplate;
               this._title = this.title(options?.title ?? "App");
-              this._level = options?.level ?? "info";
+              this._level = options?.level ?? LogLevel.info;
 
-              this.format(createDefaultLogger(this._title));
+              // @TODO: this.format(); format schema
 
               /** Remove any NodeJS warning messages if not set to debug */
-              if (options?.level !== "debug") {
+              if (this._level < LogLevel.debug) {
                      process.removeAllListeners("warning");
               }
        }
@@ -201,9 +215,9 @@ export class LogService {
         */
        public title(title?: string): string {
               if (typeof title === "string") {
-                     this._title = " " + title.trim() + " ";
+                     this._title = title;
                      /** re-render the logger format template */
-                     this.format(createDefaultLogger(this._title));
+                     // this.format(createDefaultLogger(this._title));
               }
 
               return this._title;

@@ -15,18 +15,14 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/**
- * Moves the CLI cursor up by 1 line
- *
- * @public
- * @type {String}
- */
-export const CLI_SHIFT_UP: string = "\x1B[1A";
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-/**
- * Clears the entire current line
- *
- * @public
- * @type {String}
- */
-export const CLI_CLEAR_LINE: string = "\x1B[2K";
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+export type WriterOptions = {
+       destination: string;
+       minLength?: number;
+       maxWrite?: number;
+       highWaterMark?: number;
+       periodicFlush?: number;
+};

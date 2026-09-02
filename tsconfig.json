@@ -1,12 +1,30 @@
 {
        "compilerOptions": {
-              "module": "nodenext",
-              "target": "esnext",
-              "outDir": "dist",
               "lib": ["ESNext"],
+              "target": "ESNext",
+              "module": "Preserve",
+              "moduleDetection": "force",
+              "jsx": "react-jsx",
+              "allowJs": true,
+              "types": ["bun"],
+
+              "moduleResolution": "bundler",
+              "allowImportingTsExtensions": true,
+              "verbatimModuleSyntax": true,
+              "noEmit": true,
+
               "strict": true,
-              "declaration": true,
-              "removeComments": true
+              "skipLibCheck": true,
+              "noFallthroughCasesInSwitch": true,
+              "noUncheckedIndexedAccess": true,
+              "noImplicitOverride": true,
+
+              "paths": {
+                     "@/*": ["./lib/*"],
+              },
+
+              "noUnusedLocals": true,
+              "noUnusedParameters": false,
+              "noPropertyAccessFromIndexSignature": false,
        },
-       "include": ["src"]
 }

@@ -15,25 +15,11 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/**
- * Strong-typed styling function
- *
- * @public
- */
-export type Style = (text: string, options?: LogOptions) => string;
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-/**
- * Logger message filter levels
- *
- * @public
- */
-export type LogLevel =
-       | "info"
-       | "warn"
-       | "error"
-       | "debug"
-       | "verbose"
-       | "quiet";
+import { LogLevel } from "../../lib/types/LogLevel";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
  * Log artifact options
@@ -61,82 +47,12 @@ export type LogOptions = {
         * Log styling @see Template
         *
         * @public
-        * @type {Template}
+        * @type {String}
         */
-       template?: Template;
+       template?: string;
 };
 
 export type LogOutput = {
        marker?: string;
        load?: boolean;
-};
-
-/**
- * Log styling template
- *
- * @public
- */
-export type Badge = {
-       /**
-        * Main style process function
-        *
-        * @public
-        * @type {Style}
-        */
-       style: Style;
-
-       /**
-        * Template tag/text value
-        *
-        * @public
-        * @type {String}
-        */
-       tag?: string;
-
-       /**
-        * Lookup key for the template builder to apply
-        *
-        * @public
-        * @type {String}
-        */
-       key: string;
-};
-
-/**
- * Log metadata template definitions
- *
- * @public
- */
-export type Template = {
-       /**
-        * Accent color
-        *
-        * @public
-        * @type {String}
-        */
-       accent?: string;
-
-       /**
-        * Artifact table which can hold keys for consuming during the building stages
-        *
-        * @public
-        * @type {Object}
-        */
-       artifacts?: any;
-
-       /**
-        * Template badges & styling
-        *
-        * @public
-        * @type {Array<Badge>}
-        */
-       badges: Array<Badge>;
-
-       /**
-        * Gap styling between each @see badges
-        *
-        * @public
-        * @type {Badge}
-        */
-       gap: Badge;
 };
