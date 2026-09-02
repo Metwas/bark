@@ -284,6 +284,7 @@ export class Writer {
               if (this._pbf.length > 0) {
                      this._wbf = this._pbf.shift()!;
                      this._push();
+                     return void 0;
               }
 
               this._writing = false;
