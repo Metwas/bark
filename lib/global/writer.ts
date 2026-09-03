@@ -16,7 +16,7 @@
  */
 
 /**
- * 64 kb default writer watermark
+ * Default writer watermark (64 kb)
  *
  * @public
  * @type {Number}
@@ -24,15 +24,15 @@
 export const DEFAULT_HIGH_WATERMARK: number = 64 * 1024;
 
 /**
- * 16 kb default min buffered length before flush
+ * default min buffered length before flush (0 kb)
  *
  * @public
  * @type {Number}
  */
-export const DEFAULT_MIN_BUFFER_LENGTH: number = 16 * 1024;
+export const DEFAULT_MIN_BUFFER_LENGTH: number = 0;
 
 /**
- * 16 kb default max write length before flush
+ * Default max write length before flush (16 kb)
  *
  * @public
  * @type {Number}
