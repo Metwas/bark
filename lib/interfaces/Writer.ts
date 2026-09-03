@@ -28,7 +28,7 @@ import type { WriterOptions } from "@/types/WriterOptions";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- * Bun file buffered writer
+ * Bun file buffered writer.
  *
  * @public
  */
@@ -38,9 +38,9 @@ export class Writer {
         * @param {WriterOptions} options
         */
        public constructor(options: WriterOptions) {
-              this._fd = Bun.file(options.destination as string);
+              this.$ = Bun.file((options.$ ?? process.stdout.fd) as string);
 
-              this._writer = this._fd.writer({
+              this._writer = this.$.writer({
                      highWaterMark: options.highWaterMark,
               });
 
@@ -54,7 +54,7 @@ export class Writer {
        }
 
        /**
-        * Buns native file writer interface
+        * Buns native file writer interface.
         *
         * @private
         * @type {Bun.FileSink}
@@ -62,15 +62,15 @@ export class Writer {
        private _writer: Bun.FileSink;
 
        /**
-        * Buns native file pointer & interface
+        * Buns native file pointer & interface.
         *
         * @private
         * @type {Bun.BunFile}
         */
-       private _fd: Bun.BunFile;
+       private $: Bun.BunFile;
 
        /**
-        * Writing state
+        * Writing state.
         *
         * @private
         * @type {Boolean}
@@ -78,7 +78,7 @@ export class Writer {
        private _writing: boolean = false;
 
        /**
-        * Pending buffer - which acts as a double buffer for the @see this._wbf
+        * Pending buffer - which acts as a double buffer for the @see this._wbf.
         *
         * @private
         * @type {Array<string>}
@@ -94,7 +94,7 @@ export class Writer {
        private _wbf: string = "";
 
        /**
-        * Autoflush interval timer reference
+        * Autoflush interval timer reference.
         *
         * @private
         * @type {Timer}
@@ -102,7 +102,7 @@ export class Writer {
        private _ftimer?: Timer;
 
        /**
-        * Default min buffered length before flush
+        * Default min buffered length in bytes before flush.
         *
         * @private
         * @type {Number}
@@ -110,7 +110,7 @@ export class Writer {
        private _mlength: number = DEFAULT_MIN_BUFFER_LENGTH;
 
        /**
-        * Default max write length before flush
+        * Default max write per chunk length in bytes.
         *
         * @private
         * @type {Number}
@@ -118,7 +118,7 @@ export class Writer {
        private _mwrite: number = DEFAULT_MAX_BUFFER_WRITE;
 
        /**
-        * Default writer watermark
+        * Default writer watermark.
         *
         * @private
         * @type {Number}
@@ -126,7 +126,7 @@ export class Writer {
        private _hwm: number = DEFAULT_HIGH_WATERMARK;
 
        /**
-        * Current in buffer/queued length - Also used to track backpressure
+        * Current in buffer/queued length - Also used to track backpressure.
         *
         * @private
         * @type {Number}
@@ -211,6 +211,15 @@ export class Writer {
        }
 
        /**
+        * Detaches the @see FileSink Writer - allowing Bun’s process to exit while the stream is open.
+        *
+        * @public
+        */
+       public unref(): void {
+              this._writer.unref();
+       }
+
+       /**
         * Moves one pending chunk into the active @see this._pbf buffer.
         *
         * @private
@@ -227,7 +236,7 @@ export class Writer {
        }
 
        /**
-        * Pushes the active @see this._pbf buffer out to the destination
+        * Pushes the active @see this._pbf buffer out to the destination.
         *
         * @private
         */
@@ -253,7 +262,7 @@ export class Writer {
        }
 
        /**
-        * Handles the remaining @see this._pbf buffer when the @see this._writer has not written all bytes out
+        * Handles the remaining @see this._pbf buffer when the @see this._writer has not written all bytes out.
         *
         * @private
         * @param {Number} length
@@ -261,7 +270,7 @@ export class Writer {
        private _remain(length: number): void {
               /** Length is byte length, so slicing strings might result in broken data if string is unicoded such as emoji.
                *  Use Buffer.from(str) and slice from this to get a more accurate result
-               *  But for now this will do whilst I find something performant.
+               *  But for now this will do whilst I find something performant when using Buffers.
                * */
               this._wbf = this._wbf.slice(length);
               this._lenth -= length;
@@ -275,16 +284,34 @@ export class Writer {
        }
 
        /**
-        * Checks for remaining pending buffers to be sent out and resets internal buffers and states
+        * Checks for remaining pending buffers to be sent out and resets internal buffers and states.
         *
         * @private
         */
        private _finish(): void {
-              /** Push out remaining buffered data if any at this point */
-              if (this._pbf.length > 0) {
+              while (this._pbf.length > 0) {
                      this._wbf = this._pbf.shift()!;
-                     this._push();
-                     return void 0;
+
+                     const written: number | Promise<number> =
+                            this._writer.write(this._wbf);
+
+                     if (typeof (written as any).then === "function") {
+                            (written as Promise<number>)
+                                   .then(this._remain)
+                                   .catch((error: Error) => {
+                                          this._writing = false;
+                                   });
+
+                            return void 0;
+                     }
+
+                     this._wbf = this._wbf.slice(written as number);
+                     this._lenth -= written as number;
+
+                     if (this._wbf.length > 0) {
+                            this._push();
+                            return;
+                     }
               }
 
               this._writing = false;
