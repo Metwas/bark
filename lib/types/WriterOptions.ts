@@ -27,7 +27,7 @@ export type WriterOptions = {
         * @public
         * @type {String | Number}
         */
-       destination: string | number;
+       $?: string | number;
 
        /**
         * Minumum length before auto flush call

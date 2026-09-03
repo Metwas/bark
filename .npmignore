@@ -2,9 +2,8 @@
 /test
 /scripts
 /environments
+/benchmark
 /bin
 /assets
 /node_modules
 tsconfig.build.json
-tsconfig.json
-package-lock.json

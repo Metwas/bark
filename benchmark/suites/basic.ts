@@ -20,9 +20,10 @@ dlog.log = function (s: any) {
 
 const slog = new SonicBoom({ fd: "/dev/null" });
 const glog = new geeko.LogService();
-const bulog = new Writer({ destination: "/dev/null" });
+const bulog = new Writer({ $: "/dev/null" });
+const message = "Hello World";
 
-const max = 100;
+const max = 10;
 const blog = bunyan.createLogger({
        name: "myapp",
        streams: [
@@ -45,43 +46,43 @@ const run = bench(
        [
               function benchBunyan(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            blog.info("hello world");
+                            blog.info(message);
                      }
                      setImmediate(cb);
               },
               function benchWinston(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            chill.log("info", "hello world");
+                            chill.log("info", message);
                      }
                      setImmediate(cb);
               },
               function benchBark(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            bulog.write("hello world");
+                            bulog.write(message);
                      }
                      setImmediate(cb);
               },
               function benchGeeko(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            glog.info("hello world");
+                            glog.info(message);
                      }
                      setImmediate(cb);
               },
               function benchSonic(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            slog.write("hello world");
+                            slog.write(message);
                      }
                      setImmediate(cb);
               },
               function benchDebug(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            dlog("hello world");
+                            dlog(message);
                      }
                      setImmediate(cb);
               },
               function benchPino(cb: any) {
                      for (var i = 0; i < max; i++) {
-                            plog.info("hello world");
+                            plog.info(message);
                      }
                      setImmediate(cb);
               },
