@@ -7,6 +7,7 @@ const bunyan = require("bunyan");
 const winston = require("winston");
 const fs = require("node:fs");
 const pino = require("pino");
+
 const dest = fs.createWriteStream("/dev/null");
 
 const message = "Hello World";
