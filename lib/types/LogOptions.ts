@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { LogLevel } from "./LogLevel";
+import type { Pipe } from "@/interfaces/Pipe";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -28,12 +28,12 @@ import { LogLevel } from "./LogLevel";
  */
 export type LogOptions = {
        /**
-        * Log level, e.g: error, debug, info
+        * List of pipe @see Destination references to connect to the logger
         *
         * @public
-        * @type {LogLevel}
+        * @type {Array<Pipe>}
         */
-       level: LogLevel;
+       pipes: Array<Pipe>;
 
        /**
         * Log custom label/tag
