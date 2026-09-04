@@ -23,9 +23,24 @@ import type { LogLevel } from "@/types/LogLevel";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
+ *
+ *
  * @public
  */
 export interface Pipe {
+       /**
+        * @see Writable destination
+        *
+        * @public
+        * @type {Destination}
+        */
        destination: Destination;
+
+       /**
+        * Log level filter for this given @see Pipe interface
+        *
+        * @public
+        * @type {LogLevel}
+        */
        level: LogLevel;
 }
