@@ -1,29 +1,29 @@
 "use strict";
 
+import { Bark, dev, file, LogLevel, term } from "@/main";
 import SonicBoom from "sonic-boom";
-
 const bench = require("fastbench");
 const bunyan = require("bunyan");
 const winston = require("winston");
 const fs = require("node:fs");
 const pino = require("pino");
-const geeko = require("@geeko/log");
-const { Writer } = require("../../lib/interfaces/Writer");
 const dest = fs.createWriteStream("/dev/null");
+
+const message = "Hello World";
 const plog = pino(dest);
-process.env.DEBUG = "dlog";
-const debug = require("debug");
-const dlog = debug("dlog");
-dlog.log = function (s: any) {
-       dest.write(s);
-};
 
 const slog = new SonicBoom({ fd: "/dev/null" });
-const glog = new geeko.LogService();
-const bulog = new Writer({ $: "/dev/null" });
-const message = "Hello World";
+const bulog = dev();
+const bark = new Bark({
+       pipes: [
+              {
+                     destination: dev(),
+                     level: LogLevel.INFO,
+              },
+       ],
+});
 
-const max = 10;
+const max = 100;
 const blog = bunyan.createLogger({
        name: "myapp",
        streams: [
@@ -44,43 +44,37 @@ const chill = winston.createLogger({
 
 const run = bench(
        [
-              function benchBunyan(cb: any) {
+              function Bunyan(cb: any) {
                      for (var i = 0; i < max; i++) {
                             blog.info(message);
                      }
                      setImmediate(cb);
               },
-              function benchWinston(cb: any) {
+              function Winston(cb: any) {
                      for (var i = 0; i < max; i++) {
                             chill.log("info", message);
                      }
                      setImmediate(cb);
               },
-              function benchBark(cb: any) {
+              function Bark(cb: any) {
+                     for (var i = 0; i < max; i++) {
+                            bark.info(message);
+                     }
+                     setImmediate(cb);
+              },
+              function BarkWriter(cb: any) {
                      for (var i = 0; i < max; i++) {
                             bulog.write(message);
                      }
                      setImmediate(cb);
               },
-              function benchGeeko(cb: any) {
-                     for (var i = 0; i < max; i++) {
-                            glog.info(message);
-                     }
-                     setImmediate(cb);
-              },
-              function benchSonic(cb: any) {
+              function Sonic(cb: any) {
                      for (var i = 0; i < max; i++) {
                             slog.write(message);
                      }
                      setImmediate(cb);
               },
-              function benchDebug(cb: any) {
-                     for (var i = 0; i < max; i++) {
-                            dlog(message);
-                     }
-                     setImmediate(cb);
-              },
-              function benchPino(cb: any) {
+              function Pino(cb: any) {
                      for (var i = 0; i < max; i++) {
                             plog.info(message);
                      }
