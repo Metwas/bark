@@ -15,10 +15,48 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
-
-/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
-
+/**
+ * @see Pipe destination interface
+ *
+ * @public
+ */
 export interface Destination {
-       write(data: Buffer | string | SharedArrayBuffer): boolean;
+       /**
+        * Writes the given UTF-8 data to the pending buffer and ultimately the destination.
+        *
+        * @public
+        * @param {String} data
+        * @returns {Boolean} True if backpressure needs to be applied
+        */
+       write(data: string): boolean;
+
+       /**
+        * Explicitly flush pending data asynchronously
+        *
+        * @public
+        * @returns {Promise<void>}
+        */
+       flushAsync(): Promise<void>;
+
+       /**
+        * Explicitly flush pending data synchronously
+        *
+        * @public
+        */
+       flush(): void;
+
+       /**
+        * Close the writer after flushing.
+        *
+        * @public
+        * @returns {Promise<void>}
+        */
+       end(): Promise<void>;
+
+       /**
+        * Detaches the writer - allowing the current process to exit while the stream is open.
+        *
+        * @public
+        */
+       unref(): void;
 }
