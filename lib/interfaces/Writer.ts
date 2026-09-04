@@ -24,6 +24,7 @@ import {
 } from "@/global/writer";
 
 import type { WriterOptions } from "@/types/WriterOptions";
+import type { Destination } from "./Destination";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -32,7 +33,7 @@ import type { WriterOptions } from "@/types/WriterOptions";
  *
  * @public
  */
-export class Writer {
+export class Writer implements Destination {
        /**
         * @public
         * @param {WriterOptions} options
@@ -211,7 +212,7 @@ export class Writer {
        }
 
        /**
-        * Detaches the @see FileSink Writer - allowing Bun’s process to exit while the stream is open.
+        * Detaches the @see FileSink Writer - allowing current process to exit while the stream is open.
         *
         * @public
         */
