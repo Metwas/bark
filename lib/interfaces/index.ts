@@ -17,11 +17,59 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { LogLevel, WriterOptions } from "@/types";
 import type { Destination } from "./Destination";
-import type { WriterOptions } from "@/types";
+import { debug, info } from "@/global/levels";
+import type { Pipe } from "./Pipe";
 import { Writer } from "./Writer";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+/**
+ * Creates a new @see Destination interface pointing to the specified file path and 'info' log level
+ *
+ * @public
+ * @param {string | WriterOptions & { level?: LogLevel }} pathOrOptions
+ * @returns {Destination}
+ */
+export function file(
+       pathOrOptions: string | (WriterOptions & { level?: LogLevel }),
+): Pipe {
+       return {
+              destination: wfile(pathOrOptions),
+              level: (pathOrOptions as any).level
+                     ? (pathOrOptions as any).level
+                     : info(),
+       };
+}
+
+/**
+ * Creates a new @see Pipe interface pointing to the default stdout console
+ *
+ * @public
+ * @param {WriterOptions & { level?: LogLevel }} options
+ * @returns {Destination}
+ */
+export function term(options: WriterOptions & { level?: LogLevel }): Pipe {
+       return {
+              destination: wterm(options),
+              level: (options as any).level ? (options as any).level : info(),
+       };
+}
+
+/**
+ * Creates a new @see Pipe interface pointing to the default stdout console with all log levels set
+ *
+ * @public
+ * @param {WriterOptions} options
+ * @returns {Destination}
+ */
+export function dev(options: WriterOptions): Pipe {
+       return {
+              destination: wterm(options),
+              level: debug(),
+       };
+}
 
 /**
  * Creates a new @see Writer destination interface pointing to the specified file path
@@ -30,7 +78,7 @@ import { Writer } from "./Writer";
  * @param {String | WriterOptions} pathOrOptions
  * @returns {Destination}
  */
-export function file(pathOrOptions: string | WriterOptions): Destination {
+export function wfile(pathOrOptions: string | WriterOptions): Destination {
        return new Writer({
               $:
                      typeof pathOrOptions === "string"
@@ -50,7 +98,7 @@ export function file(pathOrOptions: string | WriterOptions): Destination {
  * @param {WriterOptions} options
  * @returns {Destination}
  */
-export function term(options?: WriterOptions): Destination {
+export function wterm(options?: WriterOptions): Destination {
        return new Writer({
               periodicFlush: options?.periodicFlush,
               highWaterMark: options?.highWaterMark,
@@ -67,7 +115,7 @@ export function term(options?: WriterOptions): Destination {
  * @param {WriterOptions} options
  * @returns {Destination}
  */
-export function dev(options?: WriterOptions): Destination {
+export function wdev(options?: WriterOptions): Destination {
        return new Writer({
               periodicFlush: options?.periodicFlush,
               highWaterMark: options?.highWaterMark,
