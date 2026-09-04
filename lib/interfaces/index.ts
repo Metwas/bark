@@ -50,7 +50,7 @@ export function file(
  * @param {WriterOptions & { level?: LogLevel }} options
  * @returns {Destination}
  */
-export function term(options: WriterOptions & { level?: LogLevel }): Pipe {
+export function term(options?: WriterOptions & { level?: LogLevel }): Pipe {
        return {
               destination: wterm(options),
               level: (options as any).level ? (options as any).level : info(),
@@ -64,9 +64,23 @@ export function term(options: WriterOptions & { level?: LogLevel }): Pipe {
  * @param {WriterOptions} options
  * @returns {Destination}
  */
-export function dev(options: WriterOptions): Pipe {
+export function dev(options?: WriterOptions): Pipe {
        return {
               destination: wterm(options),
+              level: debug(),
+       };
+}
+
+/**
+ * Creates a new @see Pipe interface pointing to the default stdout console with all log levels set
+ *
+ * @public
+ * @param {WriterOptions} options
+ * @returns {Destination}
+ */
+export function ndev(options?: WriterOptions): Pipe {
+       return {
+              destination: wdev(options),
               level: debug(),
        };
 }
