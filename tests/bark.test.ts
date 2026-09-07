@@ -17,17 +17,12 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { Bark, LogLevel, term } from "@/main";
+import { Bark, term } from "@/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [
-              {
-                     level: LogLevel.INFO,
-                     destination: term(),
-              },
-       ],
+       pipes: [term()],
 });
 
 log.info("Hello World!");
