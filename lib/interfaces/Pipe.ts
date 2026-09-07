@@ -23,7 +23,7 @@ import type { LogLevel } from "@/types/LogLevel";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- *
+ * Writer -> Destination pipe interface
  *
  * @public
  */
