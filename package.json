@@ -8,7 +8,7 @@
        },
        "main": "./lib/main.ts",
        "devDependencies": {
-              "@types/bun": "^1.4.0",
+              "@types/bun": "^1.4.1",
               "@types/node": "^20.19.43",
               "typescript": "^7.0.2"
        },
