@@ -1,6 +1,6 @@
 "use strict";
 
-import { Bark, dev, ndev, wdev, wfile } from "@/main";
+import { Bark, dev, ndev, wdev, wterm } from "@/main";
 import SonicBoom from "sonic-boom";
 const bench = require("fastbench");
 const bunyan = require("bunyan");
@@ -10,7 +10,8 @@ const pino = require("pino");
 
 const dest = fs.createWriteStream("/dev/null");
 
-const message = "Hello World";
+const message =
+       "\u001b[38;2;0;180;90m\u001b[0m\u001b[38;2;0;0;0m\u001b[48;2;0;180;90m INFO \u001b[0m\u001b[38;2;0;180;90m\u001b[0m";
 const plog = pino(dest);
 
 const slog = new SonicBoom({ fd: "/dev/null" });
