@@ -37,7 +37,7 @@ export function file(
 ): Pipe {
        return {
               destination: wfile(pathOrOptions),
-              level: (pathOrOptions as any).level
+              level: (pathOrOptions as any)?.level
                      ? (pathOrOptions as any).level
                      : info(),
        };
@@ -53,7 +53,7 @@ export function file(
 export function term(options?: WriterOptions & { level?: LogLevel }): Pipe {
        return {
               destination: wterm(options),
-              level: (options as any).level ? (options as any).level : info(),
+              level: (options as any)?.level ? (options as any).level : info(),
        };
 }
 
