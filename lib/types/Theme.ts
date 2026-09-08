@@ -17,14 +17,16 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { Color } from "./Color";
+
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-export type Color = [number, number, number];
 export type Layout = {};
 
 export type Style = {
        chips?:
               | boolean
+              | "minimal"
               | {
                        fg?: Color;
                        bg?: Color;
@@ -36,10 +38,12 @@ export type Style = {
        bg?: Color;
 };
 
-export type Theme = {
-       verbose: Style;
-       debug: Style;
-       error: Style;
-       warn: Style;
-       info: Style;
-};
+export type Theme =
+       | "off"
+       | {
+                verbose?: Style;
+                debug?: Style;
+                error?: Style;
+                warn?: Style;
+                info?: Style;
+         };
