@@ -47,10 +47,12 @@ export function file(
  * Creates a new @see Pipe interface pointing to the default stdout console
  *
  * @public
- * @param {WriterOptions & { level?: LogLevel }} options
+ * @param {WriterOptions & { level?: LogLevel, stderr?: boolean  }} options
  * @returns {Destination}
  */
-export function term(options?: WriterOptions & { level?: LogLevel }): Pipe {
+export function term(
+       options?: WriterOptions & { level?: LogLevel; stderr?: boolean },
+): Pipe {
        return {
               destination: wterm(options),
               level: (options as any)?.level ? (options as any).level : info(),
@@ -109,16 +111,18 @@ export function wfile(pathOrOptions: string | WriterOptions): Destination {
  * Creates a new @see Writer destination interface pointing to the default stdout console
  *
  * @public
- * @param {WriterOptions} options
+ * @param {WriterOptions & & { stderr?: boolean  }} options
  * @returns {Destination}
  */
-export function wterm(options?: WriterOptions): Destination {
+export function wterm(
+       options?: WriterOptions & { stderr?: boolean },
+): Destination {
        return new Writer({
+              $: options?.stderr ? process.stderr.fd : process.stdout.fd,
               periodicFlush: options?.periodicFlush,
               highWaterMark: options?.highWaterMark,
               minLength: options?.minLength,
               maxWrite: options?.maxWrite,
-              $: process.stdout.fd,
        });
 }
 
