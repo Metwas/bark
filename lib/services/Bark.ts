@@ -53,41 +53,55 @@ export class Bark {
               } else {
                      this._pipes = [];
               }
+
+              this._compileInfo();
        }
 
        private _pipes: Array<Pipe>;
 
+       /**
+        * Compiled 'info' writer function
+        *
+        * @private
+        * @type {Function}
+        */
+       private _cif: Function = new Function("data", "");
+
        info(log: string): void {
-              const pipes: Array<Pipe> = this._pipes;
-              const length: number = pipes.length;
-              let index: number = 0;
+              this._cif(log);
 
-              for (; index < length; ++index) {
-                     const pipe: Pipe | undefined = pipes[index];
-                     const level: LogLevel = (pipe as Pipe).level;
+              // const pipes: Array<Pipe> = this._pipes;
+              // const length: number = pipes.length;
+              // let index: number = 0;
 
-                     if (level & LogLevel.INFO) {
-                            (pipe as Pipe).destination.write(log);
-                     }
-              }
+              // for (; index < length; ++index) {
+              //        const pipe: Pipe | undefined = pipes[index];
+              //        const level: LogLevel = (pipe as Pipe).level;
+
+              //        if (level & LogLevel.INFO) {
+              //               (pipe as Pipe).destination.write(log);
+              //        }
+              // }
        }
 
-       warn(log: string): void {
-              const pipes: Array<Pipe> = this._pipes;
-              const length: number = pipes.length;
-              let index: number = 0;
-
-              for (; index < length; ++index) {
-                     const pipe: Pipe | undefined = pipes[index];
-                     const level: LogLevel = (pipe as Pipe).level;
-
-                     if (level & LogLevel.WARN) {
-                            (pipe as Pipe).destination.write(log);
-                     }
-              }
-       }
+       warn(log: string): void {}
 
        verbose(log: string): void {}
        error(log: string): void {}
        debug(log: string): void {}
+
+       private _compileInfo(): void {
+              const body = this._pipes
+                     .filter((pipe) => pipe.level & LogLevel.INFO)
+                     .map((_, i) => `destinations[${i}].write(message);`)
+                     .join("\n");
+
+              const destinations = this._pipes
+                     .filter((pipe) => pipe.level & LogLevel.INFO)
+                     .map((pipe) => pipe.destination);
+
+              const fn = new Function("message", "destinations", body);
+
+              this._cif = (message: string) => fn(message, destinations);
+       }
 }
