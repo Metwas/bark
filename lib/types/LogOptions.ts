@@ -18,6 +18,7 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { Pipe } from "@/interfaces/Pipe";
+import type { Theme } from "./Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -42,4 +43,12 @@ export type LogOptions = {
         * @type {String}
         */
        label?: string;
+
+       /**
+        * Logging theme style
+        *
+        * @public
+        * @type {Theme}
+        */
+       theme?: Theme;
 };
