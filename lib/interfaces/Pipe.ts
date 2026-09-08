@@ -19,6 +19,7 @@
 
 import type { Destination } from "./Destination";
 import type { LogLevel } from "@/types/LogLevel";
+import type { Theme } from "@/types/Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -35,6 +36,15 @@ export interface Pipe {
         * @type {Destination}
         */
        destination: Destination;
+
+       /**
+        * Custom theme for this specific @see Pipe & destination interface
+        *
+        * @note This will override the global theme set by @see Bark
+        * @public
+        * @type {Theme}
+        */
+       theme?: Theme;
 
        /**
         * Log level filter for this given @see Pipe interface
