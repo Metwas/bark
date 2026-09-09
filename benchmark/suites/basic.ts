@@ -19,7 +19,7 @@ const bark = new Bark({
        pipes: [ndev()],
 });
 
-const max = 100;
+const max = 1000;
 const blog = bunyan.createLogger({
        name: "myapp",
        streams: [
