@@ -17,8 +17,10 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { Destination } from "@/interfaces/Destination";
 import type { LogOptions } from "@/types/LogOptions";
 import type { Pipe } from "@/interfaces/Pipe";
+import type { Theme } from "@/types/Theme";
 import { LogLevel } from "@/types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -54,7 +56,7 @@ export class Bark {
                      this._pipes = [];
               }
 
-              this._compileInfo();
+              this._compile();
        }
 
        private _pipes: Array<Pipe>;
@@ -65,43 +67,122 @@ export class Bark {
         * @private
         * @type {Function}
         */
-       private _cif: Function = new Function("data", "");
+       private _cif!: Function;
 
-       info(log: string): void {
+       /**
+        * Compiled 'warn' writer function
+        *
+        * @private
+        * @type {Function}
+        */
+       private _cwf!: Function;
+
+       /**
+        * Compiled 'error' writer function
+        *
+        * @private
+        * @type {Function}
+        */
+       private _cef!: Function;
+
+       /**
+        * Compiled 'verbose' writer function
+        *
+        * @private
+        * @type {Function}
+        */
+       private _cvf!: Function;
+
+       /**
+        * Compiled 'debug' writer function
+        *
+        * @private
+        * @type {Function}
+        */
+       private _cdf!: Function;
+
+       public info(log: string): void {
               this._cif(log);
-
-              // const pipes: Array<Pipe> = this._pipes;
-              // const length: number = pipes.length;
-              // let index: number = 0;
-
-              // for (; index < length; ++index) {
-              //        const pipe: Pipe | undefined = pipes[index];
-              //        const level: LogLevel = (pipe as Pipe).level;
-
-              //        if (level & LogLevel.INFO) {
-              //               (pipe as Pipe).destination.write(log);
-              //        }
-              // }
        }
 
-       warn(log: string): void {}
+       public warn(log: string): void {
+              this._cwf(log);
+       }
 
-       verbose(log: string): void {}
-       error(log: string): void {}
-       debug(log: string): void {}
+       public verbose(log: string): void {
+              this._cvf(log);
+       }
 
-       private _compileInfo(): void {
-              const body = this._pipes
-                     .filter((pipe) => pipe.level & LogLevel.INFO)
-                     .map((_, i) => `destinations[${i}].write(message);`)
-                     .join("\n");
+       public error(log: string): void {
+              this._cef(log);
+       }
 
-              const destinations = this._pipes
-                     .filter((pipe) => pipe.level & LogLevel.INFO)
-                     .map((pipe) => pipe.destination);
+       public debug(log: string): void {
+              this._cdf(log);
+       }
 
-              const fn = new Function("message", "destinations", body);
+       private _compile(): void {
+              const pipes: Array<Pipe> = this._pipes;
+              const length: number = pipes.length;
+              let index: number = 0;
 
-              this._cif = (message: string) => fn(message, destinations);
+              const idest: Array<Destination> = [];
+              let info: string = "";
+              let ic: number = 0;
+
+              const edest: Array<Destination> = [];
+              let error: string = "";
+              let ec: number = 0;
+
+              const wdest: Array<Destination> = [];
+              let warn: string = "";
+              let wc: number = 0;
+
+              const ddest: Array<Destination> = [];
+              let debug: string = "";
+              let dc: number = 0;
+
+              const vdest: Array<Destination> = [];
+              let verbose: string = "";
+              let vc: number = 0;
+
+              for (; index < length; ++index) {
+                     const pipe: Pipe = pipes[index]!;
+
+                     const destination: Destination = pipe.destination;
+                     const theme: Theme | undefined = pipe.theme;
+                     const level: LogLevel = pipe.level;
+
+                     if (level & LogLevel.INFO) {
+                            idest.push(destination);
+                            info += `this[${ic++}].write(message); `;
+                     }
+
+                     if (level & LogLevel.WARN) {
+                            wdest.push(destination);
+                            warn += `this[${wc++}].write(message); `;
+                     }
+
+                     if (level & LogLevel.ERROR) {
+                            edest.push(destination);
+                            error += `this[${ec++}].write(message); `;
+                     }
+
+                     if (level & LogLevel.VERBOSE) {
+                            vdest.push(destination);
+                            verbose += `this[${vc++}].write(message); `;
+                     }
+
+                     if (level & LogLevel.DEBUG) {
+                            ddest.push(destination);
+                            debug += `this[${dc++}].write(message); `;
+                     }
+              }
+
+              this.info = new Function("message", info).bind(idest);
+              this.warn = new Function("message", warn).bind(wdest);
+              this.error = new Function("message", error).bind(edest);
+              this.debug = new Function("message", debug).bind(ddest);
+              this.verbose = new Function("message", verbose).bind(vdest);
        }
 }
