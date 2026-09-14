@@ -21,29 +21,37 @@ import type { Color } from "./Color";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-export type Layout = {};
+export type ThemeValueCallback = (context: any) => any;
 
-export type Style = {
-       chips?:
-              | boolean
-              | "minimal"
-              | {
-                       fg?: Color;
-                       bg?: Color;
-                       rounded?: boolean;
-                       padding?: number;
-                };
-       layout?: Layout;
+export type CoreThemeOptions = {
+       value?: string | ThemeValueCallback;
+       dynamic?: boolean;
+       key?: string;
        fg?: Color;
        bg?: Color;
 };
 
+export type LevelOptions = {
+       info: CoreThemeOptions;
+       warn: CoreThemeOptions;
+       error: CoreThemeOptions;
+       verbose: CoreThemeOptions;
+       debug: CoreThemeOptions;
+};
+
+export type ThemeOptions =
+       | LevelOptions
+       | {
+                [key: string]:
+                       | LevelOptions
+                       | (CoreThemeOptions & {
+                                $?: LevelOptions | CoreThemeOptions;
+                         });
+         };
+
 export type Theme =
        | "off"
        | {
-                verbose?: Style;
-                debug?: Style;
-                error?: Style;
-                warn?: Style;
-                info?: Style;
+                options: LevelOptions | ThemeOptions;
+                template: string;
          };
