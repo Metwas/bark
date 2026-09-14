@@ -17,10 +17,17 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { Pipe } from "@/interfaces/Pipe";
+import type { LogCompileProvider } from "@/core/services/LogCompileProvider";
+import type { Logger } from "@/core/Logger";
+import type { Pipe } from "@/core/Pipe";
 import type { Theme } from "./Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+/**
+ * @public
+ */
+export type LogFactoryFunction = (log: Logger) => LogCompileProvider;
 
 /**
  * LogService constructor options
@@ -43,6 +50,14 @@ export type LogOptions = {
         * @type {String}
         */
        label?: string;
+
+       /**
+        * Log function(s) compiler provider
+        *
+        * @public
+        * @type {LogFactoryFunction}
+        */
+       compiler?: LogFactoryFunction;
 
        /**
         * Logging theme style
