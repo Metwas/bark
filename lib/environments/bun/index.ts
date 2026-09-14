@@ -17,10 +17,11 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LogLevel, WriterOptions } from "@/types";
-import type { Destination } from "./Destination";
+import type { WriterOptions } from "@/types/WriterOptions";
+import type { Destination } from "@/core/Destination";
+import type { LogLevel, Theme } from "@/types";
 import { debug, info } from "@/global/levels";
-import type { Pipe } from "./Pipe";
+import type { Pipe } from "@/core/Pipe";
 import { Writer } from "./Writer";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -33,10 +34,12 @@ import { Writer } from "./Writer";
  * @returns {Destination}
  */
 export function file(
-       pathOrOptions: string | (WriterOptions & { level?: LogLevel }),
+       pathOrOptions:
+              string | (WriterOptions & { level?: LogLevel; theme?: Theme }),
 ): Pipe {
        return {
               destination: wfile(pathOrOptions),
+              theme: (pathOrOptions as any)?.theme,
               level: (pathOrOptions as any)?.level
                      ? (pathOrOptions as any).level
                      : info(),
@@ -51,11 +54,16 @@ export function file(
  * @returns {Destination}
  */
 export function term(
-       options?: WriterOptions & { level?: LogLevel; stderr?: boolean },
+       options?: WriterOptions & {
+              level?: LogLevel;
+              theme?: Theme;
+              stderr?: boolean;
+       },
 ): Pipe {
        return {
-              destination: wterm(options),
               level: (options as any)?.level ? (options as any).level : info(),
+              destination: wterm(options),
+              theme: options?.theme,
        };
 }
 
@@ -66,9 +74,10 @@ export function term(
  * @param {WriterOptions} options
  * @returns {Destination}
  */
-export function dev(options?: WriterOptions): Pipe {
+export function dev(options?: WriterOptions & { theme?: Theme }): Pipe {
        return {
               destination: wterm(options),
+              theme: options?.theme,
               level: debug(),
        };
 }
@@ -80,9 +89,10 @@ export function dev(options?: WriterOptions): Pipe {
  * @param {WriterOptions} options
  * @returns {Destination}
  */
-export function ndev(options?: WriterOptions): Pipe {
+export function ndev(options?: WriterOptions & { theme?: Theme }): Pipe {
        return {
               destination: wdev(options),
+              theme: options?.theme,
               level: debug(),
        };
 }
@@ -142,3 +152,7 @@ export function wdev(options?: WriterOptions): Destination {
               $: "/dev/null",
        });
 }
+
+export * from "@/types/WriterOptions";
+export * from "./Writer";
+export * from "@/main";

@@ -24,7 +24,7 @@ import {
 } from "@/global/writer";
 
 import type { WriterOptions } from "@/types/WriterOptions";
-import type { Destination } from "./Destination";
+import type { Destination } from "../../core/Destination";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -269,10 +269,6 @@ export class Writer implements Destination {
         * @param {Number} length
         */
        private _remain(length: number): void {
-              /** Length is byte length, so slicing strings might result in broken data if string is unicoded such as emoji.
-               *  Use Buffer.from(str) and slice from this to get a more accurate result
-               *  But for now this will do whilst I find something performant when using Buffers.
-               * */
               this._wbf = this._wbf.slice(length);
               this._lenth -= length;
 

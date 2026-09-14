@@ -18,12 +18,26 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LogCompileProvider } from "./LogCompileProvider";
+import { createThemeString } from "@/tools/theme";
 import type { Destination } from "../Destination";
-import type { LogLevel, Theme } from "@/types";
+import { LogLevel, type Theme } from "@/types";
 import type { Logger } from "../Logger";
 import type { Pipe } from "../Pipe";
+import { fstring } from "@/tools/formats";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+/**
+ * Log function(s) cache type
+ *
+ * @public
+ */
+type LogCache = {
+       writes: Array<Destination>;
+       themes: Array<string>;
+       keys: Array<string>;
+       code: string;
+};
 
 /**
  * Just-in-time log compile provider
@@ -38,6 +52,14 @@ export class JITProvider implements LogCompileProvider {
        public constructor(public readonly logger: Logger) {}
 
        /**
+        * Log functions cache
+        *
+        * @private
+        * @type {Map<LogLevel, LogCache>}
+        */
+       private _cache: Map<LogLevel, LogCache> = new Map<LogLevel, LogCache>();
+
+       /**
         * Compiles all @see Pipe interfaces attached to the @see Logger.
         * This includes compiling each log level and themes to the respected JIT function
         * This avoids runtime lookups, speeding logging output dramatically.
@@ -50,6 +72,51 @@ export class JITProvider implements LogCompileProvider {
               let index: number = 0;
 
               const globalLevel: LogLevel = this.logger.level() ?? 0xff;
+              const self: this = this;
+
+              this._cache.clear();
+
+              const _ = function (pipe: Pipe, level: LogLevel): void {
+                     const destination: Destination = pipe.destination;
+                     const theme: Theme | undefined = pipe.theme;
+
+                     let logs: LogCache;
+
+                     if (self._cache.has(level) === false) {
+                            logs = {
+                                   writes: [],
+                                   themes: [],
+                                   code: "",
+                                   keys: [],
+                            };
+
+                            self._cache.set(level, logs);
+                     } else {
+                            logs = self._cache.get(level)!;
+                     }
+
+                     const _theme: string = theme
+                            ? createThemeString(theme, level)
+                            : "";
+                     let themeKey: string = "";
+
+                     if (_theme) {
+                            themeKey = "t" + logs.themes.length;
+                            logs.themes.push("let " + themeKey + "=" + _theme);
+                            logs.themes.push(
+                                   "let time=" +
+                                          fstring(() => {
+                                                 return Date.now();
+                                          }) +
+                                          ";",
+                            );
+                     }
+
+                     const key: string = "d" + logs.keys.length;
+                     logs.code += `${key}.write(${_theme ? themeKey + "+'{ name: matt }'+" : ""} m + '\\n');`;
+                     logs.writes.push(destination);
+                     logs.keys.push(key);
+              };
 
               for (; index < length; ++index) {
                      const pipe: Pipe | undefined = pipes[index];
@@ -58,9 +125,70 @@ export class JITProvider implements LogCompileProvider {
                             continue;
                      }
 
-                     const destination: Destination = pipe.destination;
-                     const theme: Theme | undefined = pipe.theme;
-                     const level: LogLevel = pipe.level;
+                     if (globalLevel & pipe.level & LogLevel.INFO) {
+                            _(pipe, LogLevel.INFO);
+                     }
+
+                     if (globalLevel & pipe.level & LogLevel.WARN) {
+                            _(pipe, LogLevel.WARN);
+                     }
+
+                     if (globalLevel & pipe.level & LogLevel.ERROR) {
+                            _(pipe, LogLevel.ERROR);
+                     }
+
+                     if (globalLevel & pipe.level & LogLevel.VERBOSE) {
+                            _(pipe, LogLevel.VERBOSE);
+                     }
+
+                     if (globalLevel & pipe.level & LogLevel.DEBUG) {
+                            _(pipe, LogLevel.DEBUG);
+                     }
+              }
+
+              if (this._cache.has(LogLevel.INFO)) {
+                     const logs: LogCache = this._cache.get(LogLevel.INFO)!;
+
+                     this.logger.info = new Function(
+                            ...logs.keys,
+                            `${logs.themes.length > 0 ? logs.themes.join(";") + ";" : ""}return function(m){${logs.code}}`,
+                     )(...logs.writes);
+              }
+
+              if (this._cache.has(LogLevel.WARN)) {
+                     const logs: LogCache = this._cache.get(LogLevel.WARN)!;
+
+                     this.logger.warn = new Function(
+                            ...logs.keys,
+                            `return function(m){${logs.code}}`,
+                     )(...logs.writes);
+              }
+
+              if (this._cache.has(LogLevel.ERROR)) {
+                     const logs: LogCache = this._cache.get(LogLevel.ERROR)!;
+
+                     this.logger.error = new Function(
+                            ...logs.keys,
+                            `return function(m){${logs.code}}`,
+                     )(...logs.writes);
+              }
+
+              if (this._cache.has(LogLevel.VERBOSE)) {
+                     const logs: LogCache = this._cache.get(LogLevel.VERBOSE)!;
+
+                     this.logger.verbose = new Function(
+                            ...logs.keys,
+                            `return function(m){${logs.code}}`,
+                     )(...logs.writes);
+              }
+
+              if (this._cache.has(LogLevel.DEBUG)) {
+                     const logs: LogCache = this._cache.get(LogLevel.DEBUG)!;
+
+                     this.logger.debug = new Function(
+                            ...logs.keys,
+                            `return function(m){${logs.code}}`,
+                     )(...logs.writes);
               }
        }
 }
