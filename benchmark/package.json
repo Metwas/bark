@@ -7,19 +7,20 @@
        "type": "module",
        "main": "index.js",
        "scripts": {
-              "test": "echo \"Error: no test specified\" && exit 1"
+              "test": "echo \"Error: no test specified\" && exit 1",
+              "bench*100000": "hyperfine --warmup 10 --runs 50 'bun run bench.ts bark 100000' 'bun run bench.ts bark_writer 100000' 'bun run bench.ts pino 100000' 'bun run bench.ts sonic 100000' 'bun run bench.ts bunyan 100000' 'bun run bench.ts winston 100000'",
+              "bench*10000": "hyperfine --warmup 10 --runs 50 'bun run bench.ts bark 10000' 'bun run bench.ts bark_writer 10000' 'bun run bench.ts pino 10000' 'bun run bench.ts sonic 10000' 'bun run bench.ts bunyan 10000' 'bun run bench.ts winston 10000'",
+              "bench*1000": "hyperfine --warmup 10 --runs 50 'bun run bench.ts bark 1000' 'bun run bench.ts bark_writer 1000' 'bun run bench.ts pino 1000' 'bun run bench.ts sonic 1000' 'bun run bench.ts bunyan 1000' 'bun run bench.ts winston 1000'"
        },
        "dependencies": {
-              "@geeko/log": "^1.3.2",
               "benchmark": "^2.1.4",
-              "bole": "^6.0.12",
               "bunyan": "^1.8.15",
-              "debug": "^4.4.3",
               "fastbench": "^1.0.1",
               "pino": "^10.3.1",
               "winston": "^3.19.0"
        },
        "devDependencies": {
-              "@types/bun": "^1.4.1"
+              "@types/bun": "^1.4.2",
+              "@types/bunyan": "^1.8.11"
        }
 }
