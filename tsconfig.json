@@ -24,7 +24,7 @@
               },
 
               "noUnusedLocals": true,
-              "noUnusedParameters": false,
+              "noUnusedParameters": true,
               "noPropertyAccessFromIndexSignature": false,
        },
 }
