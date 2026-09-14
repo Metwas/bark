@@ -17,12 +17,26 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { Bark, term } from "@/main";
+import {
+       LogLevel,
+       verbose,
+       debug,
+       error,
+       info,
+       term,
+       Bark,
+       geeko,
+       fstring,
+} from "@/environments/bun";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term()],
+       pipes: [term({ level: debug(), theme: geeko })],
 });
 
 log.info("Hello World!");
+// log.warn("[warn] Hello World!\n");
+// log.error("[error] Hello World!\n");
+// log.debug("[debug] Hello World!\n");
+// log.verbose("[verbose] Hello World!\n");
