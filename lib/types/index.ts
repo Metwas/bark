@@ -15,6 +15,8 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-export * from "./WriterOptions";
 export * from "./LogOptions";
 export * from "./LogLevel";
+export * from "./Theme";
+export * from "./Color";
+export * from "./Log";
