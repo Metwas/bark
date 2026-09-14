@@ -32,6 +32,26 @@ export function info(): LogLevel {
 }
 
 /**
+ * Creates the default 'error' level tier which contains only 'error' logs
+ *
+ * @public
+ * @returns {LogLevel}
+ */
+export function error(): LogLevel {
+       return LogLevel.ERROR;
+}
+
+/**
+ * Creates the default 'warn' level tier which contains the 'warn' & 'error' logs
+ *
+ * @public
+ * @returns {LogLevel}
+ */
+export function warn(): LogLevel {
+       return LogLevel.ERROR | LogLevel.WARN;
+}
+
+/**
  * Creates the default 'verbose' level tier which contains the 'verbose', 'info', 'warn' & 'error' logs
  *
  * @public
