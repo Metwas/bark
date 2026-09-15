@@ -19,44 +19,14 @@
 
 import type { LogLevel } from "@/types/LogLevel";
 import type { Theme } from "@/types";
-import { Colors } from "@/main";
+
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 export function createThemeString(theme: Theme, level: LogLevel): string {
-       return "'\u001b[48;2;30;144;120m\u001b[38;2;255;255;255m App \u001b[0m '";
-}
+       // @TODO color resolver - based on
+       if (!theme || theme === "off") {
+              return "";
+       }
 
-export function basic(): Theme {
-       return {
-              options: {
-                     level: {
-                            value: (context: any): number => {
-                                   return context.level;
-                            },
-                            $: {}, // inherit from
-                            key: "le",
-                     },
-                     timestamp: {
-                            value: (): number => {
-                                   return Date.now();
-                            },
-                            dynamic: true,
-                            key: "ts",
-                     },
-                     badge: {
-                            fg: Colors.brightWhite,
-                            bg: Colors.green,
-                            value: "App",
-                            key: "ba",
-                     },
-              },
-              template: "$level $timestamp $badge $message",
-       };
-}
-
-export function json(props?: any): Theme {
-       return {
-              options: {},
-              template: "{ $level, $timestamp, $badge, $message }",
-       };
+       return "";
 }
