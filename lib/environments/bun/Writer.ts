@@ -142,21 +142,19 @@ export class Writer implements Destination {
         * @returns {Boolean} True if backpressure needs to be applied
         */
        public write(data: string): boolean {
-              const lenth: number = this._lenth + data.length;
+              this._lenth += data.length;
               const buffer: Array<string> = this._pbf;
 
               // Append to the last chunk if it still fits.
               if (
-                     buffer.length === 0 || // @ts-ignore
-                     buffer[buffer.length - 1].length + data.length >
+                     buffer.length === 0 ||
+                     buffer[buffer.length - 1]!.length + data.length >
                             this._mwrite
               ) {
                      buffer.push(data);
               } else {
                      buffer[buffer.length - 1] += data;
               }
-
-              this._lenth = lenth;
 
               if (!this._writing && this._lenth >= this._mlength) {
                      this._write();
@@ -171,15 +169,9 @@ export class Writer implements Destination {
         * @public
         */
        public flush(): void {
-              if (this._writing) {
-                     return;
+              if (!this._writing && this._pbf.length) {
+                     this._write();
               }
-
-              if (this._pbf.length === 0) {
-                     return;
-              }
-
-              this._write();
        }
 
        /**
@@ -226,8 +218,8 @@ export class Writer implements Destination {
         * @private
         */
        private _write(): void {
-              if (this._writing) {
-                     return;
+              if (this._writing || this._pbf.length === 0) {
+                     return void 0;
               }
 
               this._writing = true;
@@ -242,7 +234,7 @@ export class Writer implements Destination {
         * @private
         */
        private _push(): void {
-              if (!this._wbf) {
+              if (!this._wbf.length) {
                      this._finish();
                      return void 0;
               }
