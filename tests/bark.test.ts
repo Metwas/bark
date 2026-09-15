@@ -25,17 +25,45 @@ import {
        info,
        term,
        Bark,
-       geeko,
        fstring,
+       noStyle,
+       Colors,
 } from "@/environments/bun";
+import {
+       CREATE_ROUNDED_TAG,
+       CREATE_TAG,
+       RGB_ANSI_256,
+       RGB_ANSI_16,
+} from "@/tools/colors/term/chalk";
+import { isBun, isNode, isWeb } from "@/tools/runtime";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term({ level: debug(), theme: geeko })],
+       pipes: [term({ level: debug(), theme: noStyle })],
 });
 
-log.info("Hello World!");
+// log.info(CREATE_ROUNDED_TAG("Info") + " " + Date.now());
+
+console.log(
+       CREATE_TAG(
+              "Is node: " +
+                     isNode() +
+                     " is bun: " +
+                     isBun() +
+                     " is Web: " +
+                     isWeb(),
+       ) +
+              " " +
+              Date.now() +
+              " " +
+              CREATE_TAG("Info") +
+              " " +
+              RGB_ANSI_16(Colors.red) +
+              " test" +
+              RGB_ANSI_256(Colors.blue) +
+              " test 2",
+);
 // log.warn("[warn] Hello World!\n");
 // log.error("[error] Hello World!\n");
 // log.debug("[debug] Hello World!\n");
