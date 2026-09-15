@@ -19,7 +19,7 @@
  * Gets the function source string from the provided @see Function.
  *
  * @public
- * @param {(...args: any[]) => unknown}
+ * @param {(...args: any[]) => unknown} fn
  * @returns {String}
  */
 export function fstring(fn: (...args: any[]) => unknown): string {
