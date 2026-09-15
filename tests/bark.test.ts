@@ -43,27 +43,7 @@ const log: Bark = new Bark({
        pipes: [term({ level: debug(), theme: noStyle })],
 });
 
-// log.info(CREATE_ROUNDED_TAG("Info") + " " + Date.now());
-
-console.log(
-       CREATE_TAG(
-              "Is node: " +
-                     isNode() +
-                     " is bun: " +
-                     isBun() +
-                     " is Web: " +
-                     isWeb(),
-       ) +
-              " " +
-              Date.now() +
-              " " +
-              CREATE_TAG("Info") +
-              " " +
-              RGB_ANSI_16(Colors.red) +
-              " test" +
-              RGB_ANSI_256(Colors.blue) +
-              " test 2",
-);
+log.info(CREATE_TAG("Info") + " " + Date.now());
 // log.warn("[warn] Hello World!\n");
 // log.error("[error] Hello World!\n");
 // log.debug("[debug] Hello World!\n");
