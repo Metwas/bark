@@ -1,10 +1,4 @@
-import {
-       Bark,
-       type Destination,
-       geeko,
-       ndev,
-       wdev,
-} from "../lib/environments/bun";
+import { Bark, type Destination, ndev, wdev } from "../lib/environments/bun";
 import SonicBoom from "sonic-boom";
 import winston from "winston";
 import bunyan from "bunyan";
@@ -25,7 +19,7 @@ const wlog = winston.createLogger({
 });
 
 const bark: Bark = new Bark({
-       pipes: [ndev({ theme: geeko })],
+       pipes: [ndev()],
 });
 
 const writer: Destination = wdev();
