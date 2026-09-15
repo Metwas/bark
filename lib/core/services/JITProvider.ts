@@ -21,9 +21,9 @@ import type { LogCompileProvider } from "./LogCompileProvider";
 import { createThemeString } from "@/tools/theme";
 import type { Destination } from "../Destination";
 import { LogLevel, type Theme } from "@/types";
+import { fstring } from "@/tools/formats";
 import type { Logger } from "../Logger";
 import type { Pipe } from "../Pipe";
-import { fstring } from "@/tools/formats";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -113,7 +113,7 @@ export class JITProvider implements LogCompileProvider {
                      }
 
                      const key: string = "d" + logs.keys.length;
-                     logs.code += `${key}.write(${_theme ? themeKey + "+'{ name: matt }'+" : ""} m + '\\n');`;
+                     logs.code += `${key}.write(${_theme ? themeKey : ""} m + '\\n');`;
                      logs.writes.push(destination);
                      logs.keys.push(key);
               };
