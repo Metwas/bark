@@ -35,11 +35,11 @@ export class Bark implements Logger {
         * @param {LogOptions} options
         */
        public constructor(options?: LogOptions) {
-              options?.pipes && this.pipe(options.pipes);
-
               this._compiler = options?.compiler
                      ? options.compiler(this)
                      : new JITProvider(this);
+
+              options?.pipes && this.pipe(options.pipes);
        }
 
        /**
