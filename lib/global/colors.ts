@@ -15,12 +15,21 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import type { RGB } from "@/types/Color";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
 /**
  * Common ANSI 16 colors
  *
  * @public
  */
 export const Colors = {
+       RGB: function (r: number, g: number, b: number): RGB {
+              return [r, g, b];
+       },
        black: [0, 0, 0],
        red: [128, 0, 0],
        green: [0, 128, 0],
