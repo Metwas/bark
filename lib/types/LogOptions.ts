@@ -19,6 +19,7 @@
 
 import type { LogCompileProvider } from "@/core/services/LogCompileProvider";
 import type { Logger } from "@/core/Logger";
+import type { LogLevel } from "./LogLevel";
 import type { Pipe } from "@/core/Pipe";
 import type { Theme } from "./Theme";
 
@@ -41,7 +42,16 @@ export type LogOptions = {
         * @public
         * @type {Array<Pipe>}
         */
-       pipes: Array<Pipe>;
+       pipes?: Array<Pipe>;
+
+       /**
+        * Sets the global log level - overriding all @see Pipe interfaces connected.
+        * Setting to 0xFF retores log levels configured by the @see Pipe interfaces
+        *
+        * @public
+        * @param {LogLevel} level
+        */
+       level?: LogLevel | number;
 
        /**
         * Log custom label/tag
