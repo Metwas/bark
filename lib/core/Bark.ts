@@ -39,7 +39,13 @@ export class Bark implements Logger {
                      ? options.compiler(this)
                      : new JITProvider(this);
 
-              options?.pipes && this.pipe(options.pipes);
+              this.level(options?.level);
+
+              if (!options?.pipes || options?.pipes?.length === 0) {
+                     //this.pipe(); // auto-detect default pipe for the environment, such as term, or web
+              } else {
+                     this.pipe(options.pipes);
+              }
        }
 
        /**
@@ -48,7 +54,7 @@ export class Bark implements Logger {
         * @private
         * @type {Array<Pipe>}
         */
-       private _pipes: Array<Pipe> = [];
+       private _pipes!: Array<Pipe>;
 
        /**
         * Sets the global log level - overriding all @see Pipe interfaces connected.
@@ -85,6 +91,10 @@ export class Bark implements Logger {
               const pipes: Array<Pipe> = Array.isArray(pipe) ? pipe : [pipe];
               const length: number = pipes.length;
               let index: number = 0;
+
+              if (!this._pipes) {
+                     this._pipes = [];
+              }
 
               for (; index < length; ++index) {
                      // remove from array if not valid
