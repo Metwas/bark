@@ -6,8 +6,6 @@
               "type": "git",
               "url": "git+https://codeberg.org/Geeko-IO/bark.git"
        },
-       "module": "lib/main.ts",
-       "main": "lib/main.ts",
        "devDependencies": {
               "@types/bun": "^1.4.2",
               "typescript": "^7.0.2"
@@ -26,12 +24,15 @@
        },
        "exports": {
               ".": {
-                     "bun": "lib/environments/bun.ts",
-                     "browser": "lib/environments/web.ts",
-                     "types": "lib/environments/index.ts",
-                     "default": "lib/environments/main.ts"
+                     "bun": "./lib/environments/bun/index.ts",
+                     "browser": "./lib/environments/web/index.ts",
+                     "default": "./lib/main.ts"
               },
-              "./bun": "lib/environments/bun.ts",
-              "./web": "lib/environments/web.ts"
+              "./bun": {
+                     "default": "./lib/environments/bun/index.ts"
+              },
+              "./web": {
+                     "default": "./lib/environments/web/index.ts"
+              }
        }
 }
