@@ -39,19 +39,17 @@ export type LevelOptions = {
        debug: CoreThemeOptions;
 };
 
-export type ThemeOptions =
-       | LevelOptions
-       | {
-                [key: string]:
-                       | LevelOptions
-                       | (CoreThemeOptions & {
-                                $?: LevelOptions | CoreThemeOptions;
-                         });
-         };
+export type ThemeOptions = {
+       [key: string]:
+              | LevelOptions
+              | (CoreThemeOptions & {
+                       root?: LevelOptions | CoreThemeOptions;
+                });
+};
 
 export type Theme =
        | "off"
        | {
-                options: LevelOptions | ThemeOptions;
+                $: ThemeOptions;
                 template: string;
          };
