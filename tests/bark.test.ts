@@ -40,7 +40,7 @@ import { isBun, isNode, isWeb } from "@/tools/runtime";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term({ level: debug(), theme: noStyle })],
+       pipes: [term()],
 });
 
 log.info(CREATE_TAG("Info") + " " + Date.now());
