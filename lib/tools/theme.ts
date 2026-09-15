@@ -23,7 +23,7 @@ import type { Theme } from "@/types";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 export function createThemeString(theme: Theme, level: LogLevel): string {
-       // @TODO color resolver - based on
+       // @TODO color resolver
        if (!theme || theme === "off") {
               return "";
        }
