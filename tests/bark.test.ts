@@ -28,6 +28,8 @@ import {
        fstring,
        noStyle,
        Colors,
+       datetime,
+       time,
 } from "@/environments/bun";
 import {
        CREATE_ROUNDED_TAG,
@@ -43,7 +45,9 @@ const log: Bark = new Bark({
        pipes: [term()],
 });
 
-log.info(CREATE_TAG("Info") + " " + Date.now());
+setInterval(() => {
+       log.info(datetime());
+}, 2000);
 // log.warn("[warn] Hello World!\n");
 // log.error("[error] Hello World!\n");
 // log.debug("[debug] Hello World!\n");
