@@ -22,6 +22,42 @@ import type { Color } from "@/types/Color";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+export interface Style {
+       /**
+        * Foreground color for this property
+        *
+        * @public
+        * @type {Color}
+        */
+       fg?: Color;
+
+       /**
+        * Background color for this property
+        *
+        * @public
+        * @type {Color}
+        */
+       bg?: Color;
+
+       /**
+        *
+        */
+       padding?: number;
+       margin?: number;
+
+       italic?: boolean;
+       underline?: boolean;
+       bold?: boolean;
+}
+
+export type LevelOptions = {
+       info: Style;
+       warn: Style;
+       error: Style;
+       verbose: Style;
+       debug: Style;
+};
+
 /**
  * @public
  */
@@ -38,9 +74,9 @@ export interface ThemeToken<T = unknown> {
         * Defaults static lookup.
         *
         * @public
-        * @type {Record<string | number, T>}
+        * @type {Record<string, ThemeToken<T>>}
         */
-       root?: Record<string | number, T>;
+       root?: Record<string, ThemeToken<T>>;
 
        /**
         * Runtime value provider.
@@ -58,21 +94,7 @@ export interface ThemeToken<T = unknown> {
         */
        dynamic?: boolean;
 
-       /**
-        * Foreground color for this property
-        *
-        * @public
-        * @type {Color}
-        */
-       fg?: Color;
-
-       /**
-        * Background color for this property
-        *
-        * @public
-        * @type {Color}
-        */
-       bg?: Color;
+       levels?: LevelOptions;
 }
 
 /**
