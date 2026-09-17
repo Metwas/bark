@@ -19,5 +19,6 @@ export * from "./global/levels";
 export * from "./global/themes";
 export * from "./global/colors";
 export * from "./tools/formats";
+export * from "./tools/time";
 export * from "./types";
 export * from "./core";
