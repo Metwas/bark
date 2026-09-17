@@ -15,6 +15,12 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import type { LogLevel } from "./LogLevel";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
 /**
  * Default logger function type
  *
@@ -22,3 +28,27 @@
  * @param {String} message
  */
 export type Log = (message: string) => void;
+
+/**
+ * String callback function
+ *
+ * @public
+ */
+export type StringCallback = () => string;
+
+/**
+ * Number callback function
+ *
+ * @public
+ */
+export type NumberCallback = () => number;
+
+/**
+ * Bark logger context
+ *
+ * @public
+ */
+export type LogContext = {
+       level?: LogLevel;
+       tag?: string;
+};
