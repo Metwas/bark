@@ -17,6 +17,5 @@
 
 export * from "./LogOptions";
 export * from "./LogLevel";
-export * from "./Theme";
 export * from "./Color";
 export * from "./Log";
