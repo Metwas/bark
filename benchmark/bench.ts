@@ -37,7 +37,7 @@ culpa qui officia deserunt mollit anim id est laborum.
 
 ${"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ".repeat(100)}
 `;
-const short_message: string = "Hello World!";
+const short_message: string = "Hello World!🔥🔥🔥";
 const message: string = short_message;
 
 switch (target) {
