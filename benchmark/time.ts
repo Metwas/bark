@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { time, timestamp, datetime } from "@/tools/time";
+import { time, timestamp, datetime, getDate, date } from "@/tools/time";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -28,6 +28,17 @@ function dateNative(): string {
        const d = new Date();
        return d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
 }
+
+const d = new Date();
+function getDateNative(): any {
+       return {
+              year: d.getFullYear(),
+              month: d.getMonth() + 1,
+              day: d.getDate(),
+       };
+}
+
+const n = Date.now();
 
 switch (target) {
        case "timestamp":
@@ -45,9 +56,24 @@ switch (target) {
                      const a = time();
               }
               break;
+       case "cache_date":
+              for (let i = 0; i < iterations; i++) {
+                     const g = date();
+              }
+              break;
        case "datetime":
               for (let i = 0; i < iterations; i++) {
                      const d = datetime();
+              }
+              break;
+       case "getDate":
+              for (let i = 0; i < iterations; i++) {
+                     const e = getDate(n);
+              }
+              break;
+       case "getDateNative":
+              for (let i = 0; i < iterations; i++) {
+                     const f = getDateNative();
               }
               break;
 }
