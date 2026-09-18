@@ -90,18 +90,25 @@ export function createDate(): StringCallback {
        let df: string = "";
 
        const dmz: number = 86400000;
-       let n: number = Date.now();
+       let n: number;
 
        const cd: Function = function (): void {
               clearTimeout(t);
               n = Date.now();
-              const d: Datestamp = getDate(n);
+              const d: Date = new Date();
 
-              df = d.day + "/" + d.month + "/" + d.year + " ";
+              df =
+                     d.getDate() +
+                     "/" +
+                     (d.getMonth() + 1) +
+                     "/" +
+                     d.getFullYear() +
+                     " ";
 
               const ln: number = n - TZ * 60_000;
               const ms: number = dmz - (ln % dmz);
               t = setTimeout(cd, ms);
+              t.unref();
        };
 
        cd();
