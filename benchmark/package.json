@@ -11,12 +11,10 @@
               "bench*100000": "hyperfine --warmup 10 --runs 50 'bun run bench.ts bark 100000' 'bun run bench.ts bark_writer 100000' 'bun run bench.ts pino 100000' 'bun run bench.ts sonic 100000' 'bun run bench.ts bunyan 100000' 'bun run bench.ts winston 100000'",
               "bench*10000": "hyperfine --warmup 10 --runs 50 'bun run bench.ts bark 10000' 'bun run bench.ts bark_writer 10000' 'bun run bench.ts pino 10000' 'bun run bench.ts sonic 10000' 'bun run bench.ts bunyan 10000' 'bun run bench.ts winston 10000'",
               "bench*1000": "hyperfine --warmup 10 --runs 50 'bun run bench.ts bark 1000' 'bun run bench.ts bark_writer 1000' 'bun run bench.ts pino 1000' 'bun run bench.ts sonic 1000' 'bun run bench.ts bunyan 1000' 'bun run bench.ts winston 1000'",
-              "bench_time": "hyperfine --warmup 10 --runs 50 'bun run time.ts date' 'bun run time.ts cache_time' 'bun run time.ts timestamp' 'bun run time.ts datetime'"
+              "bench_time": "hyperfine --warmup 10 --runs 50 'bun run time.ts date' 'bun run time.ts cache_time' 'bun run time.ts cache_date' 'bun run time.ts timestamp' 'bun run time.ts datetime' 'bun run time.ts getDate' 'bun run time.ts getDateNative'"
        },
        "dependencies": {
-              "benchmark": "^2.1.4",
               "bunyan": "^1.8.15",
-              "fastbench": "^1.0.1",
               "pino": "^10.3.1",
               "winston": "^3.19.0"
        },
