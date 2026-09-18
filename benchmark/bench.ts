@@ -1,4 +1,4 @@
-import { Bark, type Destination, ndev, wdev } from "../lib/environments/node";
+import { Bark, type Destination, ndev, wdev } from "../lib/environments/bun";
 import SonicBoom from "sonic-boom";
 import winston from "winston";
 import bunyan from "bunyan";
