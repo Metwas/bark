@@ -20,10 +20,11 @@
 import type { LogCompileProvider } from "./LogCompileProvider";
 import { createThemeString } from "@/tools/theme";
 import type { Destination } from "../Destination";
-import { LogLevel, type Theme } from "@/types";
 import { fstring } from "@/tools/formats";
 import type { Logger } from "../Logger";
+import type { Theme } from "../Theme";
 import type { Pipe } from "../Pipe";
+import { LogLevel } from "@/types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
