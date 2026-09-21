@@ -1,4 +1,4 @@
-import { Bark, type Destination, ndev, wdev } from "../lib/environments/bun";
+import { Bark, type Destination, ndev, wdev } from "@geeko/bark";
 import SonicBoom from "sonic-boom";
 import winston from "winston";
 import bunyan from "bunyan";
@@ -37,7 +37,7 @@ culpa qui officia deserunt mollit anim id est laborum.
 
 ${"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ".repeat(100)}
 `;
-const short_message: string = "Hello World!🔥🔥🔥";
+const short_message: string = "Hello World!";
 const message: string = short_message;
 
 switch (target) {
