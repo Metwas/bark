@@ -17,11 +17,12 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { WriterOptions } from "@/types/WriterOptions";
-import type { Destination } from "@/core/Destination";
-import type { LogLevel, Theme } from "@/types";
-import { debug, info } from "@/global/levels";
-import type { Pipe } from "@/core/Pipe";
+import type { WriterOptions } from "../../types/WriterOptions";
+import type { Destination } from "../../core/Destination";
+import type { LogLevel } from "../../types/LogLevel";
+import { debug, info } from "../../global/levels";
+import type { Theme } from "../../core/Theme";
+import type { Pipe } from "../../core/Pipe";
 import { Writer } from "./Writer";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -153,6 +154,5 @@ export function wdev(options?: WriterOptions): Destination {
        });
 }
 
-export * from "@/types/WriterOptions";
+export * from "../../exports";
 export * from "./Writer";
-export * from "@/main";

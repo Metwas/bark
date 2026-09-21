@@ -17,14 +17,14 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LogLevel } from "@/types/LogLevel";
-import type { Theme } from "@/types";
+import type { LogLevel } from "../types/LogLevel";
+import type { Theme } from "../core/Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 export function createThemeString(theme: Theme, level: LogLevel): string {
        // @TODO color resolver
-       if (!theme || theme === "off") {
+       if (!theme) {
               return "";
        }
 

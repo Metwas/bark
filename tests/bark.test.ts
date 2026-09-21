@@ -17,27 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import {
-       LogLevel,
-       verbose,
-       debug,
-       error,
-       info,
-       term,
-       Bark,
-       fstring,
-       noStyle,
-       Colors,
-       datetime,
-       time,
-} from "@/environments/bun";
-import {
-       CREATE_ROUNDED_TAG,
-       CREATE_TAG,
-       RGB_ANSI_256,
-       RGB_ANSI_16,
-} from "@/tools/colors/term/chalk";
-import { isBun, isNode, isWeb } from "@/tools/runtime";
+import { term, Bark, getDate } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -45,9 +25,18 @@ const log: Bark = new Bark({
        pipes: [term()],
 });
 
+const d = new Date();
+const offset = -d.getTimezoneOffset() * 60_000;
+
+d.setHours(23);
+d.setMinutes(0);
+
+d.setMinutes(d.getMinutes() + 30);
+d.setMinutes(d.getMinutes() + 25);
+
 setInterval(() => {
-       log.info(datetime());
-}, 2000);
+       log.info(JSON.stringify(getDate(d.getTime() + offset)));
+}, 500);
 // log.warn("[warn] Hello World!\n");
 // log.error("[error] Hello World!\n");
 // log.debug("[debug] Hello World!\n");

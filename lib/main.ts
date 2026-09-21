@@ -15,10 +15,5 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-export * from "./global/levels";
-export * from "./global/themes";
-export * from "./global/colors";
-export * from "./tools/formats";
-export * from "./tools/time";
-export * from "./types";
-export * from "./core";
+export * from "./environments/web";
+export * from "./environments/bun";

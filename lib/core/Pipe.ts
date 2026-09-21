@@ -17,9 +17,9 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { LogLevel } from "../types/LogLevel";
 import type { Destination } from "./Destination";
-import type { LogLevel } from "@/types/LogLevel";
-import type { Theme } from "@/types/Theme";
+import type { Theme } from "./Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 

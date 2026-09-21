@@ -21,9 +21,9 @@ import {
        DEFAULT_MIN_BUFFER_LENGTH,
        DEFAULT_MAX_BUFFER_WRITE,
        DEFAULT_HIGH_WATERMARK,
-} from "@/global/writer";
+} from "../../global/writer";
 
-import type { WriterOptions } from "@/types/WriterOptions";
+import type { WriterOptions } from "../../types/WriterOptions";
 import type { Destination } from "../../core/Destination";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -246,7 +246,7 @@ export class Writer implements Destination {
               if (typeof (written as any).then === "function") {
                      (written as Promise<number>)
                             .then(this._remain)
-                            .catch((error: Error) => {
+                            .catch(() => {
                                    this._writing = false;
                             });
               } else {
@@ -287,7 +287,7 @@ export class Writer implements Destination {
                      if (typeof (written as any).then === "function") {
                             (written as Promise<number>)
                                    .then(this._remain)
-                                   .catch((error: Error) => {
+                                   .catch(() => {
                                           this._writing = false;
                                    });
 

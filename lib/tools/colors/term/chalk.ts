@@ -17,8 +17,8 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { RGB } from "@/types/Color";
-import { Colors } from "@/global/colors";
+import type { RGB } from "../../../types/Color";
+import { Colors } from "../../../global/colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 

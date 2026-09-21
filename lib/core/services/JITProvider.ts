@@ -18,13 +18,13 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LogCompileProvider } from "./LogCompileProvider";
-import { createThemeString } from "@/tools/theme";
+import { createThemeString } from "../../tools/theme";
 import type { Destination } from "../Destination";
-import { fstring } from "@/tools/formats";
+import { LogLevel } from "../../types/LogLevel";
+import { fstring } from "../../tools/formats";
 import type { Logger } from "../Logger";
 import type { Theme } from "../Theme";
 import type { Pipe } from "../Pipe";
-import { LogLevel } from "@/types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 

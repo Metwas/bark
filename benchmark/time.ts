@@ -17,11 +17,11 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { time, timestamp, datetime, getDate, date } from "@/tools/time";
+import { time, timestamp, datetime, getDate, date } from "@geeko/bark";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-const iterations: number = Number(1_000_000);
+const iterations: number = Number(10000);
 const target: string | undefined = process.argv[2];
 
 function dateNative(): string {
@@ -29,7 +29,7 @@ function dateNative(): string {
        return d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
 }
 
-const d = new Date();
+const d: Date = new Date();
 function getDateNative(): any {
        return {
               year: d.getFullYear(),
@@ -38,7 +38,7 @@ function getDateNative(): any {
        };
 }
 
-const n = Date.now();
+const n: number = Date.now();
 
 switch (target) {
        case "timestamp":

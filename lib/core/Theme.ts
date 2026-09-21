@@ -17,8 +17,8 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LogContext } from "@/types/Log";
-import type { Color } from "@/types/Color";
+import type { LogContext } from "../types/Log";
+import type { Color } from "../types/Color";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 

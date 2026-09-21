@@ -17,11 +17,11 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LogCompileProvider } from "@/core/services/LogCompileProvider";
-import type { Logger } from "@/core/Logger";
+import type { LogCompileProvider } from "../core/services/LogCompileProvider";
+import type { Logger } from "../core/Logger";
 import type { LogLevel } from "./LogLevel";
-import type { Theme } from "@/core/Theme";
-import type { Pipe } from "@/core/Pipe";
+import type { Theme } from "../core/Theme";
+import type { Pipe } from "../core/Pipe";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 

@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LogLevel } from "@/types/LogLevel";
+import type { LogLevel } from "../types/LogLevel";
 import type { Pipe } from "./Pipe";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/

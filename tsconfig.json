@@ -19,10 +19,6 @@
               "noUncheckedIndexedAccess": true,
               "noImplicitOverride": true,
 
-              "paths": {
-                     "@/*": ["./lib/*"],
-              },
-
               "noUnusedLocals": true,
               "noUnusedParameters": true,
               "noPropertyAccessFromIndexSignature": false,

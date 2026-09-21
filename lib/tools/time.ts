@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { NumberCallback, StringCallback } from "@/types/Log";
+import type { NumberCallback, StringCallback } from "../types/Log";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -95,20 +95,18 @@ export function createDate(): StringCallback {
        const cd: Function = function (): void {
               clearTimeout(t);
               n = Date.now();
-              const d: Date = new Date();
+              const tz: number = -TZ * 60_000; // timezone is in minutes, so correct to milliseconds
+              const d: Datestamp = getDate(n + tz);
 
-              df =
-                     d.getDate() +
-                     "/" +
-                     (d.getMonth() + 1) +
-                     "/" +
-                     d.getFullYear() +
-                     " ";
+              df = d.day + "/" + d.month + "/" + d.year + " ";
 
               const ln: number = n - TZ * 60_000;
               const ms: number = dmz - (ln % dmz);
               t = setTimeout(cd, ms);
-              t.unref();
+
+              if (typeof t.unref === "function") {
+                     t.unref();
+              }
        };
 
        cd();
@@ -165,9 +163,28 @@ export function createTime(): StringCallback {
        };
 }
 
+/**
+ * Date stamp components
+ *
+ * @public
+ */
 export type Datestamp = {
+       /**
+        * @public
+        * @type {Number}
+        */
        year: number;
+
+       /**
+        * @public
+        * @type {Number}
+        */
        month: number;
+
+       /**
+        * @public
+        * @type {Number}
+        */
        day: number;
 };
 

@@ -22,14 +22,19 @@
               "pub": "npm run build && npm publish --access=public",
               "test": "echo \"Error: no test specified\" && exit 1"
        },
+       "browser": "./lib/environments/web/index.ts",
        "exports": {
               ".": {
                      "bun": "./lib/environments/bun/index.ts",
+                     "node": "./lib/environments/node/index.ts",
                      "browser": "./lib/environments/web/index.ts",
                      "default": "./lib/main.ts"
               },
               "./bun": {
                      "default": "./lib/environments/bun/index.ts"
+              },
+              "./node": {
+                     "default": "./lib/environments/node/index.ts"
               },
               "./web": {
                      "default": "./lib/environments/web/index.ts"

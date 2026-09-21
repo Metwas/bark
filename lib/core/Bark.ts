@@ -18,11 +18,11 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LogCompileProvider } from "./services/LogCompileProvider";
-import type { LogOptions } from "@/types/LogOptions";
+import type { LogOptions } from "../types/LogOptions";
 import { JITProvider } from "./services/JITProvider";
-import type { Pipe } from "@/core/Pipe";
+import { LogLevel } from "../types/LogLevel";
+import type { Pipe } from "../core/Pipe";
 import type { Logger } from "./Logger";
-import { LogLevel } from "@/types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 

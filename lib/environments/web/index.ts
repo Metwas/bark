@@ -15,4 +15,33 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-export * from "../../main";
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import { LogLevel } from "../../types/LogLevel";
+import type { Theme } from "../../core/Theme";
+import type { Pipe } from "../../core/Pipe";
+import { info } from "../../global/levels";
+import { Console } from "./Console";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+/**
+ * Creates a new Web-based @see Destination either console output or document element referenced by id or class
+ *
+ * @public
+ * @param {Any} options
+ * @returns {Destination}
+ */
+export function web(options?: {
+       $?: "console" | ".div";
+       theme?: Theme;
+       level?: LogLevel;
+}): Pipe {
+       return {
+              destination: new Console(),
+              theme: options?.theme,
+              level: options?.level ? options.level : info(),
+       };
+}
+
+export * from "../../exports";

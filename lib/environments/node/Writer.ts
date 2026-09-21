@@ -21,12 +21,12 @@ import {
        DEFAULT_MIN_BUFFER_LENGTH,
        DEFAULT_MAX_BUFFER_WRITE,
        DEFAULT_HIGH_WATERMARK,
-} from "@/global/writer";
+} from "../../global/writer";
 
-import type { WriterOptions } from "@/types/WriterOptions";
+import type { WriterOptions } from "../../types/WriterOptions";
 import type { Destination } from "../../core/Destination";
 import { openSync, closeSync, write } from "node:fs";
-import { sleep } from "@/tools/tasks";
+import { sleep } from "../../tools/tasks";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
