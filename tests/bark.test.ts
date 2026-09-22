@@ -21,9 +21,7 @@ import { term, Bark, getDate } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-const log: Bark = new Bark({
-       pipes: [term()],
-});
+const log: Bark = new Bark();
 
 const d = new Date();
 const offset = -d.getTimezoneOffset() * 60_000;
