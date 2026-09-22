@@ -19,6 +19,7 @@
 
 import type { WriterOptions } from "../../types/WriterOptions";
 import type { Destination } from "../../core/Destination";
+import { assignDefaultPipe } from "../../global/pipe";
 import type { LogLevel } from "../../types/LogLevel";
 import { debug, info } from "../../global/levels";
 import type { Theme } from "../../core/Theme";
@@ -153,6 +154,8 @@ export function wdev(options?: WriterOptions): Destination {
               $: "/dev/null",
        });
 }
+
+assignDefaultPipe(term());
 
 export * from "../../exports";
 export * from "./Writer";
