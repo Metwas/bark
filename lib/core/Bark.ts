@@ -20,6 +20,7 @@
 import type { LogCompileProvider } from "./services/LogCompileProvider";
 import type { LogOptions } from "../types/LogOptions";
 import { JITProvider } from "./services/JITProvider";
+import { DEFAULT_PIPE } from "../global/pipe";
 import { LogLevel } from "../types/LogLevel";
 import type { Pipe } from "../core/Pipe";
 import type { Logger } from "./Logger";
@@ -42,7 +43,7 @@ export class Bark implements Logger {
               this.level(options?.level);
 
               if (!options?.pipes || options?.pipes?.length === 0) {
-                     //this.pipe(); // auto-detect default pipe for the environment, such as term, or web
+                     DEFAULT_PIPE && this.pipe(DEFAULT_PIPE);
               } else {
                      this.pipe(options.pipes);
               }
