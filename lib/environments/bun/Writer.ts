@@ -23,8 +23,8 @@ import {
        DEFAULT_HIGH_WATERMARK,
 } from "../../global/writer";
 
+import type { BufferedDestination } from "../../core/Destination";
 import type { WriterOptions } from "../../types/WriterOptions";
-import type { Destination } from "../../core/Destination";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -33,7 +33,7 @@ import type { Destination } from "../../core/Destination";
  *
  * @public
  */
-export class Writer implements Destination {
+export class Writer implements BufferedDestination {
        /**
         * @public
         * @param {WriterOptions} options
@@ -161,6 +161,15 @@ export class Writer implements Destination {
               }
 
               return this._lenth < this._hwm;
+       }
+
+       /**
+        * Clears all logs at the destination outputs
+        *
+        * @public
+        */
+       public clear(): void {
+              // @TODO clear file/console output
        }
 
        /**
