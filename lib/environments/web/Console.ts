@@ -21,18 +21,43 @@ import type { Destination } from "../../core/Destination";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+/**
+ * Native web/node console Destination interface
+ *
+ * @public
+ */
 export class Console implements Destination {
-       write(data: string): boolean {
-              console.log(data);
+       /**
+        * @public
+        */
+       public constructor() {
+              this._log = console.log;
+       }
+
+       /**
+        * @private
+        * @type {Function}
+        */
+       private _log: Function;
+
+       /**
+        * Writes the given UTF-8 data to the native @see Console and ultimately the destination.
+        *
+        * @public
+        * @param {String} data
+        * @returns {Boolean} True if backpressure needs to be applied
+        */
+       public write(data: string): boolean {
+              this._log(data);
               return true;
        }
 
-       ckear(): void {
+       /**
+        * Clears all logs at the destination outputs
+        *
+        * @public
+        */
+       public clear(): void {
               console.clear();
        }
-       
-       async flushAsync(): Promise<void> {}
-       flush(): void {}
-       async end(): Promise<void> {}
-       unref(): void {}
 }
