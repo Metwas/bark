@@ -17,6 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { assignDefaultPipe } from "../../global/pipe";
 import { LogLevel } from "../../types/LogLevel";
 import type { Theme } from "../../core/Theme";
 import type { Pipe } from "../../core/Pipe";
@@ -43,5 +44,7 @@ export function web(options?: {
               level: options?.level ? options.level : info(),
        };
 }
+
+assignDefaultPipe(web());
 
 export * from "../../exports";
