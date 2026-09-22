@@ -31,6 +31,20 @@ export interface Destination {
        write(data: string): boolean;
 
        /**
+        * Clears all logs at the destination outputs
+        *
+        * @public
+        */
+       clear(): void;
+}
+
+/**
+ * Native buffered destination inteface
+ *
+ * @public
+ */
+export interface BufferedDestination extends Destination {
+       /**
         * Explicitly flush pending data asynchronously
         *
         * @public
