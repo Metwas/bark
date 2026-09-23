@@ -21,6 +21,7 @@ import { assignDefaultPipe } from "../../global/pipe";
 import { LogLevel } from "../../types/LogLevel";
 import type { Theme } from "../../core/Theme";
 import type { Pipe } from "../../core/Pipe";
+import { isWeb } from "../../tools/runtime";
 import { info } from "../../global/levels";
 import { Console } from "./Console";
 
@@ -45,6 +46,8 @@ export function web(options?: {
        };
 }
 
-assignDefaultPipe(web());
+if (isWeb()) {
+       assignDefaultPipe(web());
+}
 
 export * from "../../exports";
