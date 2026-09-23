@@ -75,7 +75,7 @@ export function createDatetime(
        const d: StringCallback = date ?? createDate();
 
        return function (): string {
-              return d() + t();
+              return d() + "-" + t();
        };
 }
 
@@ -98,7 +98,7 @@ export function createDate(): StringCallback {
               const tz: number = -TZ * 60_000; // timezone is in minutes, so correct to milliseconds
               const d: Datestamp = getDate(n + tz);
 
-              df = d.day + "/" + d.month + "/" + d.year + " ";
+              df = d.day + "/" + d.month + "/" + d.year;
 
               const ln: number = n - TZ * 60_000;
               const ms: number = dmz - (ln % dmz);
