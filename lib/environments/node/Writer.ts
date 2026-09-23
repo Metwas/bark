@@ -23,8 +23,8 @@ import {
        DEFAULT_HIGH_WATERMARK,
 } from "../../global/writer";
 
+import { FileWriteMode, type WriterOptions } from "../../types/WriterOptions";
 import type { BufferedDestination } from "../../core/Destination";
-import type { WriterOptions } from "../../types/WriterOptions";
 import { openSync, closeSync, write } from "node:fs";
 import { sleep } from "../../tools/tasks";
 
@@ -42,7 +42,10 @@ export class Writer implements BufferedDestination {
         */
        public constructor(options?: WriterOptions) {
               if (typeof options?.$ === "string") {
-                     this.$ = openSync(options?.$ as string, "a");
+                     this.$ = openSync(
+                            options?.$ as string,
+                            options?.mode === FileWriteMode.WRITE ? "w" : "a",
+                     );
 
                      if (this.$ === -1) {
                             // error opening file
