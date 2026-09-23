@@ -17,23 +17,16 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { term, Bark, getDate } from "../lib/main";
+import { term, Bark, file, date, datetime } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-const log: Bark = new Bark();
-
-const d = new Date();
-const offset = -d.getTimezoneOffset() * 60_000;
-
-d.setHours(23);
-d.setMinutes(0);
-
-d.setMinutes(d.getMinutes() + 30);
-d.setMinutes(d.getMinutes() + 25);
+const log: Bark = new Bark({
+       pipes: [term(), file("log-" + date().replace(/\//g, ""))],
+});
 
 setInterval(() => {
-       log.info(JSON.stringify(getDate(d.getTime() + offset)));
+       log.info(datetime());
 }, 500);
 // log.warn("[warn] Hello World!\n");
 // log.error("[error] Hello World!\n");
