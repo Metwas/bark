@@ -160,6 +160,24 @@ export class Bark implements Logger {
        }
 
        /**
+        * Clears all logs from all the destination @see Pipe interfaces
+        *
+        * @public
+        */
+       public clear(): void {
+              const length: number = this._pipes.length;
+              let index: number = 0;
+
+              for (; index < length; ++index) {
+                     const pipe: Pipe | undefined = this._pipes[index];
+
+                     if (pipe?.destination) {
+                            pipe.destination.clear();
+                     }
+              }
+       }
+
+       /**
         * Outputs the log to the standard @see LogLevel.INFO configured @see Pipe destinations
         *
         * @public
