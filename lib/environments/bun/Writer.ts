@@ -39,7 +39,12 @@ export class Writer implements BufferedDestination {
         * @param {WriterOptions} options
         */
        public constructor(options: WriterOptions) {
-              this.$ = Bun.file((options.$ ?? process.stdout.fd) as string);
+              this._fd = options.$ ?? process.stdout.fd;
+              this.$ = Bun.file(this._fd as string);
+
+              this._isTTY =
+                     this._fd === process.stdout.fd ||
+                     this._fd === process.stderr.fd;
 
               this._writer = this.$.writer({
                      highWaterMark: options.highWaterMark,
@@ -61,6 +66,22 @@ export class Writer implements BufferedDestination {
         * @type {Bun.FileSink}
         */
        private _writer: Bun.FileSink;
+
+       /**
+        * Tracking flag to idenitfy if output @see $ is standard tty
+        *
+        * @private
+        * @type {Boolean}
+        */
+       private _isTTY!: boolean;
+
+       /**
+        * File descriptor or path reference
+        *
+        * @private
+        * @type {String | Number}
+        */
+       private _fd!: string | number;
 
        /**
         * Buns native file pointer & interface.
@@ -169,7 +190,11 @@ export class Writer implements BufferedDestination {
         * @public
         */
        public clear(): void {
-              // @TODO clear file/console output
+              if (this._isTTY) {
+                     this.write("\x1b[2J\x1b[H");
+              } else {
+                     // @TODO for native bun truncate
+              }
        }
 
        /**
