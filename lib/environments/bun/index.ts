@@ -24,6 +24,7 @@ import type { LogLevel } from "../../types/LogLevel";
 import { debug, info } from "../../global/levels";
 import type { Theme } from "../../core/Theme";
 import type { Pipe } from "../../core/Pipe";
+import { isBun } from "../../tools/runtime";
 import { Writer } from "./Writer";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -116,6 +117,7 @@ export function wfile(pathOrOptions: string | WriterOptions): Destination {
               highWaterMark: (pathOrOptions as WriterOptions)?.highWaterMark,
               minLength: (pathOrOptions as WriterOptions)?.minLength,
               maxWrite: (pathOrOptions as WriterOptions)?.maxWrite,
+              mode: (pathOrOptions as WriterOptions)?.mode,
        });
 }
 
@@ -155,7 +157,9 @@ export function wdev(options?: WriterOptions): Destination {
        });
 }
 
-assignDefaultPipe(term());
+if (isBun()) {
+       assignDefaultPipe(term());
+}
 
 export * from "../../exports";
 export * from "./Writer";
