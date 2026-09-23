@@ -23,6 +23,7 @@ import { assignDefaultPipe } from "../../global/pipe";
 import type { LogLevel } from "../../types/LogLevel";
 import { debug, info } from "../../global/levels";
 import type { Theme } from "../../core/Theme";
+import { isNode } from "../../tools/runtime";
 import type { Pipe } from "../../core/Pipe";
 import { Writer } from "./Writer";
 
@@ -116,6 +117,7 @@ export function wfile(pathOrOptions: string | WriterOptions): Destination {
               highWaterMark: (pathOrOptions as WriterOptions)?.highWaterMark,
               minLength: (pathOrOptions as WriterOptions)?.minLength,
               maxWrite: (pathOrOptions as WriterOptions)?.maxWrite,
+              mode: (pathOrOptions as WriterOptions)?.mode,
        });
 }
 
@@ -155,7 +157,9 @@ export function wdev(options?: WriterOptions): Destination {
        });
 }
 
-assignDefaultPipe(term());
+if (isNode()) {
+       assignDefaultPipe(term());
+}
 
 export * from "../../exports";
 export * from "./Writer";
