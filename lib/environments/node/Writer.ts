@@ -24,8 +24,8 @@ import {
 } from "../../global/writer";
 
 import { FileWriteMode, type WriterOptions } from "../../types/WriterOptions";
+import { openSync, closeSync, write, ftruncateSync } from "node:fs";
 import type { BufferedDestination } from "../../core/Destination";
-import { openSync, closeSync, write } from "node:fs";
 import { sleep } from "../../tools/tasks";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -48,8 +48,6 @@ export class Writer implements BufferedDestination {
                      );
 
                      if (this.$ === -1) {
-                            // error opening file
-                            console.error("Error opening file: " + options.$);
                             throw new Error("Error opening file: " + options.$);
                      }
               } else {
@@ -58,6 +56,10 @@ export class Writer implements BufferedDestination {
                                    ? options.$
                                    : process.stdout.fd;
               }
+
+              this._isTTY =
+                     this.$ === process.stdout.fd ||
+                     this.$ === process.stderr.fd;
 
               if (options?.periodicFlush) {
                      this._ftimer = setInterval(() => {
@@ -83,6 +85,14 @@ export class Writer implements BufferedDestination {
         * @type {Boolean}
         */
        private _writing: boolean = false;
+
+       /**
+        * Tracking flag to idenitfy if output @see $ is standard tty
+        *
+        * @private
+        * @type {Boolean}
+        */
+       private _isTTY!: boolean;
 
        /**
         * Pending buffer - which acts as a double buffer for the @see this._wbf.
@@ -175,7 +185,11 @@ export class Writer implements BufferedDestination {
         * @public
         */
        public clear(): void {
-              // @TODO clear file/console output
+              if (this._isTTY) {
+                     this.write("\x1b[2J\x1b[H");
+              } else {
+                     ftruncateSync(this.$, 0);
+              }
        }
 
        /**
