@@ -16,6 +16,14 @@
  */
 
 /**
+ * @public
+ */
+export enum FileWriteMode {
+       APPEND = 1,
+       WRITE = 2,
+}
+
+/**
  * @see Writer constructor options
  *
  * @public
@@ -60,4 +68,12 @@ export type WriterOptions = {
         * @type {Number}
         */
        periodicFlush?: number;
+
+       /**
+        * File open write mode
+        *
+        * @public
+        * @type {FileWriteMode}
+        */
+       mode?: FileWriteMode;
 };
