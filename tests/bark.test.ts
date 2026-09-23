@@ -22,13 +22,9 @@ import { term, Bark, file, date, datetime } from "../lib/main";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term(), file("log-" + date().replace(/\//g, ""))],
+       pipes: [term(), file("log-" + date().replace(/\//g, "") + ".log")],
 });
 
 setInterval(() => {
        log.info(datetime());
-}, 500);
-// log.warn("[warn] Hello World!\n");
-// log.error("[error] Hello World!\n");
-// log.debug("[debug] Hello World!\n");
-// log.verbose("[verbose] Hello World!\n");
+}, 1000);
