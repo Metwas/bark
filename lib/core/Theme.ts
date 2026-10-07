@@ -71,14 +71,6 @@ export interface ThemeToken<T = unknown> {
        key: string;
 
        /**
-        * Defaults static lookup.
-        *
-        * @public
-        * @type {Record<string, ThemeToken<T>>}
-        */
-       root?: Record<string, ThemeToken<T>>;
-
-       /**
         * Runtime value provider.
         *
         * @public
@@ -94,7 +86,36 @@ export interface ThemeToken<T = unknown> {
         */
        dynamic?: boolean;
 
-       levels?: LevelOptions;
+       /**
+        * Log level @see LevelOptions color definitions
+        *
+        * @public
+        * @type {LevelOptions}
+        */
+       style?: LevelOptions;
+}
+
+/**
+ * Configurable template properties and template string
+ *
+ * @public
+ */
+export interface Template {
+       /**
+        * Core template string
+        *
+        * @public
+        * @type {String}
+        */
+       $: string;
+
+       /**
+        * Property which is referenced in the @see $ template string
+        *
+        * @public
+        * @type {ThemeToken}
+        */
+       [key: string]: ThemeToken | string;
 }
 
 /**
@@ -104,18 +125,10 @@ export interface ThemeToken<T = unknown> {
  */
 export interface Theme {
        /**
-        * Configurable properties which is referenced by the @see template
+        * Configurable template properties and template string which is used by Log output template
         *
         * @public
-        * @type {Record<string, ThemeToken>}
+        * @type {Template}
         */
-       $: Record<string, ThemeToken>;
-
-       /**
-        * Log output template
-        *
-        * @public
-        * @type {String}
-        */
-       template: string;
+       template: Template;
 }
