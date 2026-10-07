@@ -18,6 +18,7 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { Theme, LevelOptions } from "../core/Theme";
+import { time } from "../tools/time";
 import { Colors } from "./colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -51,51 +52,46 @@ export const BASIC_LEVEL_COLORS: LevelOptions = {
        },
 };
 
-export function basic(template?: string): Theme {
+export function basic(): Theme {
        return {
-              $: {
-                     level: {
-                            value: (context: any): number => {
-                                   return context.level;
-                            },
-                            root: BASIC_LEVEL_COLORS,
-                            key: "le",
-                     },
-                     timestamp: {
-                            value: (): number => {
-                                   return Date.now();
-                            },
-                            dynamic: true,
-                            key: "ts",
-                     },
-                     tag: {
-                            fg: Colors.brightWhite,
-                            bg: Colors.green,
-                            value: (context: any): number => {
-                                   return context.tag;
-                            },
-                            key: "ba",
-                     },
+              template: {
                      message: {
-                            root: BASIC_LEVEL_COLORS,
+                            style: BASIC_LEVEL_COLORS,
                             key: "m",
                      },
+                     $: "$message",
               },
-              template: template ?? "$level $timestamp $tag $message",
        };
 }
 
 export function json(extend?: Record<string, any>): Theme {
        return {
-              $: {},
-              template: "{ level: $level, timestamp: $timestamp, tag: $badge, message: $message }",
+              template: {
+                     level: {
+                            value: (context: any): number => {
+                                   return context.level;
+                            },
+                            style: BASIC_LEVEL_COLORS,
+                            key: "le",
+                     },
+                     timestamp: {
+                            style: BASIC_LEVEL_COLORS,
+                            dynamic: true,
+                            value: time,
+                            key: "ts",
+                     },
+                     tag: {
+                            value: (context: any): number => {
+                                   return context.tag;
+                            },
+                            style: BASIC_LEVEL_COLORS,
+                            key: "ba",
+                     },
+                     message: {
+                            style: BASIC_LEVEL_COLORS,
+                            key: "m",
+                     },
+                     $: "{ level: $level, timestamp: $timestamp, tag: $badge, message: $message }",
+              },
        };
 }
-
-/**
- * Clean minimal logging output
- *
- * @public
- * @type {Theme}
- */
-export const noStyle: Theme = "off";
