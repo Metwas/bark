@@ -22,9 +22,12 @@ import type { Color } from "../types/Color";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+/**
+ * @public
+ */
 export interface Style {
        /**
-        * Foreground color for this property
+        * Foreground color for this Component
         *
         * @public
         * @type {Color}
@@ -32,7 +35,7 @@ export interface Style {
        fg?: Color;
 
        /**
-        * Background color for this property
+        * Background color for this Component
         *
         * @public
         * @type {Color}
@@ -40,16 +43,51 @@ export interface Style {
        bg?: Color;
 
        /**
+        * Component padding
         *
+        * @public
+        * @type {Number}
         */
        padding?: number;
+
+       /**
+        * Component margin
+        *
+        * @public
+        * @type {Number}
+        */
        margin?: number;
 
+       /**
+        * Component text italic flag
+        *
+        * @public
+        * @type {Boolean}
+        */
        italic?: boolean;
+
+       /**
+        * Component text underline flag
+        *
+        * @public
+        * @type {Boolean}
+        */
        underline?: boolean;
+
+       /**
+        * Component text bold flag
+        *
+        * @public
+        * @type {Boolean}
+        */
        bold?: boolean;
 }
 
+/**
+ * Style for each given @see LogLevel
+ *
+ * @public
+ */
 export type LevelOptions = {
        info: Style;
        warn: Style;
