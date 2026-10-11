@@ -17,46 +17,23 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { Theme, LevelOptions } from "../core/Theme";
+import { defaultLevelColors } from "./colors";
+import type { Theme } from "../core/Theme";
 import { time } from "../tools/time";
-import { Colors } from "./colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- * Basic @see LogLevel theme colors
+ * Basic text-only theme that follows the @see LogLevel color scheme
  *
  * @public
- * @type {LevelOptions}
+ * @returns {Theme}
  */
-export const BASIC_LEVEL_COLORS: LevelOptions = {
-       info: {
-              fg: Colors.brightWhite,
-              bg: Colors.black,
-       },
-       warn: {
-              fg: Colors.yellow,
-              bg: Colors.black,
-       },
-       error: {
-              fg: Colors.brightRed,
-              bg: Colors.black,
-       },
-       verbose: {
-              fg: Colors.brightCyan,
-              bg: Colors.black,
-       },
-       debug: {
-              fg: Colors.brightMagenta,
-              bg: Colors.black,
-       },
-};
-
 export function basic(): Theme {
        return {
               template: {
                      message: {
-                            style: BASIC_LEVEL_COLORS,
+                            style: defaultLevelColors,
                             key: "m",
                      },
                      $: "$message",
@@ -64,18 +41,41 @@ export function basic(): Theme {
        };
 }
 
-export function json(extend?: Record<string, any>): Theme {
+/**
+ * Extendable JSON theme template
+ *
+ * @public
+ * @param {Record<string, any>} extend
+ * @returns {Theme}
+ */
+export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
+       let base: string =
+              "{ level: $level, timestamp: $timestamp, tag: $badge, message: $message";
+       let pad: string = pretty ? " " : "";
+
+       if (extend) {
+              for (let key in extend) {
+                     const value: any = extend[key];
+
+                     if (value !== void 0 && value !== null) {
+                            base += "," + pad + key + ":" + pad + value;
+                     }
+              }
+       }
+
+       base += pad + "}";
+
        return {
               template: {
                      level: {
                             value: (context: any): number => {
                                    return context.level;
                             },
-                            style: BASIC_LEVEL_COLORS,
+                            style: defaultLevelColors,
                             key: "le",
                      },
                      timestamp: {
-                            style: BASIC_LEVEL_COLORS,
+                            style: defaultLevelColors,
                             dynamic: true,
                             value: time,
                             key: "ts",
@@ -84,14 +84,14 @@ export function json(extend?: Record<string, any>): Theme {
                             value: (context: any): number => {
                                    return context.tag;
                             },
-                            style: BASIC_LEVEL_COLORS,
+                            style: defaultLevelColors,
                             key: "ba",
                      },
                      message: {
-                            style: BASIC_LEVEL_COLORS,
+                            style: defaultLevelColors,
                             key: "m",
                      },
-                     $: "{ level: $level, timestamp: $timestamp, tag: $badge, message: $message }",
+                     $: base,
               },
        };
 }
