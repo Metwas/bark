@@ -27,14 +27,77 @@ import type { Color, ColorFormatTypes } from "../../types";
  * @public
  */
 export interface StyleResolver {
+       /**
+        * Supported system color type
+        *
+        * @public
+        * @type {ColorFormatTypes}
+        */
        readonly type: ColorFormatTypes;
-       toColorString(color: Color): string;
+
+       /**
+        * Resolves foreground color for a given resolver interface
+        *
+        * @public
+        * @param {Color} color
+        * @returns {String}
+        */
        foreground(color: Color): string;
+
+       /**
+        * Resolves background color for a given resolver interface
+        *
+        * @public
+        * @param {Color} color
+        * @returns {String}
+        */
        background(color: Color): string;
+
+       /**
+        * Resolves underline decoration for a given resolver interface
+        *
+        * @public
+        * @returns {String}
+        */
        underline(): string;
+
+       /**
+        * Resolves dim or opacity for a given resolver interface
+        *
+        * @public
+        * @returns {String}
+        */
        dim(): string;
+
+       /**
+        * Resolves italic decoration for a given resolver interface
+        *
+        * @public
+        * @returns {String}
+        */
        italic(): string;
+
+       /**
+        * Resolves underline decoration for a given resolver interface
+        *
+        * @public
+        * @returns {String}
+        */
        underline(): string;
+
+       /**
+        * Resolves bold decoration for a given resolver interface
+        *
+        * @public
+        * @returns {String}
+        */
        bold(): string;
+
+       /**
+        * Creates a reset string sequence for a given resolver interface
+        *
+        * @public
+        * @returns {String}
+        */
        reset(): string;
 }
