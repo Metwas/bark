@@ -17,34 +17,74 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { RGB } from "../types/Color";
+import type { LevelOptions } from "../core/Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- * Common ANSI 16 colors
+ * RGB to hex helper function
+ *
+ * @public
+ * @param {Number} r
+ * @param {Number} g
+ * @param {Number} b
+ * @returns {Number}
+ */
+export const rgb = (r: number, g: number, b: number): number => {
+       return (r << 16) | (g << 8) | b;
+};
+
+/**
+ * Common terminal colors
  *
  * @public
  */
 export const Colors = {
-       RGB: function (r: number, g: number, b: number): RGB {
-              return [r, g, b];
-       },
-       black: [0, 0, 0],
-       red: [128, 0, 0],
-       green: [0, 128, 0],
-       yellow: [128, 128, 0],
-       blue: [0, 0, 128],
-       magenta: [128, 0, 128],
-       cyan: [0, 128, 128],
-       white: [192, 192, 192],
+       RGB: rgb,
+       black: 0x000000,
+       red: 0x800000,
+       green: 0x008000,
+       yellow: 0x808000,
+       blue: 0x000080,
+       magenta: 0x800080,
+       cyan: 0x008080,
+       white: 0xc0c0c0,
 
-       brightBlack: [128, 128, 128],
-       brightRed: [255, 0, 0],
-       brightGreen: [0, 255, 0],
-       brightYellow: [255, 255, 0],
-       brightBlue: [0, 0, 255],
-       brightMagenta: [255, 0, 255],
-       brightCyan: [0, 255, 255],
-       brightWhite: [255, 255, 255],
+       brightBlack: 0x808080,
+       brightRed: 0xff0000,
+       brightGreen: 0x00ff00,
+       brightYellow: 0xffff00,
+       brightBlue: 0x0000ff,
+       brightMagenta: 0xff00ff,
+       brightCyan: 0x00ffff,
+       brightWhite: 0xffffff,
 } as const;
+
+/**
+ * Basic @see LogLevel theme colors
+ *
+ * @public
+ * @type {LevelOptions}
+ */
+export const defaultLevelColors: LevelOptions = {
+       info: {
+              fg: Colors.brightWhite,
+              bg: Colors.black,
+       },
+       warn: {
+              fg: Colors.yellow,
+              bg: Colors.black,
+       },
+       error: {
+              fg: Colors.brightRed,
+              bg: Colors.black,
+       },
+       verbose: {
+              fg: Colors.brightCyan,
+              bg: Colors.black,
+       },
+       debug: {
+              fg: Colors.brightMagenta,
+              bg: Colors.black,
+       },
+};
