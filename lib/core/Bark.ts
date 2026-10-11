@@ -28,6 +28,11 @@ import type { Logger } from "./Logger";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
+ * @example
+ * const log: Bark = new Bark({
+        pipes: [term(), file("test.log")],
+   });
+ *
  * @public
  */
 export class Bark implements Logger {
