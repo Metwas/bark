@@ -15,9 +15,29 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+/**
+ * RGB tuple type
+ *
+ * @public
+ */
 export type RGB = readonly [number, number, number];
 
-export type Color = RGB;
+/**
+ * @see RGB or hexidecimal number representation for a Color
+ *
+ * @public
+ */
+export type Color = RGB | number;
 
+/**
+ * Supported color environment systems
+ *
+ * @public
+ */
 export type ColorFormatTypes =
-       "ansi16" | "ansi256" | "truecolor" | "web" | "none";
+       | "ansi16"
+       | "ansi256"
+       | "truecolor"
+       | "web:console"
+       | "web:document"
+       | "none";
