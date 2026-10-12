@@ -75,7 +75,7 @@ export function createDatetime(
        const d: StringCallback = date ?? createDate();
 
        return function (): string {
-              return d() + "-" + t();
+              return d() + " " + t();
        };
 }
 
