@@ -22,7 +22,7 @@ import { term, Bark, file, date, datetime } from "../lib/main";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term(), file("test.log")],
+       pipes: [term()],
 });
 
 setInterval(() => {
