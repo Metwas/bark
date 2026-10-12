@@ -1,4 +1,4 @@
-import { Bark, type Destination, ndev, wdev } from "@geeko/bark";
+import { Bark, type Destination, ndev, wdev } from "../lib/main.ts";
 import SonicBoom from "sonic-boom";
 import winston from "winston";
 import bunyan from "bunyan";
