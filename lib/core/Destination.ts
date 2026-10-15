@@ -26,9 +26,8 @@ export interface Destination {
         *
         * @public
         * @param {String} data
-        * @returns {Boolean} True if backpressure needs to be applied
         */
-       write(data: string): boolean;
+       write(data: string): void;
 
        /**
         * Clears all logs at the destination outputs
@@ -51,6 +50,15 @@ export interface BufferedDestination extends Destination {
         * @returns {Promise<void>}
         */
        flushAsync(): Promise<void>;
+
+       /**
+        * Writes the given UTF-8 data to the pending buffer and ultimately the destination.
+        *
+        * @public
+        * @param {String} data
+        * @returns {Boolean} True if backpressure needs to be applied
+        */
+       write(data: string): boolean;
 
        /**
         * Explicitly flush pending data synchronously
