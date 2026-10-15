@@ -101,14 +101,6 @@ export type LevelOptions = {
  */
 export interface ThemeToken<T = unknown> {
        /**
-        * Theme Property key.
-        *
-        * @public
-        * @type {String}
-        */
-       key: string;
-
-       /**
         * Runtime value provider.
         *
         * @public
