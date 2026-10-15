@@ -22,25 +22,11 @@ import type { LevelOptions } from "../core/Theme";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- * RGB to hex helper function
- *
- * @public
- * @param {Number} r
- * @param {Number} g
- * @param {Number} b
- * @returns {Number}
- */
-export const rgb = (r: number, g: number, b: number): number => {
-       return (r << 16) | (g << 8) | b;
-};
-
-/**
  * Common terminal colors
  *
  * @public
  */
 export const Colors = {
-       RGB: rgb,
        black: 0x000000,
        red: 0x800000,
        green: 0x008000,
