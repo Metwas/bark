@@ -18,7 +18,6 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LogCompileProvider } from "./LogCompileProvider";
-import { createThemeString } from "../../tools/theme";
 import type { Destination } from "../Destination";
 import { LogLevel } from "../../types/LogLevel";
 import { fstring } from "../../tools/formats";
