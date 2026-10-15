@@ -32,7 +32,7 @@ import { getTerminalType } from "./runtime";
  * @public
  * @returns {TerminalResolver}
  */
-export function getTerminalResolver(): TerminalResolver {
+export function getTerminalResolver(): TerminalResolver | undefined {
        const type: ColorFormatTypes = getTerminalType();
 
        switch (type) {
@@ -40,8 +40,10 @@ export function getTerminalResolver(): TerminalResolver {
                      return new TrueColorResolver();
               case ColorFormatTypes.ansi256:
                      return new Ansi256Resolver();
-              default:
               case ColorFormatTypes.ansi16:
                      return new Ansi16Resolver();
+              case ColorFormatTypes.NONE:
+              default:
+                     return void 0;
        }
 }
