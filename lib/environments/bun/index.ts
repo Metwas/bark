@@ -17,13 +17,12 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { Pipe, PipeOutputOptions } from "../../core/Pipe";
 import type { WriterOptions } from "../../types/WriterOptions";
+import { getTerminalResolver } from "../../tools/terminal";
 import type { Destination } from "../../core/Destination";
 import { assignDefaultPipe } from "../../global/pipe";
-import type { LogLevel } from "../../types/LogLevel";
 import { debug, info } from "../../global/levels";
-import type { Theme } from "../../core/Theme";
-import type { Pipe } from "../../core/Pipe";
 import { isBun } from "../../tools/runtime";
 import { Writer } from "./Writer";
 
@@ -33,19 +32,20 @@ import { Writer } from "./Writer";
  * Creates a new @see Destination interface pointing to the specified file path and 'info' log level
  *
  * @public
- * @param {string | WriterOptions & { level?: LogLevel }} pathOrOptions
- * @returns {Destination}
+ * @param {string | WriterOptions & PipeOutputOptions} pathOrOptions
+ * @returns {Pipe}
  */
 export function file(
-       pathOrOptions:
-              string | (WriterOptions & { level?: LogLevel; theme?: Theme }),
+       pathOrOptions: string | (WriterOptions & PipeOutputOptions),
 ): Pipe {
+       const options: WriterOptions & PipeOutputOptions =
+              pathOrOptions as WriterOptions & PipeOutputOptions;
+
        return {
+              level: options?.level ? options.level : info(),
+              styleResolver: options?.styleResolver,
               destination: wfile(pathOrOptions),
-              theme: (pathOrOptions as any)?.theme,
-              level: (pathOrOptions as any)?.level
-                     ? (pathOrOptions as any).level
-                     : info(),
+              theme: options?.theme,
        };
 }
 
@@ -53,18 +53,21 @@ export function file(
  * Creates a new @see Pipe interface pointing to the default stdout console
  *
  * @public
- * @param {WriterOptions & { level?: LogLevel, stderr?: boolean  }} options
- * @returns {Destination}
+ * @param {WriterOptions & PipeOutputOptions & { stderr?: boolean  }} options
+ * @returns {Pipe}
  */
 export function term(
-       options?: WriterOptions & {
-              level?: LogLevel;
-              theme?: Theme;
-              stderr?: boolean;
-       },
+       options?: WriterOptions &
+              PipeOutputOptions & {
+                     stderr?: boolean;
+              },
 ): Pipe {
+       const _options: WriterOptions & PipeOutputOptions =
+              options as WriterOptions & PipeOutputOptions;
+
        return {
-              level: (options as any)?.level ? (options as any).level : info(),
+              styleResolver: _options?.styleResolver ?? getTerminalResolver(),
+              level: _options?.level ? _options.level : info(),
               destination: wterm(options),
               theme: options?.theme,
        };
@@ -74,10 +77,10 @@ export function term(
  * Creates a new @see Pipe interface pointing to the default stdout console with all log levels set
  *
  * @public
- * @param {WriterOptions} options
- * @returns {Destination}
+ * @param {WriterOptions & PipeOutputOptions} options
+ * @returns {Pipe}
  */
-export function dev(options?: WriterOptions & { theme?: Theme }): Pipe {
+export function dev(options?: WriterOptions & PipeOutputOptions): Pipe {
        return {
               destination: wterm(options),
               theme: options?.theme,
@@ -89,10 +92,10 @@ export function dev(options?: WriterOptions & { theme?: Theme }): Pipe {
  * Creates a new @see Pipe interface pointing to the default stdout console with all log levels set
  *
  * @public
- * @param {WriterOptions} options
- * @returns {Destination}
+ * @param {WriterOptions & PipeOutputOptions} options
+ * @returns {Pipe}
  */
-export function ndev(options?: WriterOptions & { theme?: Theme }): Pipe {
+export function ndev(options?: WriterOptions & PipeOutputOptions): Pipe {
        return {
               destination: wdev(options),
               theme: options?.theme,
@@ -108,16 +111,18 @@ export function ndev(options?: WriterOptions & { theme?: Theme }): Pipe {
  * @returns {Destination}
  */
 export function wfile(pathOrOptions: string | WriterOptions): Destination {
+       const options: WriterOptions = pathOrOptions as WriterOptions;
+
        return new Writer({
               $:
                      typeof pathOrOptions === "string"
                             ? pathOrOptions
                             : pathOrOptions.$,
-              periodicFlush: (pathOrOptions as WriterOptions)?.periodicFlush,
-              highWaterMark: (pathOrOptions as WriterOptions)?.highWaterMark,
-              minLength: (pathOrOptions as WriterOptions)?.minLength,
-              maxWrite: (pathOrOptions as WriterOptions)?.maxWrite,
-              mode: (pathOrOptions as WriterOptions)?.mode,
+              periodicFlush: options?.periodicFlush,
+              highWaterMark: options?.highWaterMark,
+              minLength: options?.minLength,
+              maxWrite: options?.maxWrite,
+              mode: options?.mode,
        });
 }
 
