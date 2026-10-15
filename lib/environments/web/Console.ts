@@ -18,8 +18,26 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { Destination } from "../../core/Destination";
+import { LogLevel } from "../../types/LogLevel";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+/**
+ * @public
+ */
+export type ConsoleOptions = {
+       /**
+        * @public
+        * @type {LogLevel}
+        */
+       level?: LogLevel;
+
+       /**
+        * @public
+        * @type {Boolean}
+        */
+       table?: boolean;
+};
 
 /**
  * Native web/node console Destination interface
@@ -30,34 +48,42 @@ export class Console implements Destination {
        /**
         * @public
         */
-       public constructor() {
-              this._log = console.log;
-       }
+       public constructor(options?: ConsoleOptions) {
+              if (options?.table === true) {
+                     this.write = console.table;
+              } else {
+                     switch (options?.level) {
+                            case LogLevel.WARN:
+                                   this.write = console.warn;
+                                   break;
+                            case LogLevel.ERROR:
+                                   this.write = console.error;
+                                   break;
+                            case LogLevel.DEBUG:
+                                   this.write = console.debug;
+                                   break;
+                            case LogLevel.INFO:
+                            default:
+                                   this.write = console.log;
+                                   break;
+                     }
+              }
 
-       /**
-        * @private
-        * @type {Function}
-        */
-       private _log: Function;
+              console.clear = console.clear;
+       }
 
        /**
         * Writes the given UTF-8 data to the native @see Console and ultimately the destination.
         *
         * @public
         * @param {String} data
-        * @returns {Boolean} True if backpressure needs to be applied
         */
-       public write(data: string): boolean {
-              this._log(data);
-              return true;
-       }
+       public write(data: string): void {}
 
        /**
         * Clears all logs at the destination outputs
         *
         * @public
         */
-       public clear(): void {
-              console.clear();
-       }
+       public clear(): void {}
 }
