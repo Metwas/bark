@@ -18,6 +18,7 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { Color, ColorFormatTypes } from "../../types";
+import type { Theme } from "../Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -34,6 +35,15 @@ export interface StyleResolver {
         * @type {ColorFormatTypes}
         */
        readonly type: ColorFormatTypes;
+
+       /**
+        * Resolves the given @see Theme to a serializable string output
+        *
+        * @public
+        * @param {Theme} theme
+        * @returns {String}
+        */
+       theme(theme: Theme): string;
 
        /**
         * Resolves foreground color for a given resolver interface
