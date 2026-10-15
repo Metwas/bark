@@ -19,7 +19,6 @@
 
 import { defaultLevelColors } from "./colors";
 import type { Theme } from "../core/Theme";
-import { time } from "../tools/time";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -32,11 +31,10 @@ import { time } from "../tools/time";
 export function basic(): Theme {
        return {
               template: {
-                     message: {
+                     log: {
                             style: defaultLevelColors,
-                            key: "m",
                      },
-                     $: "$message",
+                     $: "$log",
               },
        };
 }
@@ -50,7 +48,7 @@ export function basic(): Theme {
  */
 export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        let base: string =
-              "{ level: $level, timestamp: $timestamp, tag: $badge, message: $message";
+              "{ level: $level, time: $timestamp, tag: $tag, message: $log";
        let pad: string = pretty ? " " : "";
 
        if (extend) {
@@ -68,28 +66,17 @@ export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        return {
               template: {
                      level: {
-                            value: (context: any): number => {
-                                   return context.level;
-                            },
                             style: defaultLevelColors,
-                            key: "le",
                      },
-                     timestamp: {
+                     time: {
                             style: defaultLevelColors,
                             dynamic: true,
-                            value: time,
-                            key: "ts",
                      },
                      tag: {
-                            value: (context: any): number => {
-                                   return context.tag;
-                            },
                             style: defaultLevelColors,
-                            key: "ba",
                      },
-                     message: {
+                     log: {
                             style: defaultLevelColors,
-                            key: "m",
                      },
                      $: base,
               },
