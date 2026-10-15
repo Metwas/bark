@@ -16,6 +16,19 @@
  */
 
 /**
+ * RGB to hex helper function
+ *
+ * @public
+ * @param {Number} r
+ * @param {Number} g
+ * @param {Number} b
+ * @returns {Number}
+ */
+export const rgb = (r: number, g: number, b: number): number => {
+       return (r << 16) | (g << 8) | b;
+};
+
+/**
  * HSV to hexidecimal RGB color space
  *
  * @public
