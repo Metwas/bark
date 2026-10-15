@@ -128,23 +128,25 @@ export class JITProvider implements LogCompileProvider {
                             continue;
                      }
 
-                     if (globalLevel & pipe.level & LogLevel.INFO) {
+                     const level: LogLevel = pipe.level ?? LogLevel.INFO;
+
+                     if (globalLevel & level & LogLevel.INFO) {
                             _(pipe, LogLevel.INFO);
                      }
 
-                     if (globalLevel & pipe.level & LogLevel.WARN) {
+                     if (globalLevel & level & LogLevel.WARN) {
                             _(pipe, LogLevel.WARN);
                      }
 
-                     if (globalLevel & pipe.level & LogLevel.ERROR) {
+                     if (globalLevel & level & LogLevel.ERROR) {
                             _(pipe, LogLevel.ERROR);
                      }
 
-                     if (globalLevel & pipe.level & LogLevel.VERBOSE) {
+                     if (globalLevel & level & LogLevel.VERBOSE) {
                             _(pipe, LogLevel.VERBOSE);
                      }
 
-                     if (globalLevel & pipe.level & LogLevel.DEBUG) {
+                     if (globalLevel & level & LogLevel.DEBUG) {
                             _(pipe, LogLevel.DEBUG);
                      }
               }
