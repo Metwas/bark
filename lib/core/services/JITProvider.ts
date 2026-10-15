@@ -24,6 +24,7 @@ import { fstring } from "../../tools/formats";
 import type { Logger } from "../Logger";
 import type { Theme } from "../Theme";
 import type { Pipe } from "../Pipe";
+import type { StyleResolver } from "./StyleResolver";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -77,9 +78,11 @@ export class JITProvider implements LogCompileProvider {
               this._cache.clear();
 
               const _ = function (pipe: Pipe, level: LogLevel): void {
+                     const resolver: StyleResolver | undefined =
+                            pipe.styleResolver;
+
                      const destination: Destination = pipe.destination;
                      const theme: Theme | undefined = pipe.theme;
-
                      let logs: LogCache;
 
                      if (self._cache.has(level) === false) {
@@ -95,8 +98,8 @@ export class JITProvider implements LogCompileProvider {
                             logs = self._cache.get(level)!;
                      }
 
-                     const _theme: string = theme
-                            ? createThemeString(theme, level)
+                     const _theme: string | undefined = theme
+                            ? resolver?.theme(theme)
                             : "";
                      let themeKey: string = "";
 
