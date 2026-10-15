@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { ANSI16, Colors } from "../../global/colors";
+import { Colors } from "../../global/colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -64,8 +64,10 @@ export function RGB_ANSI_16(x: number, background: boolean = false): string {
        const g: number = (x >> 8) & 0xff;
        const b: number = x & 0xff;
 
+       const colors: Array<number> = Object.values(Colors);
+
        for (let i = 0; i < 16; ++i) {
-              const color: number = ANSI16[i]!;
+              const color: number = colors[i]!;
 
               const dr: number = r - ((color >> 16) & 0xff);
               const dg: number = g - ((color >> 8) & 0xff);
