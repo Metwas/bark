@@ -17,7 +17,14 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { term, Bark, file, date, datetime } from "../lib/main";
+import {
+       term,
+       Bark,
+       createRainbowMap,
+       Colors,
+       getTerminalType,
+} from "../lib/main";
+import { CREATE_TAG } from "../lib/tools/colors/terminal";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -25,6 +32,23 @@ const log: Bark = new Bark({
        pipes: [term()],
 });
 
+let i = 0;
+let res = 3600;
+let rainbow = createRainbowMap(res);
+
 setInterval(() => {
-       log.info(datetime());
-}, 1000);
+       const hex: number = rainbow[i]!;
+
+       log.info(
+              CREATE_TAG("App", {
+                     bg: hex,
+                     fg: Colors.black,
+              }) +
+                     getTerminalType() +
+                     CREATE_TAG(hex.toString(16), {
+                            fg: hex,
+                     }),
+       );
+
+       i = (i + 5) % res;
+}, 1);
