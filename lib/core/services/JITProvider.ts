@@ -18,13 +18,13 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LogCompileProvider } from "./LogCompileProvider";
+import type { StyleResolver } from "./StyleResolver";
 import type { Destination } from "../Destination";
 import { LogLevel } from "../../types/LogLevel";
 import { fstring } from "../../tools/formats";
 import type { Logger } from "../Logger";
 import type { Theme } from "../Theme";
 import type { Pipe } from "../Pipe";
-import type { StyleResolver } from "./StyleResolver";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
