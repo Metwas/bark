@@ -15,6 +15,12 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import { ColorFormatTypes } from "../types";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
 /**
  * Helper function for determining if the current environment is Nodejs.
  *
@@ -51,4 +57,38 @@ export function isWeb(): boolean {
        }
 
        return typeof window !== "undefined" || typeof self !== "undefined"; // self for web-worker
+}
+
+/**
+ * Gets the current terminal @see ColorFormatTypes based on the current system, env and other configuration settings
+ *
+ * @public
+ * @returns {ColorFormatTypes}
+ */
+export function getTerminalType(): ColorFormatTypes {
+       const color: string | undefined = Bun.env.COLORTERM;
+       const terminal: string | undefined = Bun.env.TERM;
+       const screen: string | undefined = Bun.env.SCREEN;
+       const tmux: string | undefined = Bun.env.TMUX;
+
+       const noColor: string | undefined = Bun.env.NO_COLOR;
+
+       if (noColor) {
+              return ColorFormatTypes.NONE;
+       }
+
+       if (color === "truecolor") {
+              return ColorFormatTypes.truecolor;
+       }
+
+       if (
+              tmux !== void 0 ||
+              screen !== void 0 ||
+              (typeof terminal === "string" &&
+                     terminal.indexOf("256color") > -1)
+       ) {
+              return ColorFormatTypes.ansi256;
+       }
+
+       return ColorFormatTypes.ansi16;
 }
