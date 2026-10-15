@@ -17,6 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { StyleResolver } from "./services/StyleResolver";
 import type { LogLevel } from "../types/LogLevel";
 import type { Destination } from "./Destination";
 import type { Theme } from "./Theme";
@@ -24,27 +25,26 @@ import type { Theme } from "./Theme";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
- * Writer -> Destination pipe interface
+ * @see Pipe rendered output options
  *
  * @public
  */
-export interface Pipe {
-       /**
-        * @see Writable destination
-        *
-        * @public
-        * @type {Destination}
-        */
-       destination: Destination;
-
+export interface PipeOutputOptions {
        /**
         * Custom theme for this specific @see Pipe & destination interface
         *
-        * @note This will override the global theme set by @see Bark
         * @public
         * @type {Theme}
         */
        theme?: Theme;
+
+       /**
+        * Custom theme resolver
+        *
+        * @public
+        * @type {StyleResolver}
+        */
+       styleResolver?: StyleResolver;
 
        /**
         * Log level filter for this given @see Pipe interface
@@ -52,5 +52,20 @@ export interface Pipe {
         * @public
         * @type {LogLevel}
         */
-       level: LogLevel;
+       level?: LogLevel;
+}
+
+/**
+ * Writer -> Destination pipe interface
+ *
+ * @public
+ */
+export interface Pipe extends PipeOutputOptions {
+       /**
+        * @see Writable destination
+        *
+        * @public
+        * @type {Destination}
+        */
+       destination: Destination;
 }
