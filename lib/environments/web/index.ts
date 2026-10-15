@@ -17,13 +17,12 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { Console, type ConsoleOptions } from "./Console";
 import { assignDefaultPipe } from "../../global/pipe";
-import { LogLevel } from "../../types/LogLevel";
 import type { Theme } from "../../core/Theme";
 import type { Pipe } from "../../core/Pipe";
 import { isWeb } from "../../tools/runtime";
 import { info } from "../../global/levels";
-import { Console } from "./Console";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -31,16 +30,17 @@ import { Console } from "./Console";
  * Creates a new Web-based @see Destination either console output or document element referenced by id or class
  *
  * @public
- * @param {Any} options
+ * @param {ConsoleOptions} options
  * @returns {Destination}
  */
-export function web(options?: {
-       $?: "console" | ".div";
-       theme?: Theme;
-       level?: LogLevel;
-}): Pipe {
+export function web(
+       options?: {
+              $?: "console" | "document" | ".div";
+              theme?: Theme;
+       } & ConsoleOptions,
+): Pipe {
        return {
-              destination: new Console(),
+              destination: new Console(options),
               theme: options?.theme,
               level: options?.level ? options.level : info(),
        };
