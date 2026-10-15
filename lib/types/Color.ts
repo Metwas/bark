@@ -34,10 +34,11 @@ export type Color = RGB | number;
  *
  * @public
  */
-export type ColorFormatTypes =
-       | "ansi16"
-       | "ansi256"
-       | "truecolor"
-       | "web:console"
-       | "web:document"
-       | "none";
+export enum ColorFormatTypes {
+       NONE = 0,
+       ansi16,
+       ansi256,
+       truecolor,
+       WEB_CONSOLE,
+       WEB_DOCUMENT,
+}
