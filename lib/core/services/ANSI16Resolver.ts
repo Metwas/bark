@@ -17,9 +17,9 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { ColorFormatTypes, type Color } from "../../types";
+import { RGB_ANSI_16 } from "../../tools/colors/terminal";
 import { TerminalResolver } from "./TerminalResolver";
-import type { Theme } from "../Theme";
+import { ColorFormatTypes } from "../../types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -38,35 +38,24 @@ export class Ansi16Resolver extends TerminalResolver {
        public readonly type: ColorFormatTypes = ColorFormatTypes.ansi16;
 
        /**
-        * Resolves the given @see Theme to a serializable string output
-        *
-        * @public
-        * @param {Theme} theme
-        * @returns {String}
-        */
-       public theme(theme: Theme): string {
-              return "";
-       }
-
-       /**
         * Resolves foreground color for a given resolver interface
         *
         * @public
-        * @param {Color} color
+        * @param {Number} c
         * @returns {String}
         */
-       public foreground(color: Color): string {
-              return "";
+       public foreground(c: number): string {
+              return RGB_ANSI_16(c);
        }
 
        /**
         * Resolves background color for a given resolver interface
         *
         * @public
-        * @param {Color} color
+        * @param {Number} c
         * @returns {String}
         */
-       public background(color: Color): string {
-              return "";
+       public background(c: number): string {
+              return RGB_ANSI_16(c, true);
        }
 }
