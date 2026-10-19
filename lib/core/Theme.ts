@@ -88,7 +88,7 @@ export interface Style {
  *
  * @public
  */
-export type LevelOptions = {
+export type LevelStyles = {
        info: Style;
        warn: Style;
        error: Style;
@@ -117,20 +117,20 @@ export interface ThemeToken<T = unknown> {
        dynamic?: boolean;
 
        /**
-        * Log level @see LevelOptions color definitions
+        * Log level @see LevelStyles color definitions
         *
         * @public
-        * @type {LevelOptions}
+        * @type {LevelStyles}
         */
-       style?: LevelOptions;
+       style?: LevelStyles;
 }
 
 /**
- * Configurable template properties and template string
+ * Configurable template string
  *
  * @public
  */
-export interface Template {
+export type Template = {
        /**
         * Core template string
         *
@@ -138,7 +138,14 @@ export interface Template {
         * @type {String}
         */
        $: string;
+};
 
+/**
+ * Configurable template properties and template string
+ *
+ * @public
+ */
+export interface TemplateProperties {
        /**
         * Property which is referenced in the @see $ template string
         *
@@ -153,12 +160,13 @@ export interface Template {
  *
  * @public
  */
-export interface Theme {
-       /**
-        * Configurable template properties and template string which is used by Log output template
-        *
-        * @public
-        * @type {Template}
-        */
-       template: Template;
-}
+export type Theme = Template &
+       TemplateProperties & {
+              /**
+               * Log level @see LevelStyles color definitions
+               *
+               * @public
+               * @type {LevelStyles}
+               */
+              $style?: LevelStyles;
+       };
