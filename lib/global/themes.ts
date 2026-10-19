@@ -30,12 +30,8 @@ import type { Theme } from "../core/Theme";
  */
 export function basic(): Theme {
        return {
-              template: {
-                     log: {
-                            style: defaultLevelColors,
-                     },
-                     $: "$log",
-              },
+              $style: defaultLevelColors,
+              $: "$log",
        };
 }
 
@@ -64,21 +60,10 @@ export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        base += pad + "}";
 
        return {
-              template: {
-                     level: {
-                            style: defaultLevelColors,
-                     },
-                     time: {
-                            style: defaultLevelColors,
-                            dynamic: true,
-                     },
-                     tag: {
-                            style: defaultLevelColors,
-                     },
-                     log: {
-                            style: defaultLevelColors,
-                     },
-                     $: base,
-              },
+              // time: {
+              //        dynamic: true, // default true
+              // },
+              $style: defaultLevelColors,
+              $: base,
        };
 }
