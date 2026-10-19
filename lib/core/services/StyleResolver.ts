@@ -17,8 +17,8 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { LevelStyles, TemplateProperties, Theme } from "../Theme";
 import type { Color, ColorFormatTypes } from "../../types";
-import type { Theme } from "../Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -27,23 +27,30 @@ import type { Theme } from "../Theme";
  *
  * @public
  */
-export interface StyleResolver {
+export abstract class StyleResolver {
        /**
         * Supported system color type
         *
         * @public
         * @type {ColorFormatTypes}
         */
-       readonly type: ColorFormatTypes;
+       public abstract readonly type: ColorFormatTypes;
 
        /**
         * Resolves the given @see Theme to a serializable string output
         *
         * @public
         * @param {Theme} theme
+        * @param {LogContext} ctx
         * @returns {String}
         */
-       theme(theme: Theme): string;
+       public theme(theme: Theme, ctx: any): string {
+              const styles: LevelStyles | undefined = theme.$style;
+              const props: TemplateProperties = theme;
+              const template: string = theme.$;
+
+              return "";
+       }
 
        /**
         * Resolves foreground color for a given resolver interface
@@ -52,7 +59,7 @@ export interface StyleResolver {
         * @param {Color} color
         * @returns {String}
         */
-       foreground(color: Color): string;
+       public abstract foreground(color: Color): string;
 
        /**
         * Resolves background color for a given resolver interface
@@ -61,15 +68,7 @@ export interface StyleResolver {
         * @param {Color} color
         * @returns {String}
         */
-       background(color: Color): string;
-
-       /**
-        * Resolves underline decoration for a given resolver interface
-        *
-        * @public
-        * @returns {String}
-        */
-       underline(): string;
+       public abstract background(color: Color): string;
 
        /**
         * Resolves dim or opacity for a given resolver interface
@@ -77,7 +76,7 @@ export interface StyleResolver {
         * @public
         * @returns {String}
         */
-       dim(): string;
+       public abstract dim(): string;
 
        /**
         * Resolves italic decoration for a given resolver interface
@@ -85,7 +84,7 @@ export interface StyleResolver {
         * @public
         * @returns {String}
         */
-       italic(): string;
+       public abstract italic(): string;
 
        /**
         * Resolves underline decoration for a given resolver interface
@@ -93,7 +92,7 @@ export interface StyleResolver {
         * @public
         * @returns {String}
         */
-       underline(): string;
+       public abstract underline(): string;
 
        /**
         * Resolves bold decoration for a given resolver interface
@@ -101,7 +100,7 @@ export interface StyleResolver {
         * @public
         * @returns {String}
         */
-       bold(): string;
+       public abstract bold(): string;
 
        /**
         * Creates a reset string sequence for a given resolver interface
@@ -109,5 +108,5 @@ export interface StyleResolver {
         * @public
         * @returns {String}
         */
-       reset(): string;
+       public abstract reset(): string;
 }
