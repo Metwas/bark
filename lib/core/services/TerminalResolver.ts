@@ -17,9 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { ColorFormatTypes, type Color } from "../../types";
-import type { StyleResolver } from "./StyleResolver";
-import type { Theme } from "../Theme";
+import { StyleResolver } from "./StyleResolver";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -28,42 +26,7 @@ import type { Theme } from "../Theme";
  *
  * @public
  */
-export abstract class TerminalResolver implements StyleResolver {
-       /**
-        * Supported system color type
-        *
-        * @public
-        * @type {ColorFormatTypes}
-        */
-       public abstract readonly type: ColorFormatTypes;
-
-       /**
-        * Resolves the given @see Theme to a serializable string output
-        *
-        * @public
-        * @param {Theme} theme
-        * @returns {String}
-        */
-       public abstract theme(theme: Theme): string;
-
-       /**
-        * Resolves foreground color for a given resolver interface
-        *
-        * @public
-        * @param {Color} color
-        * @returns {String}
-        */
-       public abstract foreground(color: Color): string;
-
-       /**
-        * Resolves background color for a given resolver interface
-        *
-        * @public
-        * @param {Color} color
-        * @returns {String}
-        */
-       public abstract background(color: Color): string;
-
+export abstract class TerminalResolver extends StyleResolver {
        /**
         * Resolves background color for a given resolver interface
         *
