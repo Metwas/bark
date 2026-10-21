@@ -89,11 +89,11 @@ export interface Style {
  * @public
  */
 export type LevelStyles = {
+       verbose: Style;
+       error: Style;
+       debug: Style;
        info: Style;
        warn: Style;
-       error: Style;
-       verbose: Style;
-       debug: Style;
 };
 
 /**
