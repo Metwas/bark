@@ -49,6 +49,7 @@ export type NumberCallback = () => number;
  * @public
  */
 export type LogContext = {
+       tokens?: any;
        level?: LogLevel;
        tag?: string;
 };
