@@ -18,7 +18,7 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LevelStyles, TemplateProperties, Theme } from "../Theme";
-import type { Color, ColorFormatTypes } from "../../types";
+import type { ColorFormatTypes } from "../../types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -56,19 +56,19 @@ export abstract class StyleResolver {
         * Resolves foreground color for a given resolver interface
         *
         * @public
-        * @param {Color} color
+        * @param {Number} c
         * @returns {String}
         */
-       public abstract foreground(color: Color): string;
+       public abstract foreground(c: number): string;
 
        /**
         * Resolves background color for a given resolver interface
         *
         * @public
-        * @param {Color} color
+        * @param {Number} c
         * @returns {String}
         */
-       public abstract background(color: Color): string;
+       public abstract background(c: number): string;
 
        /**
         * Resolves dim or opacity for a given resolver interface
