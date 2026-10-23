@@ -84,4 +84,12 @@ export interface Logger {
         * @param {LogLevel | number | null} level
         */
        level(level?: LogLevel | number | null): LogLevel;
+
+       /**
+        * Custom tag string for this @see Bark instance
+        *
+        * @public
+        * @param {String} tag
+        */
+       tag(tag?: string): string;
 }
