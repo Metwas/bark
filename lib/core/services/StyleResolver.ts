@@ -18,7 +18,7 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LevelStyles, TemplateProperties, Theme } from "../Theme";
-import type { ColorFormatTypes } from "../../types";
+import type { ColorFormatTypes, LogContext } from "../../types";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -44,10 +44,16 @@ export abstract class StyleResolver {
         * @param {LogContext} ctx
         * @returns {String}
         */
-       public theme(theme: Theme, ctx: any): string {
+       public theme(theme: Theme, ctx: LogContext): string {
               const styles: LevelStyles | undefined = theme.$style;
               const props: TemplateProperties = theme;
               const template: string = theme.$;
+
+              /**
+               * - Split template to document -> line by line into string tokens
+               * - Get & process styles for each level, returning [ThemeContext]
+               * - Each document line must have the theme settings inserted pre AND/OR after the current line (token)
+               */
 
               return "";
        }
