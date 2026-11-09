@@ -17,6 +17,7 @@
 
 export * from "./WriterOptions";
 export * from "./LogOptions";
+export * from "./function";
 export * from "./LogLevel";
 export * from "./Color";
 export * from "./Log";
