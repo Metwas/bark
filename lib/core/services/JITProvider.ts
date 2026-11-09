@@ -19,6 +19,7 @@
 
 import type { LogCompileProvider } from "./LogCompileProvider";
 import type { StyleResolver } from "./StyleResolver";
+import type { LogContext } from "../../types/Log";
 import type { Destination } from "../Destination";
 import { LogLevel } from "../../types/LogLevel";
 import { fstring } from "../../tools/formats";
@@ -50,7 +51,23 @@ export class JITProvider implements LogCompileProvider {
         * @public
         * @param {Logger} logger
         */
-       public constructor(public readonly logger: Logger) {}
+       public constructor(public readonly logger: Logger) {
+              this._ctx = {
+                     level: LogLevel.QUIET,
+                     tag: this.logger.tag,
+                     tokens: {},
+              };
+
+              this._cache = new Map<LogLevel, LogCache>();
+       }
+
+       /**
+        * @see Logger context reference
+        *
+        * @private
+        * @type {LogContext}
+        */
+       private _ctx: LogContext;
 
        /**
         * Log functions cache
@@ -58,7 +75,7 @@ export class JITProvider implements LogCompileProvider {
         * @private
         * @type {Map<LogLevel, LogCache>}
         */
-       private _cache: Map<LogLevel, LogCache> = new Map<LogLevel, LogCache>();
+       private _cache: Map<LogLevel, LogCache>;
 
        /**
         * Compiles all @see Pipe interfaces attached to the @see Logger.
@@ -98,9 +115,11 @@ export class JITProvider implements LogCompileProvider {
                             logs = self._cache.get(level)!;
                      }
 
+                     self._ctx.level = level;
                      const _theme: string | undefined = theme
-                            ? resolver?.theme(theme)
+                            ? resolver?.theme(theme, self._ctx)
                             : "";
+
                      let themeKey: string = "";
 
                      if (_theme) {
