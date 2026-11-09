@@ -15,6 +15,14 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+export * from "./services/LogCompileProvider";
+export * from "./services/TrueColorResolver";
+export * from "./services/ANSI256Resolver";
+export * from "./services/ANSI16Resolver";
+export * from "./services/StyleResolver";
+export * from "./services/JITProvider";
 export * from "./Destination";
+export * from "./Document";
+export * from "./Logger";
 export * from "./Bark";
 export * from "./Pipe";
