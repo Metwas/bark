@@ -15,13 +15,51 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import type { ArgFunction } from "../types/function";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
 /**
  * Gets the function source string from the provided @see Function.
  *
  * @public
- * @param {(...args: any[]) => unknown} fn
+ * @param {ArgFunction} fn
  * @returns {String}
  */
-export function fstring(fn: (...args: any[]) => unknown): string {
+export function fstring(fn: ArgFunction): string {
        return fn.toString().replace(/\n/g, "").trim();
+}
+
+/**
+ * Simple split & trim function
+ *
+ * @public
+ * @param {String} x
+ * @param {Number} d
+ * @returns {Array<string>}
+ */
+export function split_t(x: string, d: number): Array<string> {
+       const l: number = x.length;
+       let i: number = 0;
+       let p: number = 0;
+
+       const s: Array<string> = [];
+
+       for (; i < l; ++i) {
+              const _c: number = x.charCodeAt(i);
+
+              if (_c === d) {
+                     s.push(x.substring(p, i).trim());
+                     p = i + 1;
+              }
+       }
+
+       if (p < l) {
+              // some remainder
+              s.push(x.substring(p).trim());
+       }
+
+       return s;
 }
