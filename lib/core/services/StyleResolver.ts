@@ -17,8 +17,9 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { LogLevel, type ColorFormatTypes, type LogContext } from "../../types";
 import type { LevelStyles, TemplateProperties, Theme } from "../Theme";
-import type { ColorFormatTypes, LogContext } from "../../types";
+import { Document } from "../Document";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -42,11 +43,11 @@ export abstract class StyleResolver {
         * @public
         * @param {Theme} theme
         * @param {LogContext} ctx
-        * @returns {String}
+        * @returns {Document | undefined}
         */
-       public theme(theme: Theme, ctx: LogContext): string {
+       public theme(theme: Theme, ctx: LogContext): Document | undefined {
               const styles: LevelStyles | undefined = theme.$style;
-              const props: TemplateProperties = theme;
+              const properties: TemplateProperties = theme;
               const template: string = theme.$;
 
               /**
@@ -54,8 +55,32 @@ export abstract class StyleResolver {
                * - Get & process styles for each level, returning [ThemeContext]
                * - Each document line must have the theme settings inserted pre AND/OR after the current line (token)
                */
+              const tokens: Array<string> = template
+                     .split(",")
+                     .map((s) => s.trim());
+              const document: Document = new Document();
+              const core: any = ctx.tokens;
 
-              return "";
+              const l: number = tokens.length;
+              let i: number = 0;
+
+              for (; i < l; ++i) {
+                     const line: string | undefined = tokens[i];
+
+                     if (line) {
+                            document.write(line);
+                     }
+              }
+
+              const level: string = LogLevel[ctx.level]?.toLowerCase();
+              const style: LevelStyles | undefined = (styles as any)?.[level];
+
+              if (!style) {
+                     return void 0;
+              }
+
+              console.log(core, tokens, styles, ctx);
+              return document;
        }
 
        /**
