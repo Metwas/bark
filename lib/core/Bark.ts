@@ -188,7 +188,7 @@ export class Bark implements Logger {
         * @public
         * @param {String} log
         */
-       public info(log: string): void {}
+       public info(log: string): void { }
 
        /**
         * Outputs the log to the standard @see LogLevel.WARN configured @see Pipe destinations
@@ -196,7 +196,7 @@ export class Bark implements Logger {
         * @public
         * @param {String} log
         */
-       public warn(log: string): void {}
+       public warn(log: string): void { }
 
        /**
         * Outputs the log to the standard @see LogLevel.VERBOSE configured @see Pipe destinations
@@ -204,7 +204,7 @@ export class Bark implements Logger {
         * @public
         * @param {String} log
         */
-       public verbose(log: string): void {}
+       public verbose(log: string): void { }
 
        /**
         * Outputs the log to the standard @see LogLevel.ERROR configured @see Pipe destinations
@@ -212,7 +212,7 @@ export class Bark implements Logger {
         * @public
         * @param {String} log
         */
-       public error(log: string): void {}
+       public error(log: string): void { }
 
        /**
         * Outputs the log to the standard @see LogLevel.DEBUG configured @see Pipe destinations
@@ -220,5 +220,5 @@ export class Bark implements Logger {
         * @public
         * @param {String} log
         */
-       public debug(log: string): void {}
+       public debug(log: string): void { }
 }
