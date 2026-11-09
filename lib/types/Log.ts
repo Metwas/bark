@@ -17,6 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import type { ThemeToken } from "../core/Theme";
 import type { LogLevel } from "./LogLevel";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -49,7 +50,7 @@ export type NumberCallback = () => number;
  * @public
  */
 export type LogContext = {
-       tokens?: any;
-       level?: LogLevel;
-       tag?: string;
+       tokens: Record<string, ThemeToken & { key: string }>;
+       tag?: () => string;
+       level: LogLevel;
 };
