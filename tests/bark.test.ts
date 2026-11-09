@@ -23,13 +23,14 @@ import {
        createRainbowMap,
        Colors,
        getTerminalType,
+       basic,
 } from "../lib/main";
 import { CREATE_TAG } from "../lib/tools/colors/terminal";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term()],
+       pipes: [term({ theme: basic() })],
 });
 
 let i = 0;
@@ -44,11 +45,11 @@ setInterval(() => {
                      bg: hex,
                      fg: Colors.black,
               }) +
-                     getTerminalType() +
-                     CREATE_TAG(hex.toString(16), {
-                            fg: hex,
-                     }),
+              getTerminalType() +
+              CREATE_TAG(hex.toString(16), {
+                     fg: hex,
+              }),
        );
 
        i = (i + 5) % res;
-}, 1);
+}, 1000);
