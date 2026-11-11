@@ -30,8 +30,20 @@ import type { Theme } from "../core/Theme";
  */
 export function basic(): Theme {
        return {
+              time: {
+                     dynamic: false,
+              },
+              progress: {
+                     dynamic: true,
+                     value: () => {
+                            return "asd";
+                     },
+              },
+              co: {
+                     key: "c",
+              },
               $style: defaultLevelColors,
-              $: "$log",
+              $: "$time $log",
        };
 }
 
@@ -44,7 +56,7 @@ export function basic(): Theme {
  */
 export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        let base: string =
-              "{ level: $level, time: $timestamp, tag: $tag, message: $log";
+              "{'level':$level,'time':$time,'tag':$tag,'message':$log";
        let pad: string = pretty ? " " : "";
 
        if (extend) {
@@ -52,7 +64,7 @@ export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
                      const value: any = extend[key];
 
                      if (value !== void 0 && value !== null) {
-                            base += "," + pad + key + ":" + pad + value;
+                            base += ",'" + key + "':" + value;
                      }
               }
        }
@@ -60,10 +72,10 @@ export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        base += pad + "}";
 
        return {
-              // time: {
-              //        dynamic: true, // default true
-              // },
+              time: {
+                     dynamic: false,
+              },
               $style: defaultLevelColors,
               $: base,
-       };
+       } as Theme;
 }
