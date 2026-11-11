@@ -19,15 +19,18 @@
 
 import type { LogCompileProvider } from "./LogCompileProvider";
 import type { StyleResolver } from "./StyleResolver";
-import type { LogContext } from "../../types/Log";
 import type { Destination } from "../Destination";
 import { LogLevel } from "../../types/LogLevel";
-import { fstring } from "../../tools/formats";
 import type { Logger } from "../Logger";
+import { Document } from "../Document";
 import type { Theme } from "../Theme";
+import { time } from "../../exports";
 import type { Pipe } from "../Pipe";
+import { EOL } from "node:os";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+const NL: string = JSON.stringify(EOL);
 
 /**
  * Log function(s) cache type
@@ -52,22 +55,8 @@ export class JITProvider implements LogCompileProvider {
         * @param {Logger} logger
         */
        public constructor(public readonly logger: Logger) {
-              this._ctx = {
-                     level: LogLevel.QUIET,
-                     tag: this.logger.tag,
-                     tokens: {},
-              };
-
               this._cache = new Map<LogLevel, LogCache>();
        }
-
-       /**
-        * @see Logger context reference
-        *
-        * @private
-        * @type {LogContext}
-        */
-       private _ctx: LogContext;
 
        /**
         * Log functions cache
@@ -115,27 +104,43 @@ export class JITProvider implements LogCompileProvider {
                             logs = self._cache.get(level)!;
                      }
 
-                     self._ctx.level = level;
-                     const _theme: string | undefined = theme
-                            ? resolver?.theme(theme, self._ctx)
-                            : "";
+                     const document: Document | undefined = theme
+                            ? resolver?.theme(theme, {
+                                     level: level,
+                                     tokens: {
+                                            log: {
+                                                   value: { from: "arg" },
+                                                   dynamic: true,
+                                                   key: "m",
+                                            },
+                                            time: {
+                                                   dynamic: true,
+                                                   value: time,
+                                            },
+                                            tag: {
+                                                   value: self.logger.tag(),
+                                                   dynamic: false,
+                                            },
+                                     },
+                              })
+                            : void 0;
 
                      let themeKey: string = "";
 
-                     if (_theme) {
-                            themeKey = "t" + logs.themes.length;
-                            logs.themes.push("let " + themeKey + "=" + _theme);
-                            logs.themes.push(
-                                   "let time=" +
-                                          fstring(() => {
-                                                 return Date.now();
-                                          }) +
-                                          ";",
-                            );
-                     }
+                     //if (_theme) {
+                     // themeKey = "t" + logs.themes.length;
+                     // logs.themes.push("let " + themeKey + "=" + _theme);
+                     // logs.themes.push(
+                     //        "let time=" +
+                     //               fstring(() => {
+                     //                      return Date.now();
+                     //               }) +
+                     //               ";",
+                     // );
+                     // }
 
                      const key: string = "d" + logs.keys.length;
-                     logs.code += `${key}.write(${_theme ? themeKey : ""} m + '\\n');`;
+                     logs.code += `${key}.write(m + ${NL});`;
                      logs.writes.push(destination);
                      logs.keys.push(key);
               };
@@ -153,21 +158,21 @@ export class JITProvider implements LogCompileProvider {
                             _(pipe, LogLevel.INFO);
                      }
 
-                     if (globalLevel & level & LogLevel.WARN) {
-                            _(pipe, LogLevel.WARN);
-                     }
+                     // if (globalLevel & level & LogLevel.WARN) {
+                     //        _(pipe, LogLevel.WARN);
+                     // }
 
-                     if (globalLevel & level & LogLevel.ERROR) {
-                            _(pipe, LogLevel.ERROR);
-                     }
+                     // if (globalLevel & level & LogLevel.ERROR) {
+                     //        _(pipe, LogLevel.ERROR);
+                     // }
 
-                     if (globalLevel & level & LogLevel.VERBOSE) {
-                            _(pipe, LogLevel.VERBOSE);
-                     }
+                     // if (globalLevel & level & LogLevel.VERBOSE) {
+                     //        _(pipe, LogLevel.VERBOSE);
+                     // }
 
-                     if (globalLevel & level & LogLevel.DEBUG) {
-                            _(pipe, LogLevel.DEBUG);
-                     }
+                     // if (globalLevel & level & LogLevel.DEBUG) {
+                     //        _(pipe, LogLevel.DEBUG);
+                     // }
               }
 
               if (this._cache.has(LogLevel.INFO)) {
