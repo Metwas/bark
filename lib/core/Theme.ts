@@ -17,8 +17,8 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LogContext } from "../types/Log";
 import type { Color } from "../types/Color";
+import type { Token } from "../types/Log";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -99,23 +99,7 @@ export type LevelStyles = {
 /**
  * @public
  */
-export interface ThemeToken<T = unknown> {
-       /**
-        * Runtime value provider.
-        *
-        * @public
-        * @type {(ctx: LogContext) => T | T}
-        */
-       value?: (ctx: LogContext) => T | T;
-
-       /**
-        * If set true & value is a callable, this will set the value to be updated on every log.
-        *
-        * @public
-        * @type {Boolean}
-        */
-       dynamic?: boolean;
-
+export type ThemeToken = Token & {
        /**
         * Log level @see LevelStyles color definitions
         *
@@ -123,7 +107,7 @@ export interface ThemeToken<T = unknown> {
         * @type {LevelStyles}
         */
        style?: LevelStyles;
-}
+};
 
 /**
  * Configurable template string
