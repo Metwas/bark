@@ -17,7 +17,6 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { ThemeToken } from "../core/Theme";
 import type { LogLevel } from "./LogLevel";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -45,12 +44,50 @@ export type StringCallback = () => string;
 export type NumberCallback = () => number;
 
 /**
+ * Log context token type
+ *
+ * @public
+ */
+export type Token = {
+       /**
+        * If set true & value is a callable, this will set the value to be updated on every log.
+        *
+        * @public
+        * @type {Boolean}
+        */
+       dynamic?: boolean;
+
+       /**
+        * Runtime key reference.
+        *
+        * @public
+        * @type {String}
+        */
+       key?: string;
+
+       /**
+        * Runtime value provider.
+        *
+        * @public
+        * @type {(ctx: LogContext) => T | T}
+        */
+       value?:
+              | string
+              | number
+              | StringCallback
+              | NumberCallback
+              | {
+                       from: "arg" | "global" | "env";
+                };
+};
+
+/**
  * Bark logger context
  *
  * @public
  */
 export type LogContext = {
-       tokens: Record<string, ThemeToken & { key: string }>;
+       tokens: Record<string, Token>;
        tag?: () => string;
        level: LogLevel;
 };
