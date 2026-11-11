@@ -17,8 +17,14 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { LogLevel, type ColorFormatTypes, type LogContext } from "../../types";
-import type { LevelStyles, TemplateProperties, Theme } from "../Theme";
+import {
+       type ColorFormatTypes,
+       type LogContext,
+       type Token,
+       LogLevel,
+} from "../../types";
+
+import type { LevelStyles, Theme, ThemeToken } from "../Theme";
 import { Document } from "../Document";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -46,40 +52,116 @@ export abstract class StyleResolver {
         * @returns {Document | undefined}
         */
        public theme(theme: Theme, ctx: LogContext): Document | undefined {
-              const styles: LevelStyles | undefined = theme.$style;
-              const properties: TemplateProperties = theme;
+              const baseStyles: LevelStyles | undefined = theme.$style;
+              const document: Document = new Document();
               const template: string = theme.$;
 
-              /**
-               * - Split template to document -> line by line into string tokens
-               * - Get & process styles for each level, returning [ThemeContext]
-               * - Each document line must have the theme settings inserted pre AND/OR after the current line (token)
-               */
-              const tokens: Array<string> = template
-                     .split(",")
-                     .map((s) => s.trim());
-              const document: Document = new Document();
-              const core: any = ctx.tokens;
+              const tokens: Record<string, Token> = ctx.tokens;
+              let h: Record<string, ThemeToken> = {};
 
-              const l: number = tokens.length;
-              let i: number = 0;
+              for (let ck in tokens) {
+                     const core: Token | undefined = tokens[ck];
 
-              for (; i < l; ++i) {
-                     const line: string | undefined = tokens[i];
+                     h[ck] = {
+                            dynamic: core?.dynamic,
+                            value: core?.value,
+                            key: core?.key,
+                     } as ThemeToken;
+              }
 
-                     if (line) {
-                            document.write(line);
+              for (let tk in theme) {
+                     if (tk && tk.indexOf("$") === 0) {
+                            continue;
+                     }
+
+                     let custom: ThemeToken | undefined = theme[
+                            tk
+                     ] as ThemeToken;
+
+                     if (h.hasOwnProperty(tk)) {
+                            h[tk]!.dynamic = custom?.dynamic ?? h[tk]!.dynamic;
+                            h[tk]!.value = custom?.value ?? h[tk]!.value;
+                            h[tk]!.key = custom?.key ?? h[tk]!.key;
+                     } else {
+                            h[tk] = {
+                                   dynamic: custom?.dynamic,
+                                   value: custom?.value,
+                                   key: custom?.key,
+                            } as ThemeToken;
                      }
               }
 
+              // template parts
+              let clone: string = template;
+
+              for (let k in h) {
+                     const s: string = `$${k}`;
+                     let i: number = 0;
+
+                     while ((i = template.indexOf(s, i)) !== -1) {
+                            console.log(i, k, s.length, h[k]);
+                            const ref: ThemeToken = h[k]!;
+                            clone = clone.replace(s, JSON.stringify(ref.value));
+                            i += s.length;
+                     }
+              }
+
+              let i = 0;
+              let start = 0;
+              let result = "";
+
+              while ((i = clone.indexOf("$", start)) !== -1) {
+                     result += clone.slice(start, i);
+                     let end = i + 1;
+
+                     while (end < clone.length) {
+                            const c = clone.charCodeAt(end);
+
+                            if (
+                                   (c >= 65 && c <= 90) ||
+                                   (c >= 97 && c <= 122) ||
+                                   (c >= 48 && c <= 57) ||
+                                   c === 95
+                            ) {
+                                   end++;
+                            } else {
+                                   break;
+                            }
+                     }
+
+                     result += "undefined";
+                     start = end;
+              }
+
+              clone = result + clone.slice(start);
+
+              const f = new Function(
+                     `return function(m){return console.log("Got: ", ${clone})}`,
+              )();
+
+              f();
+
+              // const l: number = keys.length;
+              // let i: number = 0;
+
+              // for (; i < l; ++i) {
+              //        const line: string | undefined = keys[i];
+
+              //        if (line) {
+              //               document.write(line);
+              //        }
+              // }
+
               const level: string = LogLevel[ctx.level]?.toLowerCase();
-              const style: LevelStyles | undefined = (styles as any)?.[level];
+              const style: LevelStyles | undefined = (baseStyles as any)?.[
+                     level
+              ];
 
               if (!style) {
                      return void 0;
               }
 
-              console.log(core, tokens, styles, ctx);
+              //console.log(properties, keys, tokens, styles, ctx);
               return document;
        }
 
