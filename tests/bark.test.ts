@@ -18,19 +18,22 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import {
+       createRainbowMap,
+       getTerminalType,
+       Colors,
+       basic,
        term,
        Bark,
-       createRainbowMap,
-       Colors,
-       getTerminalType,
-       basic,
+       ColorFormatTypes,
+       json,
 } from "../lib/main";
+
 import { CREATE_TAG } from "../lib/tools/colors/terminal";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term({ theme: basic() })],
+       pipes: [term({ theme: json() })],
 });
 
 let i = 0;
@@ -45,10 +48,11 @@ setInterval(() => {
                      bg: hex,
                      fg: Colors.black,
               }) +
-              getTerminalType() +
-              CREATE_TAG(hex.toString(16), {
-                     fg: hex,
-              }),
+                     " " +
+                     ColorFormatTypes[getTerminalType()] +
+                     CREATE_TAG(hex.toString(16), {
+                            fg: hex,
+                     }),
        );
 
        i = (i + 5) % res;
