@@ -104,9 +104,9 @@ export class JITProvider implements LogCompileProvider {
                             logs = self._cache.get(level)!;
                      }
 
-                     const document: Document | undefined = theme
+                     const token: Document | undefined = theme
                             ? resolver?.theme(theme, {
-                                     level: level,
+                                     level: LogLevel.INFO,
                                      tokens: {
                                             log: {
                                                    value: { from: "arg" },
