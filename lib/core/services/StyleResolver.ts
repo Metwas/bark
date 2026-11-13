@@ -19,6 +19,8 @@
 
 import {
        type ColorFormatTypes,
+       type TokenSource,
+       type TokenValue,
        type LogContext,
        type Token,
        LogLevel,
@@ -28,6 +30,30 @@ import type { LevelStyles, Theme, ThemeToken } from "../Theme";
 import { Document } from "../Document";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+/**
+ * Serialized @see undefined
+ *
+ * @private
+ * @type {String}
+ */
+const UNDEFINED: string = "undefined";
+
+/**
+ * Start token sequence
+ *
+ * @private
+ * @type {String}
+ */
+const START: string = "{{";
+
+/**
+ * End token sequence
+ *
+ * @private
+ * @type {String}
+ */
+const END: string = "}}";
 
 /**
  * Core system specific style resolver API
@@ -51,117 +77,53 @@ export abstract class StyleResolver {
         * @param {LogContext} ctx
         * @returns {Document | undefined}
         */
-       public theme(theme: Theme, ctx: LogContext): Document | undefined {
-              const baseStyles: LevelStyles | undefined = theme.$style;
+       public theme(theme: Theme, ctx: LogContext): Document {
+              const styles: LevelStyles | undefined = theme.$style;
               const document: Document = new Document();
               const template: string = theme.$;
 
               const tokens: Record<string, Token> = ctx.tokens;
-              let h: Record<string, ThemeToken> = {};
+              const l: number = template.length;
+              let i: number = 0;
 
-              for (let ck in tokens) {
-                     const core: Token | undefined = tokens[ck];
+              const sl: number = START.length;
+              const el: number = END.length;
 
-                     h[ck] = {
-                            dynamic: core?.dynamic,
-                            value: core?.value,
-                            key: core?.key,
-                     } as ThemeToken;
-              }
+              while ((i = template.indexOf(START, i)) !== -1) {
+                     const end: number = template.indexOf(END, i);
 
-              for (let tk in theme) {
-                     if (tk && tk.indexOf("$") === 0) {
-                            continue;
-                     }
+                     if (end > -1) {
+                            let key: string = template.substring(i + sl, end);
+                            let token: ThemeToken | undefined = theme[key];
+                            let base: ThemeToken | undefined = tokens[key];
 
-                     let custom: ThemeToken | undefined = theme[
-                            tk
-                     ] as ThemeToken;
-
-                     if (h.hasOwnProperty(tk)) {
-                            h[tk]!.dynamic = custom?.dynamic ?? h[tk]!.dynamic;
-                            h[tk]!.value = custom?.value ?? h[tk]!.value;
-                            h[tk]!.key = custom?.key ?? h[tk]!.key;
-                     } else {
-                            h[tk] = {
-                                   dynamic: custom?.dynamic,
-                                   value: custom?.value,
-                                   key: custom?.key,
-                            } as ThemeToken;
-                     }
-              }
-
-              // template parts
-              let clone: string = template;
-
-              for (let k in h) {
-                     const s: string = `$${k}`;
-                     let i: number = 0;
-
-                     while ((i = template.indexOf(s, i)) !== -1) {
-                            console.log(i, k, s.length, h[k]);
-                            const ref: ThemeToken = h[k]!;
-                            clone = clone.replace(s, JSON.stringify(ref.value));
-                            i += s.length;
-                     }
-              }
-
-              let i = 0;
-              let start = 0;
-              let result = "";
-
-              while ((i = clone.indexOf("$", start)) !== -1) {
-                     result += clone.slice(start, i);
-                     let end = i + 1;
-
-                     while (end < clone.length) {
-                            const c = clone.charCodeAt(end);
-
-                            if (
-                                   (c >= 65 && c <= 90) ||
-                                   (c >= 97 && c <= 122) ||
-                                   (c >= 48 && c <= 57) ||
-                                   c === 95
-                            ) {
-                                   end++;
+                            if (!token && !base) {
+                                   /** reject key as no configured tokens available */
+                                   key = UNDEFINED;
                             } else {
-                                   break;
+                                   token ??= {};
+                                   token.dynamic ??= base?.dynamic ?? false;
+                                   token.value ??= base?.value ?? UNDEFINED;
+                                   token.style ??= base?.style ?? styles;
+                                   token.key ??= base?.key ?? key;
+
+                                   const wrapped: string = this._wrap(
+                                          token,
+                                          document,
+                                          ctx.level,
+                                   );
                             }
+
+                            i = end + el;
+                     } else {
+                            i++;
                      }
 
-                     result += "undefined";
-                     start = end;
+                     if (i >= l) {
+                            break;
+                     }
               }
 
-              clone = result + clone.slice(start);
-
-              const f = new Function(
-                     `return function(m){return console.log("Got: ", ${clone})}`,
-              )();
-
-              f();
-
-              // const l: number = keys.length;
-              // let i: number = 0;
-
-              // for (; i < l; ++i) {
-              //        const line: string | undefined = keys[i];
-
-              //        if (line) {
-              //               document.write(line);
-              //        }
-              // }
-
-              const level: string = LogLevel[ctx.level]?.toLowerCase();
-              const style: LevelStyles | undefined = (baseStyles as any)?.[
-                     level
-              ];
-
-              if (!style) {
-                     return void 0;
-              }
-
-              //console.log(properties, keys, tokens, styles, ctx);
               return document;
        }
 
@@ -222,4 +184,80 @@ export abstract class StyleResolver {
         * @returns {String}
         */
        public abstract reset(): string;
+
+       /**
+        * Wraps the provided @see ThemeToken based on the configured level and styles
+        *
+        * @private
+        * @param {LogLevel} level
+        * @param {Document} document
+        * @returns {String}
+        */
+       private _wrap(
+              token: ThemeToken,
+              document: Document,
+              level: LogLevel,
+       ): string {
+              const _level: string = LogLevel[level]!;
+
+              if (typeof _level !== "string" || !_level) {
+                     return UNDEFINED;
+              }
+
+              const bindings: Record<string, unknown> = {};
+              let serialized: string = "";
+
+              if (token.value) {
+                     const value: TokenValue | undefined = token.value;
+                     const key: string = token.key!;
+
+                     const type: string = typeof value;
+
+                     if (
+                            type !== "string" &&
+                            type !== "number" &&
+                            type !== "function"
+                     ) {
+                            const from: string = (value as TokenSource).from;
+
+                            if (typeof from === "string") {
+                                   switch (from) {
+                                          case "arg":
+                                                 serialized = key;
+                                                 break;
+                                          case "env":
+                                                 serialized =
+                                                        process.env[key] ??
+                                                        UNDEFINED;
+                                                 break;
+                                          case "global":
+                                          /** @TODO */
+                                          default:
+                                                 break;
+                                   }
+                            }
+                     } else if (type === "function") {
+                            let v: string = "";
+
+                            if (token.dynamic) {
+                                   bindings[key] = value;
+                                   v = key + "()";
+                            } else {
+                                   try {
+                                          v = (value as Function)();
+                                   } catch (error: any) {
+                                          v = UNDEFINED;
+                                   }
+                            }
+
+                            serialized = v;
+                     } else {
+                            serialized = value as string;
+                     }
+              }
+
+              console.log(serialized);
+              document.bind(bindings);
+              return serialized;
+       }
 }
