@@ -44,6 +44,23 @@ export type StringCallback = () => string;
 export type NumberCallback = () => number;
 
 /**
+ * @see Token value source references
+ *
+ * @public
+ */
+export type TokenSource = {
+       from: "arg" | "global" | "env";
+};
+
+/**
+ * @see Token value strong type
+ *
+ * @public
+ */
+export type TokenValue =
+       string | number | StringCallback | NumberCallback | TokenSource;
+
+/**
  * Log context token type
  *
  * @public
@@ -69,16 +86,9 @@ export type Token = {
         * Runtime value provider.
         *
         * @public
-        * @type {(ctx: LogContext) => T | T}
+        * @type {TokenValue | undefined}
         */
-       value?:
-              | string
-              | number
-              | StringCallback
-              | NumberCallback
-              | {
-                       from: "arg" | "global" | "env";
-                };
+       value?: TokenValue;
 };
 
 /**
