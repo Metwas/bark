@@ -61,6 +61,18 @@ export class Document {
         */
        private _args: Array<any> = [];
 
+       public bind(property: Record<string, unknown>): void {
+              Object.assign(this._bindings, property);
+       }
+
+       public flag(arg: Array<string> | string): void {
+              if (Array.isArray(arg)) {
+                     this._args.push(...arg);
+              } else {
+                     this._args.push(arg);
+              }
+       }
+
        /**
         * Writes a newline of string code to the function
         *
