@@ -30,21 +30,9 @@ import type { Theme } from "../core/Theme";
  */
 export function basic(): Theme {
        return {
-              time: {
-                     dynamic: false,
-              },
-              progress: {
-                     dynamic: true,
-                     value: () => {
-                            return "asd";
-                     },
-              },
-              co: {
-                     key: "c",
-              },
               $style: defaultLevelColors,
               $: "{{tag}} {{time}} {{log}}",
-       };
+       } as Theme;
 }
 
 /**
