@@ -43,7 +43,7 @@ export function basic(): Theme {
                      key: "c",
               },
               $style: defaultLevelColors,
-              $: "$time $log",
+              $: "{{tag}} {{time}} {{log}}",
        };
 }
 
@@ -56,7 +56,7 @@ export function basic(): Theme {
  */
 export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        let base: string =
-              "{'level':$level,'time':$time,'tag':$tag,'message':$log";
+              '{"level":{{level}},"time":{{time}},"tag":{{tag}},"message":{{log}}';
        let pad: string = pretty ? " " : "";
 
        if (extend) {
@@ -72,9 +72,6 @@ export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
        base += pad + "}";
 
        return {
-              time: {
-                     dynamic: false,
-              },
               $style: defaultLevelColors,
               $: base,
        } as Theme;
