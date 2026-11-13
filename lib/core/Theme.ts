@@ -136,7 +136,7 @@ export interface TemplateProperties {
         * @public
         * @type {ThemeToken}
         */
-       [key: string]: ThemeToken | string;
+       [key: string]: ThemeToken;
 }
 
 /**
