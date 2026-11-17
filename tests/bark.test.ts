@@ -19,31 +19,32 @@
 
 import {
        createRainbowMap,
-       getTerminalType,
-       Colors,
        basic,
        term,
        Bark,
-       ColorFormatTypes,
        json,
+       debug,
+       info,
 } from "../lib/main";
-
-import { CREATE_TAG } from "../lib/tools/colors/terminal";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term({ theme: basic() })],
+       pipes: [
+              term({ theme: basic(), level: info() }),
+              term({ theme: json(), level: debug() }),
+       ],
 });
 
 let i = 0;
 let res = 3600;
 let rainbow = createRainbowMap(res);
+let message = "Message contains some data";
 
 setInterval(() => {
        const hex: number = rainbow[i]!;
 
-       log.info("Heyy");
+       log.info(message);
 
        i = (i + 5) % res;
-}, 1000);
+}, 800);
