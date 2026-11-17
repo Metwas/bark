@@ -1,4 +1,4 @@
-import { Bark, type Destination, ndev, wdev } from "../lib/main.ts";
+import { Bark, basic, type Destination, ndev, wdev } from "../lib/main.ts";
 import SonicBoom from "sonic-boom";
 import winston from "winston";
 import bunyan from "bunyan";
@@ -19,7 +19,7 @@ const wlog = winston.createLogger({
 });
 
 const bark: Bark = new Bark({
-       pipes: [ndev()],
+       pipes: [ndev({ theme: basic() })],
 });
 
 const writer: Destination = wdev();
