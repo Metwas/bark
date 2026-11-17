@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { LevelOptions } from "../core/Theme";
+import type { LevelStyles } from "../core/Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -47,12 +47,12 @@ export const Colors = {
 } as const;
 
 /**
- * Basic @see LogLevel theme colors
+ * Basic @see LogLevel @see Style
  *
  * @public
- * @type {LevelOptions}
+ * @type {LevelStyles}
  */
-export const defaultLevelColors: LevelOptions = {
+export const defaultLevelColors: LevelStyles = {
        info: {
               fg: Colors.brightWhite,
               bg: Colors.black,
