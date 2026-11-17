@@ -23,21 +23,31 @@ import {
        type TokenValue,
        type LogContext,
        type Token,
+       type Color,
        LogLevel,
 } from "../../types";
 
-import type { LevelStyles, Theme, ThemeToken } from "../Theme";
+import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
 import { Document } from "../Document";
+import { EOL } from "node:os";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
  * Serialized @see undefined
  *
- * @private
+ * @public
  * @type {String}
  */
-const UNDEFINED: string = "undefined";
+export const UNDEFINED: string = "undefined";
+
+/**
+ * Escaped os level newline charactor
+ *
+ * @public
+ * @type {String}
+ */
+export const NEWLINE: string = EOL === "\r\n" ? '"\\r\\n"' : '"\\n"';
 
 /**
  * Start token sequence
@@ -75,31 +85,37 @@ export abstract class StyleResolver {
         * @public
         * @param {Theme} theme
         * @param {LogContext} ctx
-        * @returns {Document | undefined}
+        * @returns {Strimg}
         */
-       public theme(theme: Theme, ctx: LogContext): Document {
+       public theme(theme: Theme, ctx: LogContext): string {
+              const template: string = theme.$.replace(/\"|\'/g, "");
               const styles: LevelStyles | undefined = theme.$style;
-              const document: Document = new Document();
-              const template: string = theme.$;
+              const document: Document = ctx.document;
 
               const tokens: Record<string, Token> = ctx.tokens;
-              const l: number = template.length;
+              let l: number = template.length;
               let i: number = 0;
+              let e: number = 0;
 
               const sl: number = START.length;
               const el: number = END.length;
 
-              while ((i = template.indexOf(START, i)) !== -1) {
-                     const end: number = template.indexOf(END, i);
+              let c: number = 0; // remainder cursor
+              let w: Array<string | { dynamic: boolean; value: string }> = [];
 
-                     if (end > -1) {
-                            let key: string = template.substring(i + sl, end);
+              while ((i = template.indexOf(START, i)) !== -1) {
+                     e = template.indexOf(END, i);
+
+                     if (e > -1) {
+                            let key: string = template.substring(i + sl, e);
                             let token: ThemeToken | undefined = theme[key];
                             let base: ThemeToken | undefined = tokens[key];
 
+                            w.push(template.substring(c, i));
+                            c = e + el;
+
                             if (!token && !base) {
-                                   /** reject key as no configured tokens available */
-                                   key = UNDEFINED;
+                                   w.push(UNDEFINED);
                             } else {
                                    token ??= {};
                                    token.dynamic ??= base?.dynamic ?? false;
@@ -107,14 +123,16 @@ export abstract class StyleResolver {
                                    token.style ??= base?.style ?? styles;
                                    token.key ??= base?.key ?? key;
 
-                                   const wrapped: string = this._wrap(
-                                          token,
-                                          document,
-                                          ctx.level,
+                                   w.push(
+                                          this._wrap(
+                                                 token,
+                                                 document,
+                                                 ctx.level,
+                                          ),
                                    );
                             }
 
-                            i = end + el;
+                            i = e + el;
                      } else {
                             i++;
                      }
@@ -124,7 +142,48 @@ export abstract class StyleResolver {
                      }
               }
 
-              return document;
+              if (e > 0 && e < l) {
+                     const remainder: string = template.substring(e + el);
+                     remainder?.length > 0 && w.push(remainder + '"');
+              }
+
+              let line: string = "";
+              let s: boolean = false;
+              l = w.length;
+              i = 0;
+
+              for (; i < l; ++i) {
+                     const c:
+                            | string
+                            | { dynamic: boolean; value: string }
+                            | undefined = w[i];
+
+                     if (!c) {
+                            continue;
+                     }
+
+                     if (!s) {
+                            s = true;
+                            line += '"';
+                     }
+
+                     const cd: boolean =
+                            (c as { dynamic: boolean; value: string })
+                                   .dynamic ?? false;
+
+                     const cv: string = typeof c === "string" ? c : c?.value;
+
+                     if (cd) {
+                            line +=
+                                   (s ? '"+' : "") +
+                                   cv +
+                                   (i + 1 === l ? "" : '+"');
+                     } else {
+                            line += cv;
+                     }
+              }
+
+              return line + "+" + NEWLINE;
        }
 
        /**
@@ -191,21 +250,16 @@ export abstract class StyleResolver {
         * @private
         * @param {LogLevel} level
         * @param {Document} document
-        * @returns {String}
+        * @returns {{ dynamic: boolean; value: string }}
         */
        private _wrap(
               token: ThemeToken,
               document: Document,
               level: LogLevel,
-       ): string {
-              const _level: string = LogLevel[level]!;
-
-              if (typeof _level !== "string" || !_level) {
-                     return UNDEFINED;
-              }
-
-              const bindings: Record<string, unknown> = {};
-              let serialized: string = "";
+       ): { dynamic: boolean; value: string } {
+              let bindings: Record<string, unknown> = {};
+              let flags: Array<string> = [];
+              let s: string = "";
 
               if (token.value) {
                      const value: TokenValue | undefined = token.value;
@@ -223,10 +277,11 @@ export abstract class StyleResolver {
                             if (typeof from === "string") {
                                    switch (from) {
                                           case "arg":
-                                                 serialized = key;
+                                                 flags.push(key);
+                                                 s = key;
                                                  break;
                                           case "env":
-                                                 serialized =
+                                                 s =
                                                         process.env[key] ??
                                                         UNDEFINED;
                                                  break;
@@ -250,14 +305,111 @@ export abstract class StyleResolver {
                                    }
                             }
 
-                            serialized = v;
+                            s = v;
                      } else {
-                            serialized = value as string;
+                            s = String(value);
                      }
               }
 
-              console.log(serialized);
+              const _level: string | undefined = LogLevel[level]?.toLowerCase();
+              const styles: LevelStyles | undefined = token.style;
+              const dynamic: boolean = token.dynamic ?? false;
+
+              if (_level && styles) {
+                     const theme: Style | undefined = (styles as any)[_level];
+
+                     if (theme) {
+                            const codes: Array<string> = [];
+
+                            if (typeof theme.fg === "number") {
+                                   codes.push(this.foreground(theme.fg));
+                            }
+
+                            if (typeof theme.bg === "number") {
+                                   codes.push(this.background(theme.bg));
+                            }
+
+                            if (theme.bold) {
+                                   codes.push(this.bold());
+                            }
+
+                            if (theme.italic) {
+                                   codes.push(this.italic());
+                            }
+
+                            if (theme.underline) {
+                                   codes.push(this.underline());
+                            }
+
+                            s = this._decorate(
+                                   this._padding(
+                                          s,
+                                          dynamic,
+                                          theme.padding ?? 0,
+                                   ),
+                                   token.dynamic ?? false,
+                                   codes,
+                            );
+                     }
+              }
+
               document.bind(bindings);
-              return serialized;
+              document.flag(flags);
+
+              return {
+                     dynamic: dynamic,
+                     value: s,
+              };
+       }
+
+       /**
+        * Token padding helper function
+        *
+        * @private
+        * @param {String} s
+        * @param {Boolean} dynamic
+        * @param {Number} pad
+        * @returns {String}
+        */
+       private _padding(s: string, dynamic: boolean, pad: number): string {
+              if (!pad) {
+                     return s;
+              }
+
+              const sp: string = " ".repeat(pad);
+
+              if (!dynamic) {
+                     return sp + s + sp;
+              }
+
+              return `"${sp}"+${s}+"${sp}"`;
+       }
+
+       /**
+        * Styles decorate helper function
+        *
+        * @private
+        * @param {String} s
+        * @param {Boolean} dynamic
+        * @param {Array<string>} codes
+        * @returns {String}
+        */
+       private _decorate(
+              s: string,
+              dynamic: boolean,
+              codes: Array<string>,
+       ): string {
+              if (codes.length === 0) {
+                     return s;
+              }
+
+              const c: string = codes.join("");
+
+              if (!dynamic) {
+                     return c + s + this.reset();
+              }
+
+              // `s` is a code expression here: close the literal, concat, reopen
+              return '"' + c + '"+' + s + '+"' + this.reset() + '"';
        }
 }
