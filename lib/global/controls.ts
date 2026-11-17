@@ -15,6 +15,14 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+/**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
+import type { ThemeToken } from "../core/Theme";
+import type { LogContext } from "../types";
+import { time } from "../tools/time";
+
+/**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
+
 /**
  * Moves the CLI cursor up by 1 line
  *
@@ -38,3 +46,27 @@ export const CLI_CLEAR_LINE: string = "\x1B[2K";
  * @type {Number}
  */
 export let JSON_TAB_SIZE: number = 4;
+
+/**
+ * Core default @see ThemeToken
+ *
+ * @public
+ * @type {Record<string, ThemeToken>}
+ */
+export const CORE_TOKENS: Record<string, ThemeToken> = {
+       log: {
+              value: { from: "arg" },
+              dynamic: true,
+              key: "m",
+       },
+       time: {
+              dynamic: true,
+              value: time,
+       },
+       tag: {
+              value: (ctx?: LogContext): string => {
+                     return ctx?.tag ?? "";
+              },
+              dynamic: false,
+       },
+};
