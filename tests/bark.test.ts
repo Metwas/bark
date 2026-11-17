@@ -33,7 +33,7 @@ import { CREATE_TAG } from "../lib/tools/colors/terminal";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term({ theme: json() })],
+       pipes: [term({ theme: basic() })],
 });
 
 let i = 0;
@@ -43,17 +43,7 @@ let rainbow = createRainbowMap(res);
 setInterval(() => {
        const hex: number = rainbow[i]!;
 
-       log.info(
-              CREATE_TAG("App", {
-                     bg: hex,
-                     fg: Colors.black,
-              }) +
-                     " " +
-                     ColorFormatTypes[getTerminalType()] +
-                     CREATE_TAG(hex.toString(16), {
-                            fg: hex,
-                     }),
-       );
+       log.info("Heyy");
 
        i = (i + 5) % res;
 }, 1000);
