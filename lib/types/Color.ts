@@ -27,7 +27,7 @@ export type RGB = readonly [number, number, number];
  *
  * @public
  */
-export type Color = RGB | number;
+export type Color = number;
 
 /**
  * Supported color environment systems
