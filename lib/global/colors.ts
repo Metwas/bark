@@ -58,7 +58,7 @@ export const defaultLevelColors: LevelStyles = {
               bg: Colors.black,
        },
        warn: {
-              fg: Colors.yellow,
+              fg: Colors.brightYellow,
               bg: Colors.black,
        },
        error: {
