@@ -33,8 +33,15 @@ export function basic(): Theme {
               tag: {
                      style: {
                             info: {
-                                   bg: Colors.blue,
+                                   bg: Colors.green,
                                    padding: 2,
+                            },
+                     },
+              },
+              time: {
+                     style: {
+                            info: {
+                                   fg: Colors.yellow,
                             },
                      },
               },
