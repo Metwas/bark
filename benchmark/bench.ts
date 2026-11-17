@@ -19,7 +19,7 @@ const wlog = winston.createLogger({
 });
 
 const bark: Bark = new Bark({
-       pipes: [ndev({ theme: basic() })],
+       pipes: [ndev()],
 });
 
 const writer: Destination = wdev();
