@@ -21,11 +21,6 @@ import type { ArgFunction } from "../types/function";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-export type DocumentWriteOptions = {
-       line: string;
-       arg: any;
-};
-
 /**
  * JIT document writer interface
  *
@@ -61,15 +56,28 @@ export class Document {
         */
        private _args: Array<any> = [];
 
-       public bind(property: Record<string, unknown>): void {
-              Object.assign(this._bindings, property);
+       /**
+        * Binds the given @see Record<string, unknown> as function bindings
+        *
+        * @public
+        * @param {String} key
+        * @param {Any} value
+        */
+       public bind(key: string, value: unknown): void {
+              this._bindings[key] = value;
        }
 
-       public flag(arg: Array<string> | string): void {
-              if (Array.isArray(arg) && arg.length > 0) {
-                     this._args.push(...arg);
-              } else if (typeof arg === "string") {
-                     this._args.push(arg);
+       /**
+        * Binds the given @see Array<string> as function arguments
+        *
+        * @public
+        * @param {Array<string>} flags
+        */
+       public flag(flags: Array<string> | string): void {
+              if (Array.isArray(flags) && flags.length > 0) {
+                     this._args.push(...flags);
+              } else if (typeof flags === "string") {
+                     this._args.push(flags);
               }
        }
 
