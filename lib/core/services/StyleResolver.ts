@@ -409,7 +409,6 @@ export abstract class StyleResolver {
                      return c + s + this.reset();
               }
 
-              // `s` is a code expression here: close the literal, concat, reopen
               return '"' + c + '"+' + s + '+"' + this.reset() + '"';
        }
 }
