@@ -18,9 +18,10 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { LogCompileProvider } from "./LogCompileProvider";
-import { time, type ArgFunction } from "../../exports";
 import type { StyleResolver } from "./StyleResolver";
+import { CORE_TOKENS } from "../../global/controls";
 import type { Destination } from "../Destination";
+import type { ArgFunction } from "../../exports";
 import { LogLevel } from "../../types/LogLevel";
 import type { Logger } from "../Logger";
 import { Document } from "../Document";
@@ -56,6 +57,8 @@ export class JITProvider implements LogCompileProvider {
               const globalLevel: LogLevel = this.logger.level() ?? 0xff;
               const self: this = this;
 
+              const binder: Record<string, Destination> = {};
+
               const _ = function (pipe: Pipe, level: LogLevel): ArgFunction {
                      const resolver: StyleResolver | undefined =
                             pipe.styleResolver;
@@ -66,36 +69,22 @@ export class JITProvider implements LogCompileProvider {
 
                      let line: string | undefined = theme
                             ? resolver?.theme(theme, {
+                                     level: LogLevel[level],
+                                     tag: self.logger.tag(),
+                                     tokens: CORE_TOKENS,
                                      document: document,
-                                     level: level,
-                                     tokens: {
-                                            log: {
-                                                   value: { from: "arg" },
-                                                   dynamic: true,
-                                                   key: "m",
-                                            },
-                                            time: {
-                                                   dynamic: true,
-                                                   value: time,
-                                            },
-                                            tag: {
-                                                   value: self.logger.tag(),
-                                                   dynamic: false,
-                                            },
-                                     },
                               })
                             : void 0;
 
                      if (line) {
-                            const binder: Record<string, Destination> = {};
                             const key: string = "d" + i;
-                            binder[key] = destination;
 
                             if (line.indexOf("+") === 0) {
                                    line = line.substring(1);
                             }
 
-                            document.bind(binder);
+                            document.bind(key, destination);
+                            console.log(`${key}.write(${line});`);
                             document.write(`${key}.write(${line});`);
                      }
 
