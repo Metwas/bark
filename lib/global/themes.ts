@@ -19,6 +19,8 @@
 
 import { Colors, defaultLevelColors } from "./colors";
 import type { Theme } from "../core/Theme";
+import type { LogContext } from "../types";
+import type { JsonOptions } from "../types/JsonOptions";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -33,17 +35,34 @@ export function basic(): Theme {
               tag: {
                      style: {
                             info: {
-                                   bg: Colors.green,
+                                   bg: Colors.brightGreen,
+                                   fg: Colors.black,
+                                   padding: 2,
+                            },
+                            warn: {
+                                   bg: Colors.brightYellow,
+                                   fg: Colors.black,
+                                   padding: 2,
+                            },
+                            error: {
+                                   bg: Colors.brightRed,
+                                   fg: Colors.black,
+                                   padding: 2,
+                            },
+                            verbose: {
+                                   bg: Colors.brightCyan,
+                                   fg: Colors.black,
+                                   padding: 2,
+                            },
+                            debug: {
+                                   bg: Colors.brightMagenta,
+                                   fg: Colors.black,
                                    padding: 2,
                             },
                      },
               },
               time: {
-                     style: {
-                            info: {
-                                   fg: Colors.yellow,
-                            },
-                     },
+                     style: {},
               },
               $style: defaultLevelColors,
               $: "{{tag}} {{time}} {{log}}",
@@ -51,37 +70,52 @@ export function basic(): Theme {
 }
 
 /**
+ * Core JSON template record
+ *
+ * @private
+ * @type {Record<string, string>}
+ */
+const JSON_BASE_TEMPLATE: Record<string, string> = {
+       level: "{{level}}",
+       time: "{{time}}",
+       tag: "{{tag}}",
+       log: "{{log}}",
+};
+
+/**
  * Extendable JSON theme template
  *
  * @public
- * @param {Record<string, any>} extend
+ * @param {JsonOptions} options
  * @returns {Theme}
  */
-export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
-       // let base2: string =
-       //        '{"level":{{level}},"time":{{time}},"tag":{{tag}},"message":{{log}}';
-       let base: string = `{
-                  "level": {{level}},
-                  "time": {{time}},
-                  "tag": {{tag}},
-                  "message": {{log}}`;
+export function json(options?: JsonOptions): Theme {
+       const data: Record<string, unknown> | undefined = options?.data;
+       const core: Record<string, string> = JSON_BASE_TEMPLATE;
+       let s: string = "{";
 
-       let pad: string = pretty ? " " : "";
+       const cks: Array<string> = Object.keys(core);
+       const l: number = cks.length;
+       let i: number = 0;
 
-       if (extend) {
-              for (let key in extend) {
-                     const value: any = extend[key];
+       for (; i < l; ++i) {
+              const k: string = cks[i]!;
+              s += k + '":' + core[k];
 
-                     if (value !== void 0 && value !== null) {
-                            base += ",'" + key + "':" + value;
-                     }
+              if (i < l - 1) {
+                     s += ",";
               }
        }
 
-       base += pad + "}";
+       s += "}";
 
        return {
+              level: {
+                     value: (ctx?: LogContext): string => {
+                            return ctx?.level ?? "";
+                     },
+              },
               $style: defaultLevelColors,
-              $: base,
+              $: s,
        } as Theme;
 }
