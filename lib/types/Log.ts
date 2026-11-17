@@ -18,7 +18,6 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import { Document } from "../core/Document";
-import type { LogLevel } from "./LogLevel";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -34,15 +33,19 @@ export type Log = (message: string) => void;
  * String callback function
  *
  * @public
+ * @param {LogContext} ctx
+ * @returns {String}
  */
-export type StringCallback = () => string;
+export type StringCallback = (ctx?: LogContext) => string;
 
 /**
  * Number callback function
  *
  * @public
+ * @param {LogContext} ctx
+ * @returns {Number}
  */
-export type NumberCallback = () => number;
+export type NumberCallback = (ctx?: LogContext) => number;
 
 /**
  * @see Token value source references
@@ -100,6 +103,6 @@ export type Token = {
 export type LogContext = {
        tokens: Record<string, Token>;
        document: Document;
-       tag?: () => string;
-       level: LogLevel;
+       level: string;
+       tag: string;
 };
