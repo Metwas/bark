@@ -17,6 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { Document } from "../core/Document";
 import type { LogLevel } from "./LogLevel";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -98,6 +99,7 @@ export type Token = {
  */
 export type LogContext = {
        tokens: Record<string, Token>;
+       document: Document;
        tag?: () => string;
        level: LogLevel;
 };
