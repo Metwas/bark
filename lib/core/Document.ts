@@ -66,9 +66,9 @@ export class Document {
        }
 
        public flag(arg: Array<string> | string): void {
-              if (Array.isArray(arg)) {
+              if (Array.isArray(arg) && arg.length > 0) {
                      this._args.push(...arg);
-              } else {
+              } else if (typeof arg === "string") {
                      this._args.push(arg);
               }
        }
@@ -77,18 +77,10 @@ export class Document {
         * Writes a newline of string code to the function
         *
         * @public
-        * @param {String | DocumentWriteOptions} x
+        * @param {String} x
         */
-       public write(x: string | DocumentWriteOptions): void {
-              if (typeof x === "string") {
-                     this._lines.push(x);
-              } else if (x) {
-                     const l: string = x.line;
-
-                     if (Array.isArray(x.arg)) {
-                            this._args.push(...x.arg);
-                     }
-              }
+       public write(x: string): void {
+              this._lines.push(x);
        }
 
        /**
