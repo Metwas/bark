@@ -17,7 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { defaultLevelColors } from "./colors";
+import { Colors, defaultLevelColors } from "./colors";
 import type { Theme } from "../core/Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
@@ -30,6 +30,14 @@ import type { Theme } from "../core/Theme";
  */
 export function basic(): Theme {
        return {
+              tag: {
+                     style: {
+                            info: {
+                                   bg: Colors.blue,
+                                   padding: 2,
+                            },
+                     },
+              },
               $style: defaultLevelColors,
               $: "{{tag}} {{time}} {{log}}",
        } as Theme;
@@ -43,8 +51,14 @@ export function basic(): Theme {
  * @returns {Theme}
  */
 export function json(extend?: Record<string, any>, pretty?: boolean): Theme {
-       let base: string =
-              '{"level":{{level}},"time":{{time}},"tag":{{tag}},"message":{{log}}';
+       // let base2: string =
+       //        '{"level":{{level}},"time":{{time}},"tag":{{tag}},"message":{{log}}';
+       let base: string = `{
+                  "level": {{level}},
+                  "time": {{time}},
+                  "tag": {{tag}},
+                  "message": {{log}}`;
+
        let pad: string = pretty ? " " : "";
 
        if (extend) {
