@@ -23,8 +23,6 @@ import {
        type TokenValue,
        type LogContext,
        type Token,
-       type Color,
-       LogLevel,
 } from "../../types";
 
 import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
@@ -123,13 +121,7 @@ export abstract class StyleResolver {
                                    token.style ??= base?.style ?? styles;
                                    token.key ??= base?.key ?? key;
 
-                                   w.push(
-                                          this._wrap(
-                                                 token,
-                                                 document,
-                                                 ctx.level,
-                                          ),
-                                   );
+                                   w.push(this._wrap(token, document, ctx));
                             }
 
                             i = e + el;
@@ -248,14 +240,15 @@ export abstract class StyleResolver {
         * Wraps the provided @see ThemeToken based on the configured level and styles
         *
         * @private
-        * @param {LogLevel} level
+        * @param {ThemeToken} token
         * @param {Document} document
+        * @param {LogContext} ctx
         * @returns {{ dynamic: boolean; value: string }}
         */
        private _wrap(
               token: ThemeToken,
               document: Document,
-              level: LogLevel,
+              ctx: LogContext,
        ): { dynamic: boolean; value: string } {
               let bindings: Record<string, unknown> = {};
               let flags: Array<string> = [];
@@ -299,7 +292,7 @@ export abstract class StyleResolver {
                                    v = key + "()";
                             } else {
                                    try {
-                                          v = (value as Function)();
+                                          v = (value as Function)(ctx);
                                    } catch (error: any) {
                                           v = UNDEFINED;
                                    }
@@ -311,12 +304,15 @@ export abstract class StyleResolver {
                      }
               }
 
-              const _level: string | undefined = LogLevel[level]?.toLowerCase();
+              const _level: string | undefined = ctx.level;
+
               const styles: LevelStyles | undefined = token.style;
               const dynamic: boolean = token.dynamic ?? false;
 
               if (_level && styles) {
-                     const theme: Style | undefined = (styles as any)[_level];
+                     const theme: Style | undefined = (styles as any)[
+                            _level.toLowerCase()
+                     ];
 
                      if (theme) {
                             const codes: Array<string> = [];
