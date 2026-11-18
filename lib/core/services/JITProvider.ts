@@ -26,6 +26,7 @@ import type { Logger } from "../Logger";
 import { Document } from "../Document";
 import type { Theme } from "../Theme";
 import type { Pipe } from "../Pipe";
+import { basic } from "../../global/themes";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -65,7 +66,11 @@ export class JITProvider implements LogCompileProvider {
                             pipe.styleResolver;
 
                      const destination: Destination = pipe.destination;
-                     const theme: Theme | undefined = pipe.theme;
+                     let theme: Theme | undefined = pipe.theme;
+
+                     if (!theme) {
+                            theme = basic();
+                     }
 
                      let line: string | undefined = theme
                             ? resolver?.theme(theme, {
