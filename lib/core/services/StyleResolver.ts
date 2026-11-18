@@ -25,9 +25,9 @@ import {
        type Token,
 } from "../../types";
 
+import { END, NEWLINE, START, UNDEFINED } from "../../global/controls";
 import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
 import { Document } from "../Document";
-import { END, NEWLINE, START, UNDEFINED } from "../../global/controls";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
