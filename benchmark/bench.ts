@@ -1,9 +1,12 @@
 import {
        Bark,
        basic,
+       debug,
        type Destination,
+       info,
        json,
        ndev,
+       term,
        wdev,
 } from "../lib/main.ts";
 import SonicBoom from "sonic-boom";
@@ -26,7 +29,7 @@ const wlog = winston.createLogger({
 });
 
 const bark: Bark = new Bark({
-       pipes: [ndev(), ndev(), ndev()],
+       pipes: [ndev()],
 });
 
 const writer: Destination = wdev();
