@@ -17,6 +17,7 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { FileResolver } from "../../core/services/FileResolver";
 import type { Pipe, PipeOutputOptions } from "../../core/Pipe";
 import type { WriterOptions } from "../../types/WriterOptions";
 import { getTerminalResolver } from "../../tools/terminal";
@@ -42,8 +43,8 @@ export function file(
               pathOrOptions as WriterOptions & PipeOutputOptions;
 
        return {
+              styleResolver: options?.styleResolver ?? new FileResolver(),
               level: options?.level ? options.level : info(),
-              styleResolver: options?.styleResolver,
               destination: wfile(pathOrOptions),
               theme: options?.theme,
        };
