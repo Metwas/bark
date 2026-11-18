@@ -17,10 +17,10 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { Colors, defaultLevelColors } from "./colors";
-import type { Theme } from "../core/Theme";
-import type { LogContext } from "../types";
 import type { JsonOptions } from "../types/JsonOptions";
+import { Colors, defaultLevelColors } from "./colors";
+import type { LogContext } from "../types";
+import type { Theme } from "../core/Theme";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -31,6 +31,19 @@ import type { JsonOptions } from "../types/JsonOptions";
  * @returns {Theme}
  */
 export function basic(): Theme {
+       return {
+              $style: defaultLevelColors,
+              $: "{{tag}} {{time}} {{log}}",
+       } as Theme;
+}
+
+/**
+ * Geeko theme that follows the @see LogLevel color scheme
+ *
+ * @public
+ * @returns {Theme}
+ */
+export function geeko(): Theme {
        return {
               tag: {
                      style: {
