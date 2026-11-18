@@ -42,7 +42,7 @@ export class TrueColorResolver extends TerminalResolver {
        public readonly type: ColorFormatTypes = ColorFormatTypes.truecolor;
 
        /**
-        * Resolves foreground color for a given resolver interface
+        * Resolves foreground color
         *
         * @public
         * @param {Number} c
@@ -53,7 +53,7 @@ export class TrueColorResolver extends TerminalResolver {
        }
 
        /**
-        * Resolves background color for a given resolver interface
+        * Resolves background color
         *
         * @public
         * @param {Number} c
