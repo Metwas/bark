@@ -28,7 +28,7 @@ import { StyleResolver } from "./StyleResolver";
  */
 export abstract class TerminalResolver extends StyleResolver {
        /**
-        * Resolves background color for a given resolver interface
+        * Returns the ansi 'underline' code style
         *
         * @public
         * @returns {String}
@@ -38,7 +38,7 @@ export abstract class TerminalResolver extends StyleResolver {
        }
 
        /**
-        * Resolves background color for a given resolver interface
+        * Returns the ansi 'dim' code style
         *
         * @public
         * @returns {String}
@@ -48,7 +48,7 @@ export abstract class TerminalResolver extends StyleResolver {
        }
 
        /**
-        * Resolves background color for a given resolver interface
+        * Returns the ansi 'italic' code style
         *
         * @public
         * @returns {String}
@@ -58,7 +58,7 @@ export abstract class TerminalResolver extends StyleResolver {
        }
 
        /**
-        * Resolves background color for a given resolver interface
+        * Returns the ansi 'bold' code style
         *
         * @public
         * @returns {String}
@@ -68,7 +68,7 @@ export abstract class TerminalResolver extends StyleResolver {
        }
 
        /**
-        * Resolves background color for a given resolver interface
+        * Returns the ansi 'reset' code
         *
         * @public
         * @returns {String}
