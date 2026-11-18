@@ -40,9 +40,9 @@ export function web(
        } & ConsoleOptions,
 ): Pipe {
        return {
+              level: options?.level ? options.level : info(),
               destination: new Console(options),
               theme: options?.theme,
-              level: options?.level ? options.level : info(),
        };
 }
 
