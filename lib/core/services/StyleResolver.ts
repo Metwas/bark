@@ -27,41 +27,9 @@ import {
 
 import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
 import { Document } from "../Document";
-import { EOL } from "node:os";
+import { END, NEWLINE, START, UNDEFINED } from "../../global/controls";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
-
-/**
- * Serialized @see undefined
- *
- * @public
- * @type {String}
- */
-export const UNDEFINED: string = "undefined";
-
-/**
- * Escaped os level newline charactor
- *
- * @public
- * @type {String}
- */
-export const NEWLINE: string = EOL === "\r\n" ? '"\\r\\n"' : '"\\n"';
-
-/**
- * Start token sequence
- *
- * @private
- * @type {String}
- */
-const START: string = "{{";
-
-/**
- * End token sequence
- *
- * @private
- * @type {String}
- */
-const END: string = "}}";
 
 /**
  * Core system specific style resolver API
@@ -250,7 +218,6 @@ export abstract class StyleResolver {
               document: Document,
               ctx: LogContext,
        ): { dynamic: boolean; value: string } {
-              let bindings: Record<string, unknown> = {};
               let flags: Array<string> = [];
               let s: string = "";
 
@@ -288,7 +255,7 @@ export abstract class StyleResolver {
                             let v: string = "";
 
                             if (token.dynamic) {
-                                   bindings[key] = value;
+                                   document.bind(key, value);
                                    v = key + "()";
                             } else {
                                    try {
@@ -349,7 +316,6 @@ export abstract class StyleResolver {
                      }
               }
 
-              document.bind(bindings);
               document.flag(flags);
 
               return {
