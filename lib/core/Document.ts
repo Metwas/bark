@@ -54,7 +54,7 @@ export class Document {
         * @private
         * @type {Array<string>}
         */
-       private _args: Array<any> = [];
+       private _flags: Array<any> = [];
 
        /**
         * Binds the given @see Record<string, unknown> as function bindings
@@ -64,7 +64,9 @@ export class Document {
         * @param {Any} value
         */
        public bind(key: string, value: unknown): void {
-              this._bindings[key] = value;
+              if (this._bindings[key] === void 0) {
+                     this._bindings[key] = value;
+              }
        }
 
        /**
@@ -74,10 +76,22 @@ export class Document {
         * @param {Array<string>} flags
         */
        public flag(flags: Array<string> | string): void {
-              if (Array.isArray(flags) && flags.length > 0) {
-                     this._args.push(...flags);
-              } else if (typeof flags === "string") {
-                     this._args.push(flags);
+              const _f: Array<string> = Array.isArray(flags) ? flags : [flags];
+              const l: number = _f.length;
+              let i: number = 0;
+
+              for (; i < l; ++i) {
+                     const flag: string | undefined = _f[i];
+
+                     if (
+                            !flag ||
+                            typeof flag !== "string" ||
+                            this._flags.indexOf(flag) > -1
+                     ) {
+                            continue;
+                     }
+
+                     this._flags.push(flag);
               }
        }
 
@@ -98,7 +112,7 @@ export class Document {
         * @returns {String}
         */
        public toString(): string {
-              return this._lines.join("\n");
+              return this._lines.join("");
        }
 
        /**
@@ -112,7 +126,7 @@ export class Document {
 
               const factory = new Function(
                      ...Object.keys(self._bindings),
-                     `return function (${self._args.join(",")}) {${self.toString()}};`,
+                     `return function (${self._flags.join(",")}) {${self.toString()}};`,
               );
 
               return factory(...Object.values(self._bindings)) as any;
