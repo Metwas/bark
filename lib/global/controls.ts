@@ -20,6 +20,7 @@
 import type { ThemeToken } from "../core/Theme";
 import type { LogContext } from "../types";
 import { time } from "../tools/time";
+import { EOL } from "node:os";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -46,6 +47,38 @@ export const CLI_CLEAR_LINE: string = "\x1B[2K";
  * @type {Number}
  */
 export let JSON_TAB_SIZE: number = 4;
+
+/**
+ * Serialized @see undefined
+ *
+ * @public
+ * @type {String}
+ */
+export const UNDEFINED: string = "undefined";
+
+/**
+ * Escaped os level newline charactor
+ *
+ * @public
+ * @type {String}
+ */
+export const NEWLINE: string = EOL === "\r\n" ? '"\\r\\n"' : '"\\n"';
+
+/**
+ * Start token sequence
+ *
+ * @private
+ * @type {String}
+ */
+export const START: string = "{{";
+
+/**
+ * End token sequence
+ *
+ * @private
+ * @type {String}
+ */
+export const END: string = "}}";
 
 /**
  * Core default @see ThemeToken
