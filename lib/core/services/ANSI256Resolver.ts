@@ -38,7 +38,7 @@ export class Ansi256Resolver extends TerminalResolver {
        public readonly type: ColorFormatTypes = ColorFormatTypes.ansi256;
 
        /**
-        * Resolves foreground color for a given resolver interface
+        * Resolves foreground color
         *
         * @public
         * @param {Number} c
@@ -49,7 +49,7 @@ export class Ansi256Resolver extends TerminalResolver {
        }
 
        /**
-        * Resolves background color for a given resolver interface
+        * Resolves background color
         *
         * @public
         * @param {Number} c
