@@ -21,7 +21,6 @@ import type { LogCompileProvider } from "./LogCompileProvider";
 import type { StyleResolver } from "./StyleResolver";
 import { CORE_TOKENS } from "../../global/controls";
 import type { Destination } from "../Destination";
-import type { ArgFunction } from "../../exports";
 import { LogLevel } from "../../types/LogLevel";
 import type { Logger } from "../Logger";
 import { Document } from "../Document";
@@ -57,15 +56,16 @@ export class JITProvider implements LogCompileProvider {
               const globalLevel: LogLevel = this.logger.level() ?? 0xff;
               const self: this = this;
 
-              const binder: Record<string, Destination> = {};
-
-              const _ = function (pipe: Pipe, level: LogLevel): ArgFunction {
+              const theme: Function = function (
+                     pipe: Pipe,
+                     level: LogLevel,
+                     document: Document,
+              ): void {
                      const resolver: StyleResolver | undefined =
                             pipe.styleResolver;
 
                      const destination: Destination = pipe.destination;
                      const theme: Theme | undefined = pipe.theme;
-                     const document: Document = new Document();
 
                      let line: string | undefined = theme
                             ? resolver?.theme(theme, {
@@ -84,12 +84,11 @@ export class JITProvider implements LogCompileProvider {
                             }
 
                             document.bind(key, destination);
-                            console.log(`${key}.write(${line});`);
                             document.write(`${key}.write(${line});`);
                      }
-
-                     return document.compile();
               };
+
+              const map: Map<string, Document> = new Map();
 
               for (; i < l; ++i) {
                      const pipe: Pipe | undefined = pipes[i];
@@ -101,24 +100,64 @@ export class JITProvider implements LogCompileProvider {
                      const level: LogLevel = pipe.level ?? LogLevel.INFO;
 
                      if (globalLevel & level & LogLevel.INFO) {
-                            this.logger.info = _(pipe, LogLevel.INFO);
+                            if (map.has("info") === false) {
+                                   map.set("info", new Document());
+                            }
+
+                            theme(pipe, LogLevel.INFO, map.get("info")!);
                      }
 
                      if (globalLevel & level & LogLevel.WARN) {
-                            this.logger.warn = _(pipe, LogLevel.WARN);
+                            if (map.has("warn") === false) {
+                                   map.set("warn", new Document());
+                            }
+
+                            theme(pipe, LogLevel.WARN, map.get("warn")!);
                      }
 
                      if (globalLevel & level & LogLevel.ERROR) {
-                            this.logger.error = _(pipe, LogLevel.ERROR);
+                            if (map.has("error") === false) {
+                                   map.set("error", new Document());
+                            }
+
+                            theme(pipe, LogLevel.ERROR, map.get("error")!);
                      }
 
                      if (globalLevel & level & LogLevel.VERBOSE) {
-                            this.logger.verbose = _(pipe, LogLevel.VERBOSE);
+                            if (map.has("verbose") === false) {
+                                   map.set("verbose", new Document());
+                            }
+
+                            theme(pipe, LogLevel.VERBOSE, map.get("verbose")!);
                      }
 
                      if (globalLevel & level & LogLevel.DEBUG) {
-                            this.logger.debug = _(pipe, LogLevel.DEBUG);
+                            if (map.has("debug") === false) {
+                                   map.set("debug", new Document());
+                            }
+
+                            theme(pipe, LogLevel.DEBUG, map.get("debug")!);
                      }
+              }
+
+              if (map.has("info")) {
+                     self.logger.info = map.get("info")!.compile();
+              }
+
+              if (map.has("warn")) {
+                     self.logger.warn = map.get("warn")!.compile();
+              }
+
+              if (map.has("error")) {
+                     self.logger.error = map.get("error")!.compile();
+              }
+
+              if (map.has("verbose")) {
+                     self.logger.verbose = map.get("verbose")!.compile();
+              }
+
+              if (map.has("debug")) {
+                     self.logger.debug = map.get("debug")!.compile();
               }
        }
 }
