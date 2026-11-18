@@ -17,34 +17,20 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import {
-       createRainbowMap,
-       basic,
-       term,
-       Bark,
-       json,
-       debug,
-       info,
-} from "../lib/main";
+import { basic, term, Bark, json, debug, info, file, geeko } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [
-              term({ theme: basic(), level: info() }),
-              term({ theme: json(), level: debug() }),
-       ],
+       pipes: [term({ theme: basic(), level: debug() })],
 });
 
-let i = 0;
-let res = 3600;
-let rainbow = createRainbowMap(res);
 let message = "Message contains some data";
 
 setInterval(() => {
-       const hex: number = rainbow[i]!;
-
        log.info(message);
-
-       i = (i + 5) % res;
+       log.warn(message);
+       log.error(message);
+       log.verbose(message);
+       log.debug(message);
 }, 800);
