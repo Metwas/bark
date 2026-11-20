@@ -17,7 +17,7 @@ import pino from "pino";
 
 const dest = fs.createWriteStream("/dev/null");
 const slog = new SonicBoom({ fd: "/dev/null" });
-const plog = pino(dest);
+const plog = pino(pino.destination({ sync: false }));
 
 const blog = bunyan.createLogger({
        name: "bench",
