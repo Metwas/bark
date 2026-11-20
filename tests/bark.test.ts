@@ -17,12 +17,12 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { basic, term, Bark, debug, ndev } from "../lib/main";
+import { basic, term, Bark, debug } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [ndev()],
+       pipes: [term({ theme: basic(), level: debug() })],
 });
 
 let message = "Message contains some data";
