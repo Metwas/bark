@@ -20,6 +20,7 @@ export * from "./services/TrueColorResolver";
 export * from "./services/ANSI256Resolver";
 export * from "./services/ANSI16Resolver";
 export * from "./services/StyleResolver";
+export * from "./services/FileResolver";
 export * from "./services/JITProvider";
 export * from "./Destination";
 export * from "./Document";
