@@ -17,6 +17,8 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { FileResolver } from "../../core/services/FileResolver";
+import type { StyleResolver } from "../../core/services/StyleResolver";
 import { Console, type ConsoleOptions } from "./Console";
 import { assignDefaultPipe } from "../../global/pipe";
 import type { Theme } from "../../core/Theme";
@@ -37,9 +39,11 @@ export function web(
        options?: {
               $?: "console" | "document" | ".div";
               theme?: Theme;
+              styleResolver?: StyleResolver;
        } & ConsoleOptions,
 ): Pipe {
        return {
+              styleResolver: options?.styleResolver ?? new FileResolver(),
               level: options?.level ? options.level : info(),
               destination: new Console(options),
               theme: options?.theme,
