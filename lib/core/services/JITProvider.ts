@@ -22,11 +22,12 @@ import type { StyleResolver } from "./StyleResolver";
 import { CORE_TOKENS } from "../../global/controls";
 import type { Destination } from "../Destination";
 import { LogLevel } from "../../types/LogLevel";
+import { FileResolver } from "./FileResolver";
+import { basic } from "../../global/themes";
 import type { Logger } from "../Logger";
 import { Document } from "../Document";
 import type { Theme } from "../Theme";
 import type { Pipe } from "../Pipe";
-import { basic } from "../../global/themes";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -62,8 +63,8 @@ export class JITProvider implements LogCompileProvider {
                      level: LogLevel,
                      document: Document,
               ): void {
-                     const resolver: StyleResolver | undefined =
-                            pipe.styleResolver;
+                     const resolver: StyleResolver =
+                            pipe.styleResolver ?? new FileResolver();
 
                      const destination: Destination = pipe.destination;
                      let theme: Theme | undefined = pipe.theme;
@@ -73,7 +74,7 @@ export class JITProvider implements LogCompileProvider {
                      }
 
                      let line: string | undefined = theme
-                            ? resolver?.theme(theme, {
+                            ? resolver.theme(theme, {
                                      level: LogLevel[level],
                                      tag: self.logger.tag(),
                                      tokens: CORE_TOKENS,
