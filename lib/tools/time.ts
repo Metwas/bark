@@ -138,7 +138,7 @@ export function createTime(): StringCallback {
         */
        return function (): string {
               const n: number = Date.now();
-              const s: number = (n / 1000) | 0;
+              const s: number = Math.floor(n / 1000);
 
               if (s != cs) {
                      cs = s;
