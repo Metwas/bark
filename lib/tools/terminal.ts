@@ -17,10 +17,11 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { TerminalResolver } from "../core/services/TerminalResolver";
 import { TrueColorResolver } from "../core/services/TrueColorResolver";
+import type { StyleResolver } from "../core/services/StyleResolver";
 import { Ansi256Resolver } from "../core/services/ANSI256Resolver";
 import { Ansi16Resolver } from "../core/services/ANSI16Resolver";
+import { FileResolver } from "../core/services/FileResolver";
 import { ColorFormatTypes } from "../types/Color";
 import { getTerminalType } from "./runtime";
 
@@ -32,7 +33,7 @@ import { getTerminalType } from "./runtime";
  * @public
  * @returns {TerminalResolver}
  */
-export function getTerminalResolver(): TerminalResolver | undefined {
+export function getTerminalResolver(): StyleResolver {
        const type: ColorFormatTypes = getTerminalType();
 
        switch (type) {
@@ -44,6 +45,6 @@ export function getTerminalResolver(): TerminalResolver | undefined {
                      return new Ansi16Resolver();
               case ColorFormatTypes.NONE:
               default:
-                     return void 0;
+                     return new FileResolver();
        }
 }
