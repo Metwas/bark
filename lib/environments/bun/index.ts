@@ -83,6 +83,7 @@ export function term(
  */
 export function dev(options?: WriterOptions & PipeOutputOptions): Pipe {
        return {
+              styleResolver: options?.styleResolver ?? getTerminalResolver(),
               destination: wterm(options),
               theme: options?.theme,
               level: debug(),
@@ -98,6 +99,7 @@ export function dev(options?: WriterOptions & PipeOutputOptions): Pipe {
  */
 export function ndev(options?: WriterOptions & PipeOutputOptions): Pipe {
        return {
+              styleResolver: options?.styleResolver ?? getTerminalResolver(),
               destination: wdev(options),
               theme: options?.theme,
               level: debug(),
