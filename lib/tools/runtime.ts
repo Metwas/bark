@@ -66,12 +66,12 @@ export function isWeb(): boolean {
  * @returns {ColorFormatTypes}
  */
 export function getTerminalType(): ColorFormatTypes {
-       const color: string | undefined = Bun.env.COLORTERM;
-       const terminal: string | undefined = Bun.env.TERM;
-       const screen: string | undefined = Bun.env.SCREEN;
-       const tmux: string | undefined = Bun.env.TMUX;
+       const color: string | undefined = process.env.COLORTERM;
+       const terminal: string | undefined = process.env.TERM;
+       const screen: string | undefined = process.env.SCREEN;
+       const tmux: string | undefined = process.env.TMUX;
 
-       const noColor: string | undefined = Bun.env.NO_COLOR;
+       const noColor: string | undefined = process.env.NO_COLOR;
 
        if (noColor) {
               return ColorFormatTypes.NONE;
