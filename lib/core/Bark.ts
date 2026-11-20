@@ -46,6 +46,7 @@ export class Bark implements Logger {
                      : new JITProvider(this);
 
               this.level(options?.level);
+              this._tag = options?.label ?? "App";
 
               if (!options?.pipes || options?.pipes?.length === 0) {
                      DEFAULT_PIPE && this.pipe(DEFAULT_PIPE);
@@ -77,7 +78,7 @@ export class Bark implements Logger {
         * @public
         * @type {String}
         */
-       private _tag: string = "App";
+       private _tag: string;
 
        /**
         * Log function(s) compiler provider reference
@@ -115,7 +116,6 @@ export class Bark implements Logger {
                      }
               }
 
-              /** recompile */
               this._compiler.compile();
        }
 
@@ -136,8 +136,9 @@ export class Bark implements Logger {
         * @param {String} tag
         */
        public tag(tag?: string): string {
-              if (tag !== void 0) {
+              if (tag !== void 0 && tag !== this._tag) {
                      this._tag = tag;
+                     this._compiler.compile();
               }
 
               return this._tag;
