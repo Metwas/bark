@@ -1,6 +1,6 @@
 {
        "name": "@geeko/bark",
-       "version": "0.8.0",
+       "version": "0.8.1",
        "author": "Metwas",
        "repository": {
               "type": "git",
@@ -25,10 +25,11 @@
        "browser": "./lib/environments/web/index.ts",
        "exports": {
               ".": {
+                     "types": "./lib/environments/web/index.ts",
                      "bun": "./lib/environments/bun/index.ts",
                      "node": "./lib/environments/node/index.ts",
                      "browser": "./lib/environments/web/index.ts",
-                     "default": "./lib/main.ts"
+                     "default": "./lib/environments/web/index.ts"
               },
               "./bun": {
                      "default": "./lib/environments/bun/index.ts"
