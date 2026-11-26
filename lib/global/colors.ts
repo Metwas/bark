@@ -65,10 +65,6 @@ export const defaultLevelColors: LevelStyles = {
               fg: Colors.brightRed,
               bg: Colors.black,
        },
-       verbose: {
-              fg: Colors.brightCyan,
-              bg: Colors.black,
-       },
        debug: {
               fg: Colors.brightMagenta,
               bg: Colors.black,

@@ -31,6 +31,5 @@ setInterval(() => {
        log.info(message);
        log.warn(message);
        log.error(message);
-       log.verbose(message);
        log.debug(message);
 }, 800);

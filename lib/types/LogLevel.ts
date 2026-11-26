@@ -24,7 +24,6 @@ export enum LogLevel {
        ERROR = 1,
        WARN = 2,
        INFO = 4,
-       VERBOSE = 8,
-       DEBUG = 16,
-       QUIET = 32,
+       DEBUG = 8,
+       QUIET = 16,
 }

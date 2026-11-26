@@ -200,14 +200,6 @@ export class Bark implements Logger {
        public warn(log: string): void {}
 
        /**
-        * Outputs the log to the standard @see LogLevel.VERBOSE configured @see Pipe destinations
-        *
-        * @public
-        * @param {String} log
-        */
-       public verbose(log: string): void {}
-
-       /**
         * Outputs the log to the standard @see LogLevel.ERROR configured @see Pipe destinations
         *
         * @public

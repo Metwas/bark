@@ -58,7 +58,7 @@ export function warn(): LogLevel {
  * @returns {LogLevel}
  */
 export function verbose(): LogLevel {
-       return LogLevel.VERBOSE | LogLevel.INFO | LogLevel.ERROR | LogLevel.WARN;
+       return LogLevel.DEBUG | LogLevel.INFO | LogLevel.ERROR | LogLevel.WARN;
 }
 
 /**
@@ -68,11 +68,5 @@ export function verbose(): LogLevel {
  * @returns {LogLevel}
  */
 export function debug(): LogLevel {
-       return (
-              LogLevel.DEBUG |
-              LogLevel.VERBOSE |
-              LogLevel.INFO |
-              LogLevel.ERROR |
-              LogLevel.WARN
-       );
+       return verbose();
 }

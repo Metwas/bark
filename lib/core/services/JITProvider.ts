@@ -129,14 +129,6 @@ export class JITProvider implements LogCompileProvider {
                             theme(pipe, LogLevel.ERROR, map.get("error")!);
                      }
 
-                     if (globalLevel & level & LogLevel.VERBOSE) {
-                            if (map.has("verbose") === false) {
-                                   map.set("verbose", new Document());
-                            }
-
-                            theme(pipe, LogLevel.VERBOSE, map.get("verbose")!);
-                     }
-
                      if (globalLevel & level & LogLevel.DEBUG) {
                             if (map.has("debug") === false) {
                                    map.set("debug", new Document());
@@ -156,10 +148,6 @@ export class JITProvider implements LogCompileProvider {
 
               if (map.has("error")) {
                      self.logger.error = map.get("error")!.compile();
-              }
-
-              if (map.has("verbose")) {
-                     self.logger.verbose = map.get("verbose")!.compile();
               }
 
               if (map.has("debug")) {

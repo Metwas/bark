@@ -62,11 +62,6 @@ export function geeko(): Theme {
                                    fg: Colors.black,
                                    padding: 2,
                             },
-                            verbose: {
-                                   bg: Colors.brightCyan,
-                                   fg: Colors.black,
-                                   padding: 2,
-                            },
                             debug: {
                                    bg: Colors.brightMagenta,
                                    fg: Colors.black,
