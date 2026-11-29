@@ -25,12 +25,10 @@ import {
        type Token,
 } from "../../types";
 
-import { END, NEWLINE, START, UNDEFINED } from "../../global/controls";
+import { END, WEB_COLOR_ESCAPE, START, UNDEFINED } from "../../global/controls";
 import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
-import { RGB_ANSI_16 } from "../../tools/colors/terminal";
 import { padding, StyleResolver } from "./StyleResolver";
 import { Document } from "../Document";
-import { chex } from "../../tools/colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -130,7 +128,7 @@ export class ConsoleResolver extends StyleResolver {
         */
        public override theme(theme: Theme, ctx: LogContext): string {
               const template: string = theme.$.replace(/\"|\'/g, "");
-              const styles: LevelStyles | undefined = theme.$style;
+              const _styles: LevelStyles | undefined = theme.$style;
               const document: Document = ctx.document;
 
               const tokens: Record<string, Token> = ctx.tokens;
@@ -142,7 +140,10 @@ export class ConsoleResolver extends StyleResolver {
               const el: number = END.length;
 
               let c: number = 0; // remainder cursor
-              let w: Array<string | { dynamic: boolean; value: string }> = [];
+              let w: Array<
+                     | string
+                     | { dynamic: boolean; value: string; styles: string }
+              > = [];
 
               while ((i = template.indexOf(START, i)) !== -1) {
                      e = template.indexOf(END, i);
@@ -161,7 +162,7 @@ export class ConsoleResolver extends StyleResolver {
                                    token ??= {};
                                    token.dynamic ??= base?.dynamic ?? false;
                                    token.value ??= base?.value ?? UNDEFINED;
-                                   token.style ??= base?.style ?? styles;
+                                   token.style ??= base?.style ?? _styles;
                                    token.key ??= base?.key ?? key;
 
                                    w.push(wrap(this, token, document, ctx));
@@ -187,10 +188,16 @@ export class ConsoleResolver extends StyleResolver {
               l = w.length;
               i = 0;
 
+              let cstyles: string = "";
+
               for (; i < l; ++i) {
                      const c:
                             | string
-                            | { dynamic: boolean; value: string }
+                            | {
+                                     dynamic: boolean;
+                                     styles: string;
+                                     value: string;
+                              }
                             | undefined = w[i];
 
                      if (!c) {
@@ -205,7 +212,7 @@ export class ConsoleResolver extends StyleResolver {
                      const cd: boolean =
                             (c as { dynamic: boolean; value: string })
                                    .dynamic ?? false;
-
+                     const cs: string = typeof c === "string" ? "" : c?.styles;
                      const cv: string = typeof c === "string" ? c : c?.value;
 
                      if (cd) {
@@ -216,34 +223,15 @@ export class ConsoleResolver extends StyleResolver {
                      } else {
                             line += cv;
                      }
+
+                     if (cs) {
+                            cstyles += ',"' + cs + '"';
+                     }
               }
 
-              console.log(line);
-              return line + "+" + NEWLINE;
+              console.log(line + cstyles);
+              return line + cstyles;
        }
-}
-
-/**
- * Styles decorate helper function
- *
- * @private
- * @param {String} s
- * @param {Boolean} dynamic
- * @param {Array<string>} codes
- * @returns {String}
- */
-function decorate(s: string, dynamic: boolean, codes: Array<string>): string {
-       if (codes.length === 0) {
-              return s;
-       }
-
-       const c: string = codes.join("");
-
-       if (!dynamic) {
-              return c + s;
-       }
-
-       return '"' + c + '"+' + s + '"';
 }
 
 /**
@@ -346,7 +334,6 @@ function wrap(
                      }
 
                      _styles = codes.join(";");
-
                      s = padding(s, dynamic, theme.padding ?? 0);
               }
        }
@@ -354,7 +341,7 @@ function wrap(
        document.flag(flags);
 
        return {
-              styles: styles
+              styles: _styles,
               dynamic: dynamic,
               value: s,
        };
