@@ -93,7 +93,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public override reset(): string {
-              throw new Error("Method not implemented.");
+              return " ";
        }
 
        /**
@@ -332,7 +332,7 @@ function wrap(
                             codes.push(resolver.underline());
                      }
 
-                     _styles = codes.join(";");
+                     _styles = codes.join(";") + "," + resolver.reset();
 
                      s = decorate(
                             s,
