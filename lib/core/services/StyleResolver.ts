@@ -89,7 +89,7 @@ export abstract class StyleResolver {
                                    token.style ??= base?.style ?? styles;
                                    token.key ??= base?.key ?? key;
 
-                                   w.push(this._wrap(token, document, ctx));
+                                   w.push(wrap(this, token, document, ctx));
                             }
 
                             i = e + el;
@@ -203,174 +203,170 @@ export abstract class StyleResolver {
         * @returns {String}
         */
        public abstract reset(): string;
+}
 
-       /**
-        * Wraps the provided @see ThemeToken based on the configured level and styles
-        *
-        * @private
-        * @param {ThemeToken} token
-        * @param {Document} document
-        * @param {LogContext} ctx
-        * @returns {{ dynamic: boolean; value: string }}
-        */
-       private _wrap(
-              token: ThemeToken,
-              document: Document,
-              ctx: LogContext,
-       ): { dynamic: boolean; value: string } {
-              let flags: Array<string> = [];
-              let s: string = "";
+/**
+ * Token padding helper function
+ *
+ * @private
+ * @param {String} s
+ * @param {Boolean} dynamic
+ * @param {Number} pad
+ * @returns {String}
+ */
+export function padding(s: string, dynamic: boolean, pad: number): string {
+       if (!pad) {
+              return s;
+       }
 
-              if (token.value) {
-                     const value: TokenValue | undefined = token.value;
-                     const key: string = token.key!;
+       const sp: string = " ".repeat(pad);
 
-                     const type: string = typeof value;
+       if (!dynamic) {
+              return sp + s + sp;
+       }
 
-                     if (
-                            type !== "string" &&
-                            type !== "number" &&
-                            type !== "function"
-                     ) {
-                            const from: string = (value as TokenSource).from;
+       return `"${sp}"+${s}+"${sp}"`;
+}
 
-                            if (typeof from === "string") {
-                                   switch (from) {
-                                          case "arg":
-                                                 flags.push(key);
-                                                 s = key;
-                                                 break;
-                                          case "env":
-                                                 s =
-                                                        process.env[key] ??
-                                                        UNDEFINED;
-                                                 break;
-                                          case "global":
-                                          /** @TODO */
-                                          default:
-                                                 break;
-                                   }
+/**
+ * Styles decorate helper function
+ *
+ * @private
+ * @param {String} s
+ * @param {Boolean} dynamic
+ * @param {Array<string>} codes
+ * @returns {String}
+ */
+export function decorate(
+       resolver: StyleResolver,
+       s: string,
+       dynamic: boolean,
+       codes: Array<string>,
+): string {
+       if (codes.length === 0) {
+              return s;
+       }
+
+       const c: string = codes.join("");
+
+       if (!dynamic) {
+              return c + s + resolver.reset();
+       }
+
+       return '"' + c + '"+' + s + '+"' + resolver.reset() + '"';
+}
+
+/**
+ * Wraps the provided @see ThemeToken based on the configured level and styles
+ *
+ * @private
+ * @param {ThemeToken} token
+ * @param {Document} document
+ * @param {LogContext} ctx
+ * @returns {{ dynamic: boolean; value: string }}
+ */
+export function wrap(
+       resolver: StyleResolver,
+       token: ThemeToken,
+       document: Document,
+       ctx: LogContext,
+): { dynamic: boolean; value: string } {
+       let flags: Array<string> = [];
+       let s: string = "";
+
+       if (token.value) {
+              const value: TokenValue | undefined = token.value;
+              const key: string = token.key!;
+
+              const type: string = typeof value;
+
+              if (
+                     type !== "string" &&
+                     type !== "number" &&
+                     type !== "function"
+              ) {
+                     const from: string = (value as TokenSource).from;
+
+                     if (typeof from === "string") {
+                            switch (from) {
+                                   case "arg":
+                                          flags.push(key);
+                                          s = key;
+                                          break;
+                                   case "env":
+                                          s = process.env[key] ?? UNDEFINED;
+                                          break;
+                                   case "global":
+                                   /** @TODO */
+                                   default:
+                                          break;
                             }
-                     } else if (type === "function") {
-                            let v: string = "";
+                     }
+              } else if (type === "function") {
+                     let v: string = "";
 
-                            if (token.dynamic) {
-                                   document.bind(key, value);
-                                   v = key + "()";
-                            } else {
-                                   try {
-                                          v = (value as Function)(ctx);
-                                   } catch (error: any) {
-                                          v = UNDEFINED;
-                                   }
-                            }
-
-                            s = v;
+                     if (token.dynamic) {
+                            document.bind(key, value);
+                            v = key + "()";
                      } else {
-                            s = String(value);
+                            try {
+                                   v = (value as Function)(ctx);
+                            } catch (error: any) {
+                                   v = UNDEFINED;
+                            }
                      }
+
+                     s = v;
+              } else {
+                     s = String(value);
               }
+       }
 
-              const _level: string | undefined = ctx.level;
+       const styles: LevelStyles | undefined = token.style;
+       const dynamic: boolean = token.dynamic ?? false;
+       const _level: string | undefined = ctx.level;
 
-              const styles: LevelStyles | undefined = token.style;
-              const dynamic: boolean = token.dynamic ?? false;
+       if (_level && styles) {
+              const theme: Style | undefined = (styles as any)[
+                     _level.toLowerCase()
+              ];
 
-              if (_level && styles) {
-                     const theme: Style | undefined = (styles as any)[
-                            _level.toLowerCase()
-                     ];
+              if (theme) {
+                     const codes: Array<string> = [];
 
-                     if (theme) {
-                            const codes: Array<string> = [];
-
-                            if (typeof theme.fg === "number") {
-                                   codes.push(this.foreground(theme.fg));
-                            }
-
-                            if (typeof theme.bg === "number") {
-                                   codes.push(this.background(theme.bg));
-                            }
-
-                            if (theme.bold) {
-                                   codes.push(this.bold());
-                            }
-
-                            if (theme.italic) {
-                                   codes.push(this.italic());
-                            }
-
-                            if (theme.underline) {
-                                   codes.push(this.underline());
-                            }
-
-                            s = this._decorate(
-                                   this._padding(
-                                          s,
-                                          dynamic,
-                                          theme.padding ?? 0,
-                                   ),
-                                   token.dynamic ?? false,
-                                   codes,
-                            );
+                     if (typeof theme.fg === "number") {
+                            codes.push(resolver.foreground(theme.fg));
                      }
+
+                     if (typeof theme.bg === "number") {
+                            codes.push(resolver.background(theme.bg));
+                     }
+
+                     if (theme.bold) {
+                            codes.push(resolver.bold());
+                     }
+
+                     if (theme.italic) {
+                            codes.push(resolver.italic());
+                     }
+
+                     if (theme.underline) {
+                            codes.push(resolver.underline());
+                     }
+
+                     s = decorate(
+                            resolver,
+                            padding(s, dynamic, theme.padding ?? 0),
+                            token.dynamic ?? false,
+                            codes,
+                     );
               }
-
-              document.flag(flags);
-
-              return {
-                     dynamic: dynamic,
-                     value: s,
-              };
        }
 
-       /**
-        * Token padding helper function
-        *
-        * @private
-        * @param {String} s
-        * @param {Boolean} dynamic
-        * @param {Number} pad
-        * @returns {String}
-        */
-       private _padding(s: string, dynamic: boolean, pad: number): string {
-              if (!pad) {
-                     return s;
-              }
+       document.flag(flags);
 
-              const sp: string = " ".repeat(pad);
-
-              if (!dynamic) {
-                     return sp + s + sp;
-              }
-
-              return `"${sp}"+${s}+"${sp}"`;
-       }
-
-       /**
-        * Styles decorate helper function
-        *
-        * @private
-        * @param {String} s
-        * @param {Boolean} dynamic
-        * @param {Array<string>} codes
-        * @returns {String}
-        */
-       private _decorate(
-              s: string,
-              dynamic: boolean,
-              codes: Array<string>,
-       ): string {
-              if (codes.length === 0) {
-                     return s;
-              }
-
-              const c: string = codes.join("");
-
-              if (!dynamic) {
-                     return c + s + this.reset();
-              }
-
-              return '"' + c + '"+' + s + '+"' + this.reset() + '"';
-       }
+       return {
+              dynamic: dynamic,
+              value: s,
+       };
 }
