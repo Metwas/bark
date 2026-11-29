@@ -194,10 +194,10 @@ export class ConsoleResolver extends StyleResolver {
                      const c:
                             | string
                             | {
-                                     dynamic: boolean;
-                                     styles: string;
-                                     value: string;
-                              }
+                                   dynamic: boolean;
+                                   styles: string;
+                                   value: string;
+                            }
                             | undefined = w[i];
 
                      if (!c) {
@@ -229,7 +229,6 @@ export class ConsoleResolver extends StyleResolver {
                      }
               }
 
-              console.log(line + cstyles);
               return line + cstyles;
        }
 }
@@ -334,7 +333,13 @@ function wrap(
                      }
 
                      _styles = codes.join(";");
-                     s = padding(s, dynamic, theme.padding ?? 0);
+
+                     s = decorate(
+                            s,
+                            token.dynamic ?? false,
+                            codes,
+                            theme.padding
+                     );
               }
        }
 
@@ -345,4 +350,33 @@ function wrap(
               dynamic: dynamic,
               value: s,
        };
+}
+
+/**
+ * Styles decorate helper function
+ *
+ * @private
+ * @param {String} s
+ * @param {Boolean} dynamic
+ * @param {Array<string>} codes
+ * @param {Number} pad
+ * @returns {String}
+ */
+function decorate(
+       s: string,
+       dynamic: boolean,
+       codes: Array<string>,
+       pad?: number
+): string {
+       if (codes.length === 0) {
+              return s;
+       }
+
+       s = padding(s, dynamic, pad ?? 0);
+
+       if (!dynamic) {
+              return "%c" + s;
+       }
+
+       return '"' + "%c" + '"+' + s;
 }
