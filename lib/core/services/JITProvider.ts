@@ -41,7 +41,7 @@ export class JITProvider implements LogCompileProvider {
         * @public
         * @param {Logger} logger
         */
-       public constructor(public readonly logger: Logger) {}
+       public constructor(public readonly logger: Logger) { }
 
        /**
         * Compiles all @see Pipe interfaces attached to the @see Logger.
@@ -75,11 +75,11 @@ export class JITProvider implements LogCompileProvider {
 
                      let line: string | undefined = theme
                             ? resolver.theme(theme, {
-                                     level: LogLevel[level],
-                                     tag: self.logger.tag(),
-                                     tokens: CORE_TOKENS,
-                                     document: document,
-                              })
+                                   level: LogLevel[level],
+                                   tag: self.logger.tag(),
+                                   tokens: CORE_TOKENS,
+                                   document: document,
+                            })
                             : void 0;
 
                      if (line) {
@@ -89,8 +89,6 @@ export class JITProvider implements LogCompileProvider {
                                    line = line.substring(1);
                             }
 
-                            line =
-                                   "'%cApp 11:28:2 Message contains some data','color:#ffff00;background-color:#0'";
                             document.bind(key, destination);
                             document.write(`${key}.write(${line});`);
                      }
