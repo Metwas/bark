@@ -89,6 +89,8 @@ export class JITProvider implements LogCompileProvider {
                                    line = line.substring(1);
                             }
 
+                            line =
+                                   "'%cApp 11:28:2 Message contains some data','color:#ffff00;background-color:#0'";
                             document.bind(key, destination);
                             document.write(`${key}.write(${line});`);
                      }
