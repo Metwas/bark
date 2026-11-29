@@ -34,7 +34,7 @@ export const RESET: string = "\x1b[0m";
  *
  * @public
  * @param {RGB}
- * @returns
+ * @returns {String}
  */
 export function RGB_ANSI_256(x: number, background: boolean = false): string {
        const r: number = (x >> 16) & 0xff;
@@ -54,7 +54,7 @@ export function RGB_ANSI_256(x: number, background: boolean = false): string {
  * @public
  * @param {RGB}
  * @param {Boolean} background - ANSI background codes are different to foreground
- * @returns
+ * @returns {String}
  */
 export function RGB_ANSI_16(x: number, background: boolean = false): string {
        let distance: number = Infinity;
