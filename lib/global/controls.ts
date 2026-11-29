@@ -65,6 +65,14 @@ export const UNDEFINED: string = "undefined";
 export const NEWLINE: string = EOL === "\r\n" ? '"\\r\\n"' : '"\\n"';
 
 /**
+ * Web console color escape code identifier
+ *
+ * @public
+ * @type {String}
+ */
+export const WEB_COLOR_ESCAPE: string = '"\%c"';
+
+/**
  * Start token sequence
  *
  * @private
