@@ -29,6 +29,7 @@ import { END, WEB_COLOR_ESCAPE, START, UNDEFINED } from "../../global/controls";
 import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
 import { padding, StyleResolver } from "./StyleResolver";
 import { Document } from "../Document";
+import { Colors } from "../../global/colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -53,7 +54,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public override dim(): string {
-              throw new Error("Method not implemented.");
+              return "opacity:0.7"; // better css option here, that edits the base fg & bg colors instead ?
        }
 
        /**
@@ -63,7 +64,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public override italic(): string {
-              throw new Error("Method not implemented.");
+              return "text-decoration:italic";
        }
 
        /**
@@ -73,7 +74,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public override underline(): string {
-              throw new Error("Method not implemented.");
+              return "text-decoration:underline";
        }
 
        /**
@@ -83,7 +84,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public override bold(): string {
-              throw new Error("Method not implemented.");
+              return "font-weight:bold";
        }
 
        /**
@@ -312,27 +313,14 @@ function wrap(
               if (theme) {
                      const codes: Array<string> = [];
 
-                     if (typeof theme.fg === "number") {
-                            codes.push(resolver.foreground(theme.fg));
-                     }
+                     // fallback - to save having to add 'reset' arguments to the web console
+                     codes.push(resolver.foreground(theme.fg ?? Colors.white));
+                     codes.push(resolver.background(theme.bg ?? Colors.black));
+                     codes.push(resolver.underline() ?? false);
+                     codes.push(resolver.italic() ?? false);
+                     codes.push(resolver.bold() ?? false);
 
-                     if (typeof theme.bg === "number") {
-                            codes.push(resolver.background(theme.bg));
-                     }
-
-                     if (theme.bold) {
-                            codes.push(resolver.bold());
-                     }
-
-                     if (theme.italic) {
-                            codes.push(resolver.italic());
-                     }
-
-                     if (theme.underline) {
-                            codes.push(resolver.underline());
-                     }
-
-                     _styles = codes.join(";") + "," + resolver.reset();
+                     _styles = codes.join(";");
 
                      s = decorate(
                             s,
