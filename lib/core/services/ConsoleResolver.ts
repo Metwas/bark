@@ -25,11 +25,11 @@ import {
        type Token,
 } from "../../types";
 
-import { END, WEB_COLOR_ESCAPE, START, UNDEFINED } from "../../global/controls";
 import type { LevelStyles, Style, Theme, ThemeToken } from "../Theme";
+import { END, START, UNDEFINED } from "../../global/controls";
 import { padding, StyleResolver } from "./StyleResolver";
-import { Document } from "../Document";
 import { Colors } from "../../global/colors";
+import { Document } from "../Document";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -313,12 +313,25 @@ function wrap(
               if (theme) {
                      const codes: Array<string> = [];
 
-                     // fallback - to save having to add 'reset' arguments to the web console
-                     codes.push(resolver.foreground(theme.fg ?? Colors.white));
-                     codes.push(resolver.background(theme.bg ?? Colors.black));
-                     codes.push(resolver.underline() ?? false);
-                     codes.push(resolver.italic() ?? false);
-                     codes.push(resolver.bold() ?? false);
+                     if (theme.fg !== void 0) {
+                            codes.push(resolver.foreground(theme.fg ?? Colors.white));
+                     }
+
+                     if (theme.bg !== void 0) {
+                            codes.push(resolver.background(theme.bg ?? Colors.black));
+                     }
+
+                     if (theme.underline !== void 0) {
+                            codes.push(resolver.underline() ?? false);
+                     }
+
+                     if (theme.italic !== void 0) {
+                            codes.push(resolver.italic() ?? false);
+                     }
+
+                     if (theme.bold !== void 0) {
+                            codes.push(resolver.bold() ?? false);
+                     }
 
                      _styles = codes.join(";");
 
