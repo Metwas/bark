@@ -105,7 +105,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public foreground(c: number): string {
-              return "color:#" + c.toString(16);
+              return "color:#" + ("00000" + c.toString(16)).slice(-6);
        }
 
        /**
@@ -116,7 +116,9 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public background(c: number): string {
-              return "background-color:#" + c.toString(16);
+              return (
+                     "background-color:#" + ("00000" + c.toString(16)).slice(-6)
+              );
        }
 
        /**
