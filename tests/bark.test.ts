@@ -18,12 +18,12 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import { web } from "../lib/environments/web";
-import { basic, term, Bark, debug } from "../lib/main";
+import { basic, term, Bark, debug, geeko } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [web({ theme: basic(), level: debug() })],
+       pipes: [web({ theme: geeko(), level: debug() })],
 });
 
 let message = "Message contains some data";
