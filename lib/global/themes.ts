@@ -50,22 +50,22 @@ export function geeko(): Theme {
                             info: {
                                    bg: Colors.brightGreen,
                                    fg: Colors.black,
-                                   padding: 2,
+                                   padding: 1,
                             },
                             warn: {
                                    bg: Colors.brightYellow,
                                    fg: Colors.black,
-                                   padding: 2,
+                                   padding: 1,
                             },
                             error: {
                                    bg: Colors.brightRed,
                                    fg: Colors.black,
-                                   padding: 2,
+                                   padding: 1,
                             },
                             debug: {
                                    bg: Colors.brightMagenta,
                                    fg: Colors.black,
-                                   padding: 2,
+                                   padding: 1,
                             },
                      },
               },
@@ -73,7 +73,7 @@ export function geeko(): Theme {
                      style: {},
               },
               $style: defaultLevelColors,
-              $: "{{tag}} {{time}} {{log}}",
+              $: "{{tag}} {{time}}  {{log}}",
        } as Theme;
 }
 
