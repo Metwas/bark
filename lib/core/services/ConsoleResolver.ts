@@ -195,10 +195,10 @@ export class ConsoleResolver extends StyleResolver {
                      const c:
                             | string
                             | {
-                                   dynamic: boolean;
-                                   styles: string;
-                                   value: string;
-                            }
+                                     dynamic: boolean;
+                                     styles: string;
+                                     value: string;
+                              }
                             | undefined = w[i];
 
                      if (!c) {
@@ -226,7 +226,7 @@ export class ConsoleResolver extends StyleResolver {
                      }
 
                      if (cs) {
-                            cstyles += ',"' + cs + '"';
+                            cstyles += ',"' + cs + '",""';
                      }
               }
 
@@ -314,11 +314,19 @@ function wrap(
                      const codes: Array<string> = [];
 
                      if (theme.fg !== void 0) {
-                            codes.push(resolver.foreground(theme.fg ?? Colors.white));
+                            codes.push(
+                                   resolver.foreground(
+                                          theme.fg ?? Colors.white,
+                                   ),
+                            );
                      }
 
                      if (theme.bg !== void 0) {
-                            codes.push(resolver.background(theme.bg ?? Colors.black));
+                            codes.push(
+                                   resolver.background(
+                                          theme.bg ?? Colors.black,
+                                   ),
+                            );
                      }
 
                      if (theme.underline !== void 0) {
@@ -339,7 +347,7 @@ function wrap(
                             s,
                             token.dynamic ?? false,
                             codes,
-                            theme.padding
+                            theme.padding,
                      );
               }
        }
@@ -367,7 +375,7 @@ function decorate(
        s: string,
        dynamic: boolean,
        codes: Array<string>,
-       pad?: number
+       pad?: number,
 ): string {
        if (codes.length === 0) {
               return s;
@@ -376,8 +384,8 @@ function decorate(
        s = padding(s, dynamic, pad ?? 0);
 
        if (!dynamic) {
-              return "%c" + s;
+              return "%c" + s + "%c";
        }
 
-       return '"' + "%c" + '"+' + s;
+       return '"%c"+' + s + '+"%c"';
 }
