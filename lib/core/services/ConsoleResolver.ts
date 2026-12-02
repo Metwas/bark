@@ -94,7 +94,7 @@ export class ConsoleResolver extends StyleResolver {
         * @returns {String}
         */
        public override reset(): string {
-              return " ";
+              return "";
        }
 
        /**
