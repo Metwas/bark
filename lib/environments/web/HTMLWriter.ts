@@ -53,7 +53,7 @@ export class HTMLWriter implements Destination {
         */
        public write(data: string): void {
               if (this._el) {
-                     this._el.innerHTML += data;
+                     this._el.insertAdjacentHTML("beforeend", data);
               }
        }
 
@@ -62,5 +62,9 @@ export class HTMLWriter implements Destination {
         *
         * @public
         */
-       public clear(): void {}
+       public clear(): void {
+              if (this._el) {
+                     this._el.innerHTML = "";
+              }
+       }
 }
