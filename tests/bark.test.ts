@@ -17,12 +17,18 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { term, Bark, debug, geeko } from "../lib/main";
+import { term, Bark, debug, geeko, ElementResolver } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
-       pipes: [term({ theme: geeko(), level: debug() })],
+       pipes: [
+              term({
+                     theme: geeko(),
+                     level: debug(),
+                     styleResolver: new ElementResolver(),
+              }),
+       ],
 });
 
 let message = "Message contains some data";
