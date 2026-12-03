@@ -373,9 +373,9 @@ function decorate(
 
        if (!dynamic) {
               return (
-                     "\<span class=" + codes.join(";") + "\>" + s + "\<\/span\>"
+                     "\<span style=" + codes.join(";") + "\>" + s + "\<\/span\>"
               );
        }
 
-       return '"\<span class=' + codes.join(";") + '\>"+' + s + '+"\<\/span\>"';
+       return '"\<span style=' + codes.join(";") + '\>"+' + s + '+"\<\/span\>"';
 }
