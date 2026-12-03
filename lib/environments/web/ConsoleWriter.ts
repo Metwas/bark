@@ -69,5 +69,7 @@ export class ConsoleWriter implements Destination {
         *
         * @public
         */
-       public clear(): void {}
+       public clear(): void {
+              console.clear();
+       }
 }
