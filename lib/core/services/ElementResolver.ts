@@ -134,6 +134,9 @@ export class ElementResolver extends StyleResolver {
               const _styles: LevelStyles | undefined = theme.$style;
               const document: Document = ctx.document;
 
+              // bind HTML escape helper function
+              document.bind("escapeHTML", escapeHTML);
+
               const tokens: Record<string, Token> = ctx.tokens;
               let l: number = template.length;
               let i: number = 0;
@@ -261,7 +264,7 @@ function wrap(
                             switch (from) {
                                    case "arg":
                                           flags.push(key);
-                                          s = key;
+                                          s = "escapeHTML(" + key + ")";
                                           break;
                                    case "env":
                                           s = process.env[key] ?? UNDEFINED;
@@ -373,9 +376,40 @@ function decorate(
 
        if (!dynamic) {
               return (
-                     "\<span style=" + codes.join(";") + "\>" + s + "\<\/span\>"
+                     "\<span style='" +
+                     codes.join(";") +
+                     "'\>" +
+                     s +
+                     "\<\/span\>"
               );
        }
 
-       return '"\<span style=' + codes.join(";") + '\>"+' + s + '+"\<\/span\>"';
+       return (
+              "\"\<span style='" +
+              codes.join(";") +
+              "'\>\"+" +
+              s +
+              '+"\<\/span\>"'
+       );
+}
+
+/**
+ * HTML xss cleaner helper
+ *
+ * @private
+ * @param {String} s
+ * @returns {String}
+ */
+function escapeHTML(s: string): string {
+       return s.replace(
+              /[&<>"']/g,
+              (c) =>
+                     ({
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#39;",
+                     })[c]!,
+       );
 }
