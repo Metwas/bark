@@ -222,7 +222,7 @@ export class ElementResolver extends StyleResolver {
                      }
               }
 
-              return line;
+              return line + '+"\<br \/\>"';
        }
 }
 
