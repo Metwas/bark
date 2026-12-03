@@ -89,7 +89,6 @@ export class JITProvider implements LogCompileProvider {
                                    line = line.substring(1);
                             }
 
-                            console.log(line);
                             document.bind(key, destination);
                             document.write(`${key}.write(${line});`);
                      }
