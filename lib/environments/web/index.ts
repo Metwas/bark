@@ -18,13 +18,16 @@
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 import type { StyleResolver } from "../../core/services/StyleResolver";
+import { ElementResolver } from "../../core/services/ElementResolver";
 import { ConsoleResolver } from "../../core/services/ConsoleResolver";
-import { Console, type ConsoleOptions } from "./Console";
+import type { Destination } from "../../core/Destination";
+import type { WebOptions } from "../../types/WebOptions";
 import { assignDefaultPipe } from "../../global/pipe";
-import type { Theme } from "../../core/Theme";
+import { ConsoleWriter } from "./ConsoleWriter";
 import type { Pipe } from "../../core/Pipe";
 import { isWeb } from "../../tools/runtime";
 import { info } from "../../global/levels";
+import { HTMLWriter } from "./HTMLWriter";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -32,20 +35,25 @@ import { info } from "../../global/levels";
  * Creates a new Web-based @see Destination either console output or document element referenced by id or class
  *
  * @public
- * @param {ConsoleOptions} options
+ * @param {WebOptions & ConsoleOptions} options
  * @returns {Destination}
  */
-export function web(
-       options?: {
-              $?: "console" | "document" | ".div";
-              theme?: Theme;
-              styleResolver?: StyleResolver;
-       } & ConsoleOptions,
-): Pipe {
+export function web(options?: WebOptions): Pipe {
+       let resolver: StyleResolver | undefined = options?.styleResolver;
+       let destination: Destination;
+
+       if (options?.$ === "html") {
+              resolver ??= new ElementResolver();
+              destination = new HTMLWriter(options);
+       } else {
+              resolver = new ConsoleResolver();
+              destination = new ConsoleWriter(options);
+       }
+
        return {
-              styleResolver: options?.styleResolver ?? new ConsoleResolver(),
               level: options?.level ? options.level : info(),
-              destination: new Console(options),
+              styleResolver: resolver,
+              destination: destination,
               theme: options?.theme,
        };
 }
