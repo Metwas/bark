@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Bark logo" width="90%">
+  <img src="assets/logo.png" alt="Bark logo" width="100%" height="300px">
 </p>
 
 [![License][license-image]][license-url]
