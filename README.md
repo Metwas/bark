@@ -27,6 +27,7 @@ A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **brows
   - [contructor(options?)](#new-barkoptions)
   - [Instance methods](#instance-methods)
   - [Writer options](#writer-options)
+  - [Raw Writer]
 - [License](#license)
 
 
@@ -288,28 +289,39 @@ Colors are plain `0xRRGGBB` numbers. Use the `Colors` object for quick access to
 | `maxWrite` | `16384` | Maximum bytes per write chunk |
 | `mode` | `FileWriteMode.APPEND` | `APPEND` or `WRITE` (truncate) for files |
 
+### Raw Writer
+You can use the raw writer which skips templates and styling all together if raw performance is a requirement. Below is a quick setup for a default stdout writer:
+
+```ts
+import { wterm, Destination } from "@geeko/bark";
+
+const writer: Destination = wterm();
+writer.write('Hello World!');
+```
 
 ## Benchmarks
 
 Benchmarks against pino, sonic-boom, bunyan and winston live in [`benchmark/`](benchmark/):
 All tests below were configured with out of the box settings and recommendations. Destinations all set to dev/null.
 
-Bark.info() * 1000
+In all tests Bark out performs all other loggers, for large payloads we can see > 3x improvements over pino and over > 20x for Winston and Bunyan. 
+
+Bark.info('Hello World!') * 1000
 
 <p align="left">
-  <img src="benchmark/assets/bench*1000.png" alt="Bench*1000" width="580">
+  <img src="benchmark/assets/bench_sm*1000.png" alt="Bench*1000" width="580">
 </p>
 
-Bark.info() * 10000
+Bark.info('Hello World!') * 10000
 
 <p align="left">
-  <img src="benchmark/assets/bench*10000.png" alt="Bench*10000" width="580">
+  <img src="benchmark/assets/bench_sm*10000.png" alt="Bench*10000" width="580">
 </p>
 
-Bark.info() * 100000
+Bark.info('Hello World!') * 100000
 
 <p align="left">
-  <img src="benchmark/assets/bench*100000.png" alt="Bench*100000" width="580">
+  <img src="benchmark/assets/bench_sm*100000.png" alt="Bench*100000" width="580">
 </p>
 
 ### Run benchmarks yourself (Requires Hyperfine)
