@@ -302,7 +302,7 @@ writer.write('Hello World!');
 ## Benchmarks
 
 Benchmarks against pino, sonic-boom, bunyan and winston live in [`benchmark/`](benchmark/):
-All tests below were configured with out of the box settings and recommendations. Destinations all set to dev/null.
+All tests below were configured with out of the box settings and recommendations. Destinations all set to dev/null and run using Bun.
 
 In all tests Bark out performs all other loggers, for large payloads we can see > 3x improvements over pino and over > 20x for Winston and Bunyan. 
 
