@@ -20,7 +20,7 @@
               "winston": "^3.19.0"
        },
        "devDependencies": {
-              "@types/bun": "^1.4.4",
+              "@types/bun": "^1.4.5",
               "@types/bunyan": "^1.8.11"
        }
 }
