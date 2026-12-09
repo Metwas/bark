@@ -76,7 +76,7 @@ export function geeko(): Theme {
                      style: {},
               },
               $style: defaultLevelColors,
-              $: "{{tag}} {{time}}  {{log}}",
+              $: "{{tag}} {{time}} {{log}}",
        } as Theme;
 }
 
