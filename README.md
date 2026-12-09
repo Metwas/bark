@@ -24,7 +24,7 @@ A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **brows
   - [Custom templates and tokens](#custom-templates-and-tokens)
   - [Styles](#styles)
 - [API](#api)
-  - [`new Bark(options?)`](#new-barkoptions)
+  - [contructor(options?)](#new-barkoptions)
   - [Instance methods](#instance-methods)
   - [Writer options](#writer-options)
 - [License](#license)
@@ -296,20 +296,20 @@ All tests below were configured with out of the box settings and recommendations
 
 Bark.info() * 1000
 
-<p align="center">
-  <img src="benchmark/assets/bench*1000.png" alt="Bench*1000" width="480">
+<p align="left">
+  <img src="benchmark/assets/bench*1000.png" alt="Bench*1000" width="580">
 </p>
 
 Bark.info() * 10000
 
-<p align="center">
-  <img src="benchmark/assets/bench*10000.png" alt="Bench*10000" width="480">
+<p align="left">
+  <img src="benchmark/assets/bench*10000.png" alt="Bench*10000" width="580">
 </p>
 
 Bark.info() * 100000
 
-<p align="center">
-  <img src="benchmark/assets/bench*100000.png" alt="Bench*100000" width="480">
+<p align="left">
+  <img src="benchmark/assets/bench*100000.png" alt="Bench*100000" width="580">
 </p>
 
 ### Run benchmarks yourself (Requires Hyperfine)
