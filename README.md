@@ -1,19 +1,41 @@
-# Bark
+<p align="center">
+  <img src="assets/logo.png" alt="Bark logo" width="480">
+</p>
 
 [![License][license-image]][license-url]
 [![Downloads][downloads-image]][downloads-url]
+<br>
 
-A fast, themeable logger for **Bun**, **Node.js** and the **browser**.
+---
 
-Bark compiles each log level into a dedicated function when you configure it. Calling
-`log.info()` does no template parsing, no level checks and no theme lookups. It just
-writes a string that has already been built.
+A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **browser**.
 
-- One `Bark` instance can write to many **pipes** (terminal, files, browser console), each with its own level and theme
-- **Themes** use template strings with `{{tokens}}`, plus colors, padding, bold, italic and underline per level
-- **Color depth is detected** automatically (truecolor, 256 or 16 colors) and `NO_COLOR` is respected
-- File pipes strip styling, so your log files stay plain text
-- Buffered writers handle backpressure for high-volume output
+- [Benchmarks](#benchmarks)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Pipes](#pipes)
+  - [Built-in pipes](#built-in-pipes)
+  - [Custom destinations](#custom-destinations)
+- [Log levels](#log-levels)
+  - [Global level](#global-level)
+- [Themes](#themes)
+  - [Built-in themes](#built-in-themes)
+  - [Built-in tokens](#built-in-tokens)
+  - [Custom templates and tokens](#custom-templates-and-tokens)
+  - [Styles](#styles)
+- [API](#api)
+  - [`new Bark(options?)`](#new-barkoptions)
+  - [Instance methods](#instance-methods)
+  - [Writer options](#writer-options)
+- [License](#license)
+
+
+## Overview
+
+- A single `Bark` instance can write to many **pipes** (terminal, files, console or even an HTML element), each with its own level and theme
+- **Themes** use a simple templating system with string tokens & styling configuration, which is JIT optimized for fast throughput.
+- For terminals, **color depth** is detected automatically (truecolor, 256 or 16 colors) and `NO_COLOR` flag is also respected
+- Buffers & auto handles backpressure for high-volume output
 
 ## Install
 
@@ -21,14 +43,6 @@ writes a string that has already been built.
 bun add @geeko/bark
 # or
 npm install @geeko/bark
-```
-
-The right build is picked for your runtime through package `exports`. You can also import one directly:
-
-```ts
-import { Bark } from "@geeko/bark/bun";
-import { Bark } from "@geeko/bark/node";
-import { Bark } from "@geeko/bark/web";
 ```
 
 ## Quick start
@@ -42,14 +56,19 @@ log.info("Server started");
 log.warn("Cache miss rate is high");
 log.error("Database connection lost");
 ```
+<p align="left">
+  <img src="assets/log-eg-1.png" alt="log-eg-1" width="280">
+</p>
 
-```
-App 14:02:11 Server started
-App 14:02:11 Cache miss rate is high
-App 14:02:11 Database connection lost
-```
+With no options, Bark writes to stdout (or `console` in the browser) and sets levels; `info`, `warn` and `error`.
 
-With no options, Bark writes to stdout (or `console` in the browser) and shows `info`, `warn` and `error`.
+The right build is picked for your runtime through package `exports` - but you can also import directly:
+
+```ts
+import { Bark } from "@geeko/bark/bun";
+import { Bark } from "@geeko/bark/node";
+import { Bark } from "@geeko/bark/web";
+```
 
 ## Pipes
 
@@ -77,7 +96,7 @@ You can also add pipes later with `log.pipe(pipe)` or `log.pipe([a, b])`.
 | `file(pathOrOptions)` | Bun, Node | A file on disk, plain text | `info()` |
 | `dev(options?)` | Bun, Node | stdout | `debug()` |
 | `ndev(options?)` | Bun, Node | `/dev/null`, useful for benchmarks | `debug()` |
-| `web(options?)` | Browser | `console.*` | `info()` |
+| `web(options?)` | Browser | `console.* OR HTML element/document` | `info()` |
 
 Every pipe accepts:
 
@@ -110,7 +129,7 @@ const log = new Bark({
 
 ## Log levels
 
-Bark has five levels: `error`, `warn`, `info`, `verbose` and `debug`. The helpers return a
+Bark has four levels: `error`, `warn`, `info` and `debug`. The helpers return a
 bitmask that includes that level and every level more severe than it:
 
 | Helper | Outputs |
@@ -118,8 +137,7 @@ bitmask that includes that level and every level more severe than it:
 | `error()` | error |
 | `warn()` | error, warn |
 | `info()` | error, warn, info |
-| `verbose()` | error, warn, info, verbose |
-| `debug()` | everything |
+| `verbose()` | everything
 
 Levels are bit flags, so you can combine them yourself:
 
@@ -129,16 +147,16 @@ import { LogLevel } from "@geeko/bark";
 term({ level: LogLevel.ERROR | LogLevel.DEBUG }); // only errors and debug
 ```
 
-### Global level
+### Global/Instance level
 
 `log.level()` sets a mask over **all** pipes at once. This is useful for quieting a whole app at runtime:
 
 ```ts
-log.level(LogLevel.ERROR); // only errors, wherever they would have gone
+log.level(LogLevel.ERROR); // only errors
 log.level(null);           // return to each pipe's own level
 ```
 
-You can also set it up front with `new Bark({ level: LogLevel.ERROR })`.
+You can also initialize instance level for Bark with `new Bark({ level: LogLevel.ERROR })`.
 
 ## Themes
 
@@ -151,6 +169,7 @@ import { Bark, term, basic, geeko } from "@geeko/bark";
 
 new Bark({ pipes: [term({ theme: basic() })] }); // default: 
 new Bark({ pipes: [term({ theme: geeko() })] }); // colored by level, padded + colored tag
+new Bark({ pipes: [term({ theme: json() })] }); // json formatted string, e.g {level:INFO,time:14:06:27,tag:App,log:Message contains some data}
 ```
 
 ### Built-in tokens
@@ -233,31 +252,7 @@ const theme = {
 | `bold` / `italic` / `underline` | `boolean` | Text decoration |
 | `padding` | `number` | Spaces added on both sides of the token |
 
-Colors are plain `0xRRGGBB` numbers. Use the `Colors` palette, `rgb(r, g, b)` or `HSV_HEX(h, s, v)`.
-They are converted to the best format your terminal supports.
-
-## Writer options
-
-`term()`, `file()` and the lower-level `wterm()` / `wfile()` accept:
-
-| Option | Default | Description |
-| --- | --- | --- |
-| `$` | stdout | File path or file descriptor |
-| `highWaterMark` | `65536` | Buffer size in bytes before backpressure is signalled |
-| `periodicFlush` | `0` (off) | Flush the buffer every _n_ milliseconds |
-| `minLength` | `0` | Minimum buffered bytes before a write is triggered |
-| `maxWrite` | `16384` | Maximum bytes per write chunk |
-| `mode` | `FileWriteMode.APPEND` | `APPEND` or `WRITE` (truncate) for files |
-
-Output is buffered. If you need everything written before the process exits, flush the destination yourself:
-
-```ts
-import type { BufferedDestination } from "@geeko/bark";
-
-for (const pipe of log.pipes()) {
-       (pipe.destination as BufferedDestination).flush?.();
-}
-```
+Colors are plain `0xRRGGBB` numbers. Use the `Colors` object for quick access to named color formats.
 
 ## API
 
@@ -273,21 +268,60 @@ for (const pipe of log.pipes()) {
 
 | Method | Description |
 | --- | --- |
-| `info(msg)`, `warn(msg)`, `error(msg)`, `verbose(msg)`, `debug(msg)` | Write a log line |
+| `info(msg)`, `warn(msg)`, `error(msg)`, `debug(msg)` | Write a log line |
 | `pipe(pipe \| pipe[])` | Attach one or more pipes |
 | `pipes()` | List attached pipes |
 | `level(level?)` | Get or set the global level (`null` resets it) |
 | `tag(tag?)` | Get or set the `{{tag}}` value |
 | `clear()` | Clear every destination |
 
+### Writer options
+
+`term()`, `file()` and the lower-level `wterm()` / `wfile()` accept:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `$` | stdout | File path or file descriptor |
+| `highWaterMark` | `65536` | Buffer size in bytes before backpressure is signalled |
+| `periodicFlush` | `0` (off) | Flush the buffer every _n_ milliseconds |
+| `minLength` | `0` | Minimum buffered bytes before a write is triggered |
+| `maxWrite` | `16384` | Maximum bytes per write chunk |
+| `mode` | `FileWriteMode.APPEND` | `APPEND` or `WRITE` (truncate) for files |
+
+
 ## Benchmarks
 
 Benchmarks against pino, sonic-boom, bunyan and winston live in [`benchmark/`](benchmark/):
+All tests below were configured with out of the box settings and recommendations. Destinations all set to dev/null.
 
+Bark.info() * 1000
+
+<p align="center">
+  <img src="benchmark/assets/bench*1000.png" alt="Bench*1000" width="480">
+</p>
+
+Bark.info() * 10000
+
+<p align="center">
+  <img src="benchmark/assets/bench*10000.png" alt="Bench*10000" width="480">
+</p>
+
+Bark.info() * 100000
+
+<p align="center">
+  <img src="benchmark/assets/bench*100000.png" alt="Bench*100000" width="480">
+</p>
+
+### Run benchmarks yourself (Requires Hyperfine)
 ```sh
 cd benchmark
 bun install
-bun run "bench*10000"   # requires hyperfine
+
+bun run "bench*1000"
+# OR
+bun run "bench*10000"
+# OR
+bun run "bench*100000"
 ```
 
 ## License
