@@ -27,7 +27,7 @@ A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **brows
   - [contructor(options?)](#new-barkoptions)
   - [Instance methods](#instance-methods)
   - [Writer options](#writer-options)
-  - [Raw Writer]
+  - [Raw Writer](#raw-writer)
 - [License](#license)
 
 
