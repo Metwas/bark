@@ -17,16 +17,14 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { term, Bark, debug, geeko, ElementResolver } from "../lib/main";
+import { term, Bark, debug, geeko, json } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
        pipes: [
               term({
-                     theme: geeko(),
                      level: debug(),
-                     styleResolver: new ElementResolver(),
               }),
        ],
 });
@@ -34,8 +32,7 @@ const log: Bark = new Bark({
 let message = "Message contains some data";
 
 setInterval(() => {
-       log.info(message);
-       log.warn(message);
-       log.error(message);
-       log.debug(message);
-}, 800);
+       log.info("Server started");
+       log.warn("Cache miss rate is high");
+       log.error("Database connection lost");
+}, 2000);
