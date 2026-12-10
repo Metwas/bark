@@ -17,19 +17,11 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { term, Bark, debug, geeko, json } from "../lib/main";
+import { Bark } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-const log: Bark = new Bark({
-       pipes: [
-              term({
-                     level: debug(),
-              }),
-       ],
-});
-
-let message = "Message contains some data";
+const log: Bark = new Bark();
 
 setInterval(() => {
        log.info("Server started");
