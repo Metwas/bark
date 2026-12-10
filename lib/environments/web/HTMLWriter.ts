@@ -17,8 +17,8 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import type { WebHTMLOptions } from "../../types/WebOptions";
 import type { Destination } from "../../core/Destination";
+import type { WebOptions } from "../../types/WebOptions";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
@@ -31,9 +31,9 @@ export class HTMLWriter implements Destination {
        /**
         * @public
         */
-       public constructor(options?: WebHTMLOptions) {
-              if (options?.id) {
-                     this._el = document.getElementById(options.id);
+       public constructor(options?: WebOptions) {
+              if (options?.selector) {
+                     this._el = document.querySelector(options.selector);
               }
        }
 
