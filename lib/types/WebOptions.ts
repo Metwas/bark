@@ -52,27 +52,11 @@ type BaseWebOptions = {
 };
 
 /**
- * Base web console options
- *
- * @public
- */
-export type WebConsoleOptions = BaseWebOptions &
-       ConsoleOptions & {
-              $?: "console";
-       };
-
-/**
- * Base HTML element options
- *
- * @public
- */
-export type WebHTMLOptions = BaseWebOptions & {
-       $: "html";
-} & { id: string };
-
-/**
  * Web console & HTML element options
  *
  * @public
  */
-export type WebOptions = WebConsoleOptions | WebHTMLOptions;
+export type WebOptions = BaseWebOptions &
+       ConsoleOptions & {
+              selector?: string;
+       };
