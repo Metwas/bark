@@ -53,10 +53,12 @@ A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **brows
 
 ## Install
 
+This package is hosted only on JSR
+
 ```sh
-bun add @geeko/bark
+bunx jsr add @geeko/bark
 # or
-npm install @geeko/bark
+npx jsr add @geeko/bark
 ```
 
 ##
