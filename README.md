@@ -1,9 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Bark logo" width="100%">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/assets/logo.png" alt="Bark logo" width="100%">
 </p>
 
 [![License][license-image]][license-url]
-[![Downloads][downloads-image]][downloads-url]
 <br>
 
 ---
@@ -76,7 +75,7 @@ log.warn("Cache miss rate is high");
 log.error("Database connection lost");
 ```
 <p align="left">
-  <img src="assets/log-eg-1.png" alt="log-eg-1" width="280">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/assets/log-eg-1.png" alt="log-eg-1" width="280">
 </p>
 
 With no options, Bark writes to stdout (or `console` in the browser) and sets levels; `info`, `warn` and `error`.
@@ -468,19 +467,19 @@ In all tests Bark out performs all other loggers, for large payloads we can see 
 Bark.info('Hello World!') * 1000
 
 <p align="left">
-  <img src="benchmark/assets/bench_sm*1000.png" alt="Bench*1000" width="580">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/benchmark/assets/bench_sm*1000.png" alt="Bench*1000" width="580">
 </p>
 
 Bark.info('Hello World!') * 10000
 
 <p align="left">
-  <img src="benchmark/assets/bench_sm*10000.png" alt="Bench*10000" width="580">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/benchmark/assets/bench_sm*10000.png" alt="Bench*10000" width="580">
 </p>
 
 Bark.info('Hello World!') * 100000
 
 <p align="left">
-  <img src="benchmark/assets/bench_sm*100000.png" alt="Bench*100000" width="580">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/benchmark/assets/bench_sm*100000.png" alt="Bench*100000" width="580">
 </p>
 
 ### Run benchmarks yourself (Requires Hyperfine)
@@ -505,5 +504,3 @@ bun run "bench*100000"
 
 [license-url]: LICENSE
 [license-image]: https://img.shields.io/badge/License-GPL--2.0-blue
-[downloads-image]: https://img.shields.io/npm/dm/%40geeko%2Fbark
-[downloads-url]: https://npm-stat.com/charts.html?package=@geeko/bark
