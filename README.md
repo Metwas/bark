@@ -23,6 +23,16 @@ A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **brows
   - [Built-in tokens](#built-in-tokens)
   - [Custom templates and tokens](#custom-templates-and-tokens)
   - [Styles](#styles)
+- [Styles](#styles)
+- [Style Resolvers](#style-resolvers)
+  - [TerminalResolver](#terminal-resolvers)
+    - [ANSI16Resolver](#ansi16-resolver)
+    - [ANSI256Resolver](#ansi256-resolver)
+    - [TruecolorResolver](#truecolor-resolver)
+  - [FileResolver](#file-resolver)
+  - [Browser](#browser)
+    - [ConsoleResolver](#console-resolver)
+    - [ElementResolver](#element-resolver) 
 - [API](#api)
   - [contructor(options?)](#new-barkoptions)
   - [Instance methods](#instance-methods)
@@ -38,6 +48,10 @@ A fast, low-overhead & themeable logger for **Bun**, **Node.js** and the **brows
 - For terminals, **color depth** is detected automatically (truecolor, 256 or 16 colors) and `NO_COLOR` flag is also respected
 - Buffers & auto handles backpressure for high-volume output
 
+##
+##
+##
+
 ## Install
 
 ```sh
@@ -45,6 +59,10 @@ bun add @geeko/bark
 # or
 npm install @geeko/bark
 ```
+
+##
+##
+##
 
 ## Quick start
 
@@ -70,6 +88,10 @@ import { Bark } from "@geeko/bark/bun";
 import { Bark } from "@geeko/bark/node";
 import { Bark } from "@geeko/bark/web";
 ```
+
+##
+##
+##
 
 ## Pipes
 
@@ -111,7 +133,7 @@ Terminal and file pipes also accept [writer options](#writer-options).
 
 ### Custom destinations
 
-A destination is any object with `write` and `clear`:
+A destination is any object with `write` and `clear` functions:
 
 ```ts
 import { Bark, FileResolver, info, type Destination, type Pipe } from "@geeko/bark";
@@ -127,6 +149,10 @@ const log = new Bark({
        pipes: [{ destination: memory, level: info(), styleResolver: new FileResolver() }],
 });
 ```
+
+##
+##
+##
 
 ## Log levels
 
@@ -158,6 +184,10 @@ log.level(null);           // return to each pipe's own level
 ```
 
 You can also initialize instance level for Bark with `new Bark({ level: LogLevel.ERROR })`.
+
+##
+##
+##
 
 ## Themes
 
@@ -219,6 +249,10 @@ A token's `value` can be:
 
 Time helpers you can use as dynamic tokens: `time`, `date`, `datetime`, `timestamp`.
 
+##
+##
+##
+
 ### Styles
 
 Styles can be set per level, either for the whole line (`$style`) or for a single token (`style`):
@@ -254,6 +288,131 @@ const theme = {
 | `padding` | `number` | Spaces added on both sides of the token |
 
 Colors are plain `0xRRGGBB` numbers. Use the `Colors` object for quick access to named color formats.
+
+##
+##
+## 
+
+## Style Resolvers
+
+Style resolvers are interfaces which can format the output for the set destination(s). Style resolvers are initialized automatically during the construction of each destination in Bark, but Bark allows you to specify and override the default style resolver.
+
+### Terminal Resolver
+
+Bark will take any full RGB space color, text formatting and covert it to the supported terminal output. 
+e.g To support ANSI 16, Bark will convert the full RGB range to match the closest range of 8 known colors.
+
+Bark supports the various color spaces such ANSI 16, ANSI 256 & truecolor. 
+For more information on ANSI, see https://en.wikipedia.org/wiki/ANSI_escape_code.
+
+`NO_COLOR` env flag is respected, in that, Bark will not format the terminal output using any escape codes.
+
+#### ANSI16 Resolver
+
+```ts
+import { Bark, term, Ansi16Resolver } from "@geeko/bark";
+
+const log: Bark = new Bark({
+       pipes: [
+              term({
+                     styleResolver: new Ansi16Resolver(),
+              }),
+       ],
+});
+```
+
+#### ANSI256 Resolver
+
+```ts
+import { Bark, term, Ansi256Resolver } from "@geeko/bark";
+
+const log: Bark = new Bark({
+       pipes: [
+              term({
+                     styleResolver: new Ansi256Resolver(),
+              }),
+       ],
+});
+```
+
+#### Truecolor Resolver
+
+```ts
+import { Bark, term, TrueColorResolver } from "@geeko/bark";
+
+const log: Bark = new Bark({
+       pipes: [
+              term({
+                     styleResolver: new TrueColorResolver(),
+              }),
+       ],
+});
+```
+
+### File Resolver
+
+For now the File resolver is a basic raw passthrough of the data to the destination(s).
+
+```ts
+import { Bark, term, FileResolver } from "@geeko/bark";
+
+const log: Bark = new Bark({
+       pipes: [
+              term({
+                     styleResolver: new FileResolver(),
+              }),
+       ],
+});
+```
+
+### Browser
+
+Resolvers mentioned below are specific to browser based environments. When importing `@geeko/bark` the correct imported destinations and resolvers will be available, but if this fails, you can manually import Bark as follows:
+
+```ts
+import { Bark } from "@geeko/bark/web";
+```
+
+#### Console Resolver
+
+Console resolver is based off the web console API and converts the styling to support what the web console expects.
+e.g console.log("%cHello%c", "color: #ffffff", ""); In this example Web console styles the text after each '%c' and the arguments should match that the amount/index of these tokens are specified. Bark will format this automatically from the set styling & templates, whilst still maintaining JIT optimizations.
+
+```ts
+import { Bark, web, ConsoleResolver } from "@geeko/bark";
+
+const log: Bark = new Bark({
+       pipes: [
+              web({
+                     styleResolver: new ConsoleResolver(),
+              }),
+       ],
+});
+```
+
+#### Element Resolver
+
+Element resolver outputs log entries as HTML elements. Whilst using this resolver in conjuction with the 'web' destination, you can specify the element container by the 'selector' option and Bark will create, apply css styling and append each log entry efficiently.
+
+```ts
+import { Bark, web, ElementResolver } from "@geeko/bark";
+
+const log: Bark = new Bark({
+       pipes: [
+              web({
+                     selector: "#log-container", // OR .log-container css selector supported as well
+                     styleResolver: new ElementResolver(),
+              }),
+       ],
+});
+
+// example log
+// <span style='color:#ffffff'>App</span> <span style='color:#ffffff'>14:12:18</span> <span style='color:#ffffff'>Server started</span><br />
+```
+
+##
+##
+##
 
 ## API
 
@@ -335,6 +494,10 @@ bun run "bench*10000"
 # OR
 bun run "bench*100000"
 ```
+
+##
+##
+##
 
 ## License
 
