@@ -20,6 +20,8 @@
 import type { StyleResolver } from "../../core/services/StyleResolver";
 import { ElementResolver } from "../../core/services/ElementResolver";
 import { ConsoleResolver } from "../../core/services/ConsoleResolver";
+import { RawResolver } from "../../core/services/RawResolver";
+import { NullWriter } from "../../core/services/NullWriter";
 import type { Destination } from "../../core/Destination";
 import type { WebOptions } from "../../types/WebOptions";
 import { assignDefaultPipe } from "../../global/pipe";
@@ -42,11 +44,17 @@ export function web(options?: WebOptions): Pipe {
        let resolver: StyleResolver | undefined = options?.styleResolver;
        let destination: Destination;
 
-       if (options?.$ === "html") {
-              resolver ??= new ElementResolver();
-              destination = new HTMLWriter(options);
+       if (options?.selector && typeof options?.selector === "string") {
+              if (typeof document === "undefined") {
+                     // avoid setting html writer as document is undefined and will break - therefore return a null writer
+                     resolver = new RawResolver();
+                     destination = new NullWriter();
+              } else {
+                     resolver ??= new ElementResolver();
+                     destination = new HTMLWriter(options);
+              }
        } else {
-              resolver = new ConsoleResolver();
+              resolver ??= new ConsoleResolver();
               destination = new ConsoleWriter(options);
        }
 
