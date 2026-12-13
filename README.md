@@ -462,9 +462,9 @@ writer.write('Hello World!');
 ## Benchmarks
 
 Benchmarks against pino, sonic-boom, bunyan and winston live in [`benchmark/`](benchmark/):
-All tests below were configured with out of the box settings and recommendations. Destinations all set to dev/null and run using Bun.
+All tests below were configured with out of the box settings and recommendations including setting async. Destinations all set to dev/null and run using Bun and no styling was set for any of loggers.
 
-In all tests Bark out performs all other loggers, for large payloads we can see > 3x improvements over pino and over > 20x for Winston and Bunyan. 
+In all tests Bark out performs all other loggers, for large payloads we can see > 3x improvements over pino and over > 30x for Winston and Bunyan.
 
 Bark.info('Hello World!') * 1000
 
@@ -482,6 +482,18 @@ Bark.info('Hello World!') * 100000
 
 <p align="left">
   <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/benchmark/assets/bench_sm*100000.png" alt="Bench*100000" width="580">
+</p>
+
+With Styling (Bark.info('Hello World!') * 10000) 
+
+<p align="left">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/benchmark/assets/bench_g*10000.png" alt="Bench*10000" width="580">
+</p>
+
+As you can see, even with styling only applied to Bark, it hadn't make an impact on Bark's performance and still out performed all other loggers due to JIT optimizations - For reference, the styling output from Bark in this test would look like this:
+
+<p align="left">
+  <img src="https://codeberg.org/Geeko-IO/bark/raw/branch/main/benchmark/assets/geeko_example.png" alt="Geeko log example" width="280">
 </p>
 
 ### Run benchmarks yourself (Requires Hyperfine)
