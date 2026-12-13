@@ -74,7 +74,10 @@ export abstract class StyleResolver {
 
                      if (e > -1) {
                             let key: string = template.substring(i + sl, e);
-                            let token: ThemeToken | undefined = theme[key];
+                            let token: ThemeToken | undefined = theme[
+                                   key
+                            ] as ThemeToken;
+
                             let base: ThemeToken | undefined = tokens[key];
 
                             w.push(template.substring(c, i));
