@@ -17,22 +17,14 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
-import { Bark, rgb, term } from "../lib/main";
+import { Bark, geeko, nostyle, term } from "../lib/main";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 const log: Bark = new Bark({
        pipes: [
               term({
-                     theme: {
-                            $: "{{tag}} {{log}}",
-                            $style: {
-                                   info: {
-                                          bg: rgb(255, 255, 255),
-                                          underline: true,
-                                   },
-                            },
-                     },
+                     theme: geeko(),
               }),
        ],
 });
