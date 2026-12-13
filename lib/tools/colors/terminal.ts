@@ -17,17 +17,10 @@
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_- Imports  _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
+import { ANSI_RESET } from "../../global/controls";
 import { Colors } from "../../global/colors";
 
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
-
-/**
- * ANSI reset.
- *
- * @public
- * @type {String}
- */
-export const RESET: string = "\x1b[0m";
 
 /**
  * Converts the provided r,g,b arguments to ANSI 256 escaoe string.
@@ -131,7 +124,14 @@ export function CREATE_ANSI_16_TAG(
        let padding: number = options?.padding ?? 1;
        let pad: string = " ".repeat(padding);
 
-       return RGB_ANSI_16(bg, true) + RGB_ANSI_16(fg) + pad + tag + pad + RESET;
+       return (
+              RGB_ANSI_16(bg, true) +
+              RGB_ANSI_16(fg) +
+              pad +
+              tag +
+              pad +
+              ANSI_RESET
+       );
 }
 
 /**
@@ -157,7 +157,7 @@ export function CREATE_TAG(
               pad +
               tag +
               pad +
-              RESET
+              ANSI_RESET
        );
 }
 
@@ -200,16 +200,16 @@ export function CREATE_ROUNDED_TAG(
               RGB_ANSI_16(accent) +
               RGB_ANSI_16(bg, true) +
               lc +
-              RESET +
+              ANSI_RESET +
               RGB_ANSI_16(fg) +
               RGB_ANSI_16(accent, true) +
               pad +
               tag +
               pad +
-              RESET +
+              ANSI_RESET +
               RGB_ANSI_16(accent) +
               RGB_ANSI_16(bg, true) +
               rc +
-              RESET
+              ANSI_RESET
        );
 }
