@@ -25,6 +25,14 @@ import { EOL } from "node:os";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
+ * ANSI reset code sequence
+ *
+ * @public
+ * @type {String}
+ */
+export const ANSI_RESET: string = "\x1b[m";
+
+/**
  * Moves the CLI cursor up by 1 line
  *
  * @public

@@ -247,7 +247,7 @@ export function decorate(
               return s;
        }
 
-       const c: string = codes.join("");
+       const c: string = codes.join("").replace(/m\x1b\[/g, ";");
 
        if (!dynamic) {
               return c + s + resolver.reset();
