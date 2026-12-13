@@ -25,15 +25,30 @@ import type { Theme } from "../core/Theme";
 /**_-_-_-_-_-_-_-_-_-_-_-_-_-          _-_-_-_-_-_-_-_-_-_-_-_-_-*/
 
 /**
+ * Clean Text-only theme - Styling handled by the destination output not Bark
+ *
+ * @public
+ * @param {String} template
+ * @returns {Theme}
+ */
+export function nostyle(template?: string): Theme {
+       return {
+              $style: void 0,
+              $: template ?? "{{tag}} {{time}} {{log}}",
+       } as Theme;
+}
+
+/**
  * Basic text-only theme that follows the @see LogLevel color scheme
  *
  * @public
+ * @param {String} template
  * @returns {Theme}
  */
-export function basic(): Theme {
+export function basic(template?: string): Theme {
        return {
               $style: defaultLevelColors,
-              $: "{{tag}} {{time}} {{log}}",
+              $: template ?? "{{tag}} {{time}} {{log}}",
        } as Theme;
 }
 
