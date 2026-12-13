@@ -1,14 +1,4 @@
-import {
-       Bark,
-       basic,
-       debug,
-       type Destination,
-       info,
-       json,
-       ndev,
-       term,
-       wdev,
-} from "../lib/main.ts";
+import { Bark, type Destination, ndev, nostyle, wdev } from "../lib/main.ts";
 import SonicBoom from "sonic-boom";
 import winston from "winston";
 import bunyan from "bunyan";
@@ -29,26 +19,18 @@ const wlog = winston.createLogger({
 });
 
 const bark: Bark = new Bark({
-       pipes: [ndev()],
+       pipes: [
+              ndev({
+                     theme: nostyle("{{log}}"),
+              }),
+       ],
 });
 
 const writer: Destination = wdev();
 
 const iterations: number = Number(process.argv[3] ?? 1_000_000);
 const target: string | undefined = process.argv[2];
-const large_message: string = `
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.
-
-${"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ".repeat(100)}
-`;
-const short_message: string = "Hello World!";
-const message: string = short_message;
+const message: string = "Hello World!";
 
 switch (target) {
        case "bark":
