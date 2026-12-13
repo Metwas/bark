@@ -133,9 +133,9 @@ export interface TemplateProperties {
         * Property which is referenced in the @see $ template string
         *
         * @public
-        * @type {ThemeToken}
+        * @type {ThemeToken | LevelStyles | string | undefine}
         */
-       [key: string]: ThemeToken;
+       [key: string]: ThemeToken | LevelStyles | string | undefined;
 }
 
 /**
