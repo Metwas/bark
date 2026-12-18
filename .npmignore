@@ -1,9 +1,0 @@
-/src
-/test
-/scripts
-/environments
-/benchmark
-/bin
-/assets
-/node_modules
-tsconfig.build.json
