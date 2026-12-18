@@ -1,6 +1,6 @@
 {
        "name": "@geeko/bark",
-       "version": "0.9.1",
+       "version": "0.9.2",
        "description": "Fast, low-overhead & themeable logger written in Typescript for Bun, NodeJs and the Browser",
        "exports": {
               ".": "./lib/environments/web/index.ts",
